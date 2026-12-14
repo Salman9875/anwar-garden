@@ -1299,7 +1299,6 @@ function deedSheet(){
 $('deedc').addEventListener('click',e=>{if(e.target.closest('#dcadd')||e.target.closest('.dc-s')){play('tap');deedSheet()}});
 $('dsbody').addEventListener('click',e=>{
  const b=e.target.closest('[data-d]');if(!b)return;const pr=prof();pr.gd=pr.gd||{};const t=pr.gd[TODAY]=pr.gd[TODAY]||[];
- if(t.includes(b.dataset.d)){play('tap');toast('ألصقته اليوم، ألصقه مرة ثانية يوم ثاني');return}
  t.push(b.dataset.d);save();play('plink');vib(12);b.setAttribute('aria-pressed','true');b.querySelector('.stk').classList.add('slap');deedCard();
  toast('الله يتقبّل منك');
 });

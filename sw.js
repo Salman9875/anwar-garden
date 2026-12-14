@@ -1,4 +1,4 @@
-const C='anwar-50177eff7e';
+const C='anwar-ab768060e9';
 const FILES=['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fonts/amiri-arabic-700-normal.woff2', 'fonts/amiri-latin-700-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-500-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-600-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-700-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-800-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-500-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-600-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-700-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-800-normal.woff2', 'fonts/lalezar-arabic-400-normal.woff2', 'fonts/lalezar-latin-400-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
