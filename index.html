@@ -540,6 +540,9 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 .bk-h{display:flex;align-items:baseline;justify-content:space-between}
 .bk-h h2{font-size:24px;line-height:1.5}
 .bk-h span{font-weight:800;font-size:13px;color:#7a5400}
+.bk-s{margin:2px 0 8px;font-weight:800;font-size:13px;color:#4a5680}
+.bk-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;justify-items:center}
+.bk-g i{display:block;width:42px;height:42px;border-radius:50%;border:2px dashed #e2d6b8}
 .bk-r{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px dashed #eadfc4;padding:4px 0}
 .bk-r b{width:58px;flex:none;font-size:13px;color:#4a5680}
 .bk-r div{display:flex;flex-wrap:wrap;gap:4px}
@@ -611,7 +614,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 </div></div>
 <div class="ov sheet" id="prsh" role="dialog" aria-label="مواقيت الصلاة"><div class="pan sumpan"><div class="grab"></div><h2>مواقيت الصلاة</h2><div id="prbody"></div><button class="btn chunk" id="prclose" type="button" style="--c:#23305a">تم</button></div></div>
 <div class="ov sheet" id="wrsh" role="dialog" aria-label="خزانة الملابس"><div class="pan sumpan"><div class="grab"></div><h2>خزانة الملابس</h2><div id="wrbody"></div><button class="btn chunk" id="wrclose" type="button" style="--c:#c42a6c">تم</button></div></div>
-<div class="ov sheet" id="dsh" role="dialog" aria-label="ملصقات عمل الخير"><div class="pan sumpan"><div class="grab"></div><h2>وش سوّيت اليوم؟</h2><div id="dsbody"></div><button class="btn chunk" id="dsclose" type="button" style="--c:#23305a">تم</button></div></div>
+<div class="ov sheet" id="dsh" role="dialog" aria-label="ملصقات عمل الخير"><div class="pan sumpan"><div class="grab"></div><h2>وش سوّيت من خير؟</h2><div id="dsbody"></div><button class="btn chunk" id="dsclose" type="button" style="--c:#23305a">تم</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1118,7 +1121,7 @@ function sumData(){
  const pr=prof(),w=wk(pr,WK),dates=weekDates(),cnt=o=>dates.filter(d=>o&&o[d]).length;
  const rr=pr.rr||{};
  const gd=pr.gd||{};
- return {pr,w,gd:dates.reduce((a,d)=>a+((gd[d]||[]).length),0),sk:streak().n,t:tot(w),tb:cnt(pr.tbd),hd:dates.filter(d=>rr[d]&&rr[d].h).length,du:dates.filter(d=>rr[d]&&rr[d].u).length,bl:Math.min(blooms(pr).length,14)};
+ return {pr,w,gd:weekDeeds().length,sk:streak().n,t:tot(w),tb:cnt(pr.tbd),hd:dates.filter(d=>rr[d]&&rr[d].h).length,du:dates.filter(d=>rr[d]&&rr[d].u).length,bl:Math.min(blooms(pr).length,14)};
 }
 function summary(){
  const x=sumData();
@@ -1282,27 +1285,30 @@ const DEEDS=[
  ['help','ساعدت أحد محتاج','#5b6cf0','M12 20c-4-2.8-8-6-8-10l3-3 5 4 5-4 3 3c0 4-4 7.2-8 10z']];
 const stk=(d,sz)=>`<span class="stk" style="--c:${d[2]};--r:${((d[0].length*37)%14)-7}deg;${sz?`--s:${sz}px`:''}"><svg viewBox="0 0 24 24"><path d="${d[3]}"/></svg></span>`;
 const todayDeeds=()=>{const pr=prof();pr.gd=pr.gd||{};return pr.gd[TODAY]||[]};
+function week7(){const st=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow);return Array.from({length:7},(_,i)=>dkey(new Date(st.getFullYear(),st.getMonth(),st.getDate()+i)))}
+const weekDeeds=()=>{const gd=prof().gd||{};return week7().flatMap(d=>gd[d]||[])};
 function deedCard(){
- const t=todayDeeds(),e=$('deedc');
- e.innerHTML=`<div class="dc-t"><b>عمل خير اليوم</b><small>${t.length?'ما شاء الله! '+ar(t.length)+(t.length===1?' ملصق':' ملصقات'):'سوّيت شي حلو اليوم؟ ألصقه هنا'}</small></div><div class="dc-s">${t.map(id=>stk(DEEDS.find(d=>d[0]===id),38)).join('')}<button class="dc-add chunk" id="dcadd" type="button" aria-label="أضف ملصق"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+ const t=weekDeeds(),e=$('deedc');
+ e.innerHTML=`<div class="dc-t"><b>أعمال الخير هالأسبوع</b><small>${t.length?'ما شاء الله! '+ar(t.length)+(t.length===1?' ملصق':' ملصقات')+' هالأسبوع':'سوّيت عمل خير في أي يوم؟ ألصقه هنا'}</small></div><div class="dc-s">${t.map(id=>stk(DEEDS.find(d=>d[0]===id),38)).join('')}<button class="dc-add chunk" id="dcadd" type="button" aria-label="أضف ملصق"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
 }
 function deedSheet(){
  const t=todayDeeds();
- $('dsbody').innerHTML=`<p class="sumsub">اختر اللي سوّيته اليوم، كل ملصق ينحط في دفترك</p><div class="dgrid">${DEEDS.map(d=>`<button class="dg chunk" type="button" data-d="${d[0]}" aria-pressed="${t.includes(d[0])}" style="--c:${d[2]}">${stk(d,52)}<b>${d[1]}</b></button>`).join('')}</div>`;
+ $('dsbody').innerHTML=`<p class="sumsub">أي عمل خير سوّيته، في المدرسة أو البيت أو الويكند، ألصقه وينحط في دفترك</p><div class="dgrid">${DEEDS.map(d=>`<button class="dg chunk" type="button" data-d="${d[0]}" aria-pressed="${t.includes(d[0])}" style="--c:${d[2]}">${stk(d,52)}<b>${d[1]}</b></button>`).join('')}</div>`;
  $('dsh').classList.add('on');
 }
 $('deedc').addEventListener('click',e=>{if(e.target.closest('#dcadd')||e.target.closest('.dc-s')){play('tap');deedSheet()}});
 $('dsbody').addEventListener('click',e=>{
  const b=e.target.closest('[data-d]');if(!b)return;const pr=prof();pr.gd=pr.gd||{};const t=pr.gd[TODAY]=pr.gd[TODAY]||[];
- if(t.includes(b.dataset.d)){play('tap');toast('ألصقته اليوم، ما شاء الله');return}
+ if(t.includes(b.dataset.d)){play('tap');toast('ألصقته اليوم، ألصقه مرة ثانية يوم ثاني');return}
  t.push(b.dataset.d);save();play('plink');vib(12);b.setAttribute('aria-pressed','true');b.querySelector('.stk').classList.add('slap');deedCard();
  toast('الله يتقبّل منك');
 });
 $('dsclose').onclick=()=>{play('tap');$('dsh').classList.remove('on')};
 $('dsh').addEventListener('click',e=>{if(e.target.id==='dsh')$('dsh').classList.remove('on')});
 function stickerBook(){
- const pr=prof(),gd=pr.gd||{},dates=weekDates(),all=Object.values(gd).reduce((a,b)=>a+b.length,0);
- $('book').innerHTML=`<div class="bk-h"><h2>دفتر ملصقاتي</h2><span>${ar(all)} ملصق كلها</span></div><div class="bk-p">${DAYS.map((d,i)=>{const l=gd[dates[i]]||[];return `<div class="bk-r"><b>${d}</b><div>${l.length?l.map(id=>stk(DEEDS.find(x=>x[0]===id),34)).join(''):'<i></i>'}</div></div>`}).join('')}</div>`;
+ const pr=prof(),gd=pr.gd||{},all=Object.values(gd).reduce((a,b)=>a+b.length,0),wkl=weekDeeds();
+ const slots=Math.max(12,Math.ceil((wkl.length+1)/6)*6);
+ $('book').innerHTML=`<div class="bk-h"><h2>دفتر ملصقاتي</h2><span>${ar(all)} ملصق من البداية</span></div><p class="bk-s">صفحة هالأسبوع</p><div class="bk-g">${Array.from({length:slots},(_,i)=>wkl[i]?stk(DEEDS.find(x=>x[0]===wkl[i]),46):'<i></i>').join('')}</div>`;
 }
 
 /* ---------- gentle streak (school days, one candle a week) ---------- */
