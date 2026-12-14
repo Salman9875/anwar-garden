@@ -141,12 +141,16 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
   <div class="hero">
   <svg id="scene" viewBox="0 0 400 540" role="img" aria-label="نبتة الأسبوع">
     <rect width="400" height="540" fill="url(#gs)"/>
-    <g class="sunray" opacity=".45">%RAYS%</g>
+    <g id="starsG" style="display:none" fill="#fff"><circle cx="175" cy="250" r="1.2" opacity="0.7"/><circle cx="343" cy="20" r="1.2" opacity="0.9"/><circle cx="58" cy="101" r="2" opacity="0.5"/><circle cx="269" cy="62" r="1.2" opacity="0.5"/><circle cx="232" cy="115" r="1.2" opacity="0.5"/><circle cx="56" cy="149" r="1.6" opacity="0.5"/><circle cx="299" cy="39" r="1.2" opacity="0.9"/><circle cx="331" cy="157" r="1.2" opacity="0.9"/><circle cx="309" cy="109" r="1.2" opacity="0.5"/><circle cx="33" cy="150" r="1.2" opacity="0.7"/><circle cx="224" cy="44" r="2" opacity="0.5"/><circle cx="302" cy="86" r="2" opacity="0.9"/><circle cx="102" cy="34" r="2" opacity="0.9"/><circle cx="337" cy="56" r="1.6" opacity="0.5"/><circle cx="290" cy="190" r="1.2" opacity="0.9"/><circle cx="40" cy="166" r="1.2" opacity="0.7"/><circle cx="358" cy="144" r="1.6" opacity="0.7"/><circle cx="248" cy="157" r="1.6" opacity="0.7"/><circle cx="163" cy="71" r="1.2" opacity="0.9"/><circle cx="134" cy="28" r="2" opacity="0.7"/><circle cx="278" cy="134" r="1.6" opacity="0.9"/><circle cx="239" cy="81" r="2" opacity="0.5"/><circle cx="70" cy="139" r="1.6" opacity="0.5"/><circle cx="185" cy="46" r="1.6" opacity="0.7"/><circle cx="30" cy="179" r="1.2" opacity="0.9"/><circle cx="303" cy="210" r="1.6" opacity="0.7"/><circle cx="365" cy="97" r="2" opacity="0.7"/><circle cx="306" cy="212" r="1.6" opacity="0.5"/><circle cx="57" cy="249" r="1.6" opacity="0.7"/><circle cx="366" cy="178" r="1.2" opacity="0.5"/><circle cx="384" cy="187" r="1.6" opacity="0.9"/><circle cx="305" cy="182" r="1.6" opacity="0.7"/><circle cx="376" cy="106" r="2" opacity="0.7"/><circle cx="21" cy="248" r="1.6" opacity="0.7"/></g>
+    <g id="sunG"><g class="sunray" opacity=".45">%RAYS%</g>
     <circle cx="320" cy="110" r="100" fill="url(#gsun)"/>
-    <circle cx="320" cy="110" r="32" fill="#ffd23f" stroke="#fff6c8" stroke-width="6"/>
+    <circle cx="320" cy="110" r="32" fill="#ffd23f" stroke="#fff6c8" stroke-width="6"/></g>
+    <g id="moonG" style="display:none"><circle cx="320" cy="104" r="46" fill="#fff6d6" opacity=".18"/><path d="M332 76 a30 30 0 1 0 0 56 a23 23 0 1 1 0 -56z" fill="#fff3c4"/></g>
+    <g id="decoG"></g>
     <g class="cloud" fill="#fff"><ellipse cx="70" cy="170" rx="44" ry="15"/><ellipse cx="92" cy="158" rx="27" ry="17"/><ellipse cx="54" cy="161" rx="19" ry="12"/></g>
     <g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="250" cy="232" rx="32" ry="10"/><ellipse cx="265" cy="224" rx="19" ry="12"/></g>
     <g fill="none" stroke="#4d6fa3" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M150 196 q6 -6 12 0 q6 -6 12 0"/><path d="M182 210 q4 -4 8 0 q4 -4 8 0"/></g>
+    <g id="motifG"></g>
     <path d="M0 300 C 60 270, 120 280, 170 292 S 280 262, 330 278 S 390 290, 400 286 V540 H0Z" fill="url(#gh1)"/>
     <g><rect x="57" y="312" width="4" height="14" fill="#6a8f5a"/><circle cx="59" cy="306" r="13" fill="#7cc66a"/><rect x="85" y="318" width="4" height="12" fill="#6a8f5a"/><circle cx="87" cy="312" r="10" fill="#6cbd5c"/><rect x="331" y="306" width="4" height="14" fill="#6a8f5a"/><circle cx="333" cy="300" r="14" fill="#7cc66a"/><rect x="355" y="312" width="4" height="12" fill="#6a8f5a"/><circle cx="357" cy="306" r="10" fill="#6cbd5c"/></g>
     <path d="M0 340 C 80 306, 160 322, 220 330 S 340 304, 400 322 V540 H0Z" fill="url(#gh2)"/>
@@ -168,16 +172,19 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
     <div class="hi"><small id="greet">أهلًا</small><h1 id="nm">—</h1></div>
     <button class="snd chunk" id="snd" type="button" aria-pressed="true" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 10l4 4M21 10l-4 4"/></svg></button>
   </div>
+  <button class="pray" id="pray" type="button" aria-label="مواقيت الصلاة"></button>
   <div class="bub" id="bub"><span id="stage">—</span><small id="hint"></small></div>
   </div>
   <div class="sheetm">
     <div class="prog"><h2>نبتة الأسبوع</h2><span id="pnum"></span></div>
     <div class="dbar" id="dbar"></div>
+    <div class="strk" id="strk"></div>
     <div class="occ" id="occ" hidden></div>
     <h2 class="sec" id="th">مهام اليوم</h2>
     <div class="tasks" id="tasks"></div>
     <h2 class="sec" id="dh">أيام الأسبوع</h2>
     <div class="days" id="days"></div>
+    <div class="deedc" id="deedc"></div>
   </div>
 </section>
 
@@ -351,7 +358,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 .choose .btn{margin-top:12px;--c:#c42a6c}
 </style>
 <section class="view" id="v-pet">
-  <div class="pt-head"><div style="flex:1"><small id="ptkind">صديقي</small><h1 id="ptname">صديقي</h1></div><div class="pt-age" id="ptage" hidden><b id="ptdays">١</b>يوم مع بعض</div></div>
+  <div class="pt-head"><div style="flex:1"><small id="ptkind">صديقي</small><h1 id="ptname">صديقي</h1></div><div class="pt-age" id="ptage" hidden><b id="ptdays">صغير</b><span id="ptgrow"></span></div></div>
   <div id="ptmain" hidden>
     <div class="room" id="room">
       <div class="win"></div><div class="rug"></div>
@@ -362,6 +369,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
       <div class="needs" id="needs"></div>
       <div class="items" id="items"></div>
       <p class="pt-note">مهامك اليومية تجيب أغراض صديقك</p>
+      <button class="btn chunk ptwr" id="ptwr" type="button"><svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0 6 0l5 3-2 4-2-1v10H8V10l-2 1-2-4z"/></svg>خزانة الملابس</button>
     </div>
   </div>
   <div class="choose" id="ptchoose" hidden>
@@ -397,6 +405,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
     <svg class="hl" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 70 10, 150 22, 210 32 S 340 8, 400 26 V80 H0Z" fill="#a5e589"/><path d="M0 62 C 90 36, 200 52, 270 46 S 370 44, 400 54 V80 H0Z" fill="#6ccb4f"/></svg>
   </div>
   <div class="beds" id="beds"></div>
+  <div class="book" id="book"></div>
   <div class="gd-sum"><button class="btn chunk" id="gsum" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ملخص الأسبوع لبابا</button></div>
 </section>
 </div>
@@ -469,6 +478,83 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 .bloom .btn{max-width:300px;margin:24px auto 0;--c:#6a48f5}
 .conf{position:absolute;top:-20px;width:12px;height:14px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110dvh) rotate(720deg)}}
+
+/* prayer pill + sheet */
+.pray{position:absolute;top:calc(78px + env(safe-area-inset-top,0px));inset-inline-end:16px;display:flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:16px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:800;font-size:13.5px;line-height:1.25;box-shadow:0 6px 16px -10px rgba(35,48,90,.5);text-align:start}
+.pray svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pray small{display:block;font-size:11.5px;font-weight:700;color:#4a5680}
+.pray.due{background:#ff8a3d;color:#fff;animation:pulse 2s ease-in-out infinite}
+.prlist{display:grid;gap:6px;margin-bottom:8px}
+.pr-r{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:16px;background:#f4f7fc;font-weight:800;font-size:16px}
+.pr-r span{font-variant-numeric:tabular-nums;color:#1765c0}
+.pr-r.dim{opacity:.7;font-size:14px}
+.pan select.ein{appearance:none;-webkit-appearance:none;text-align:center}
+.prgps{margin-top:10px;--c:#1765c0}
+.prmore{margin-top:14px;background:#f4f7fc;border-radius:18px;padding:10px 14px}
+.prmore summary{font-weight:800;cursor:pointer}
+.prm{display:flex;gap:8px;margin:12px 0}
+.prm button{flex:1;min-height:44px;border-radius:14px;background:#fff;font-weight:800;border:2px solid #dfe7f5}
+.prm button[aria-pressed=true]{background:#1765c0;color:#fff;border-color:#1765c0}
+.pro{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:800}
+.pro span{flex:1}
+.pro button{width:44px;height:44px;border-radius:14px;background:#fff;font:700 22px/1 system-ui;border:2px solid #dfe7f5}
+.pro b{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.prn{margin:8px 0 0;font-size:12.5px;font-weight:700;color:#4a5680}
+/* streak */
+.strk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:13px;font-weight:800}
+.strk svg{width:22px;height:22px;flex:none;fill:none;stroke:#23305a;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.sk-a,.sk-c{display:flex;align-items:center;gap:4px}
+.sk-c{color:#7a5400;background:#fff6cc;border-radius:12px;padding:3px 8px 3px 6px;font-size:12px}
+.sk-c.used{color:#4a5680;background:#eef1f7}
+/* themed occasion card */
+.occ.f{background:linear-gradient(120deg,color-mix(in srgb,var(--o1) 22%,#fff),color-mix(in srgb,var(--o2) 35%,#fff));box-shadow:0 4px 0 color-mix(in srgb,var(--o1) 40%,#fff)}
+.occ.h{background:#2b2f4a;color:#fff;box-shadow:0 4px 0 #161a30}
+.occ.h small,.occ.h p{color:#d5d9ee}
+.occ.h button{background:#454b70;color:#fff;box-shadow:0 4px 0 #161a30}
+.occ.soon small{color:#4a5680}
+.occ .oi{width:52px;height:52px;background:#fff;border-radius:16px;overflow:hidden}
+.occ.h .oi{background:#454b70}
+.occ .oi svg{width:44px;height:44px;stroke:none}
+/* mourning mode */
+:root.mourn .b-home,:root.mourn body.b-home{background:#fff}
+:root.mourn .sheetm{box-shadow:0 -12px 30px -20px rgba(20,24,50,.6)}
+:root.nightsky .hi small{color:#e6e8f5}
+:root.nightsky .hi h1{color:#fff}
+/* deed card + sheet */
+.deedc{margin-top:18px;padding:12px 14px;border-radius:24px;background:#fff4fa;box-shadow:0 4px 0 #ffd3e6}
+.dc-t b{display:block;font:400 20px/1.3 Lalezar}
+.dc-t small{font-weight:700;font-size:13px;color:#4a5680}
+.dc-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.dc-add{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#c42a6c;--d:#8a1d4c}
+.dc-add svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.stk{--s:46px;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 3px 6px -2px rgba(0,0,0,.3);rotate:var(--r)}
+.stk svg{width:58%;height:58%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stk.slap{animation:slap .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes slap{from{transform:scale(1.8);opacity:.4}}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dg{display:flex;align-items:center;gap:10px;padding:10px;border-radius:20px;background:color-mix(in srgb,var(--c) 10%,#fff);text-align:start;--d:color-mix(in srgb,var(--c) 30%,#fff)}
+.dg b{font-size:14px;line-height:1.3}
+.dg[aria-pressed=true]{outline:3px solid var(--c);outline-offset:-3px}
+/* sticker book */
+.book{margin:6px 14px 0;padding:14px;border-radius:24px;background:#fffdf5;box-shadow:0 5px 0 rgba(0,0,0,.12);background-image:repeating-linear-gradient(#fffdf5 0 33px,#f0e6cf 33px 34px)}
+.bk-h{display:flex;align-items:baseline;justify-content:space-between}
+.bk-h h2{font-size:24px;line-height:1.5}
+.bk-h span{font-weight:800;font-size:13px;color:#7a5400}
+.bk-r{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px dashed #eadfc4;padding:4px 0}
+.bk-r b{width:58px;flex:none;font-size:13px;color:#4a5680}
+.bk-r div{display:flex;flex-wrap:wrap;gap:4px}
+.bk-r i{display:block;width:30px;height:30px;border-radius:50%;border:2px dashed #e2d6b8}
+/* pet age + wardrobe */
+.pt-age span{display:block;font-size:11px;color:#5c4a66;max-width:110px;line-height:1.3}
+.ptwr{margin-top:10px;--c:#c42a6c;min-height:48px;font-size:18px}
+.wr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wri{display:grid;justify-items:center;gap:2px;padding:6px 4px 8px;border-radius:20px;background:#fff0f6;--d:#f4c6da}
+.wri svg{width:100%;height:auto;aspect-ratio:1}
+.wri b{font-size:14px}
+.wri small{font-size:11px;font-weight:700;color:#5c4a66;text-align:center;line-height:1.3}
+.wri[aria-pressed=true]{outline:3px solid #c42a6c;outline-offset:-3px;background:#ffe0ee}
+.wri.lock svg{filter:grayscale(1) opacity(.45)}
+
 .sumpan{max-height:92dvh;overflow:auto}
 .sumpan h2{margin-bottom:4px}
 .sumsub{margin:0 0 12px;font-weight:700;color:var(--soft)}
@@ -523,6 +609,9 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
   <button class="btn chunk" id="sumshare" type="button"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>أرسل الملخص لبابا</button>
   <button class="btn chunk" id="sumclose" type="button" style="--c:#fff;color:#23305a;--d:#d7e0ee">رجوع</button>
 </div></div>
+<div class="ov sheet" id="prsh" role="dialog" aria-label="مواقيت الصلاة"><div class="pan sumpan"><div class="grab"></div><h2>مواقيت الصلاة</h2><div id="prbody"></div><button class="btn chunk" id="prclose" type="button" style="--c:#23305a">تم</button></div></div>
+<div class="ov sheet" id="wrsh" role="dialog" aria-label="خزانة الملابس"><div class="pan sumpan"><div class="grab"></div><h2>خزانة الملابس</h2><div id="wrbody"></div><button class="btn chunk" id="wrclose" type="button" style="--c:#c42a6c">تم</button></div></div>
+<div class="ov sheet" id="dsh" role="dialog" aria-label="ملصقات عمل الخير"><div class="pan sumpan"><div class="grab"></div><h2>وش سوّيت اليوم؟</h2><div id="dsbody"></div><button class="btn chunk" id="dsclose" type="button" style="--c:#23305a">تم</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -605,7 +694,7 @@ const SFX={
  bloom(){[392,440,523,587,659,784,880,1047,1175,1319,1568].forEach((f,i)=>tone(f,i*.06,.9,'triangle',.08));[523,659,784].forEach(f=>tone(f,.75,1.8,'sine',.08))},
  bell(){tone(880,0,1.4,'sine',.07);tone(1320,.02,1,'sine',.04)}
 };
-const play=n=>{if(sndOn())try{SFX[n]()}catch(e){}};
+const play=n=>{if(root.classList.contains('mourn')&&(n==='done'||n==='bloom'||n==='phase'))n='bell';if(sndOn())try{SFX[n]()}catch(e){}};
 
 /* ---------- plant scene ---------- */
 const NS='http://www.w3.org/2000/svg',svg=$('scene');
@@ -678,7 +767,7 @@ function setTask(day,i,v,fromHome){
  w.d[day][i]=v?1:0;save();
  if(v){vib(15);play('check');if(fromHome)drop();petAward(day,i)}else play('uncheck');
  setTimeout(()=>{const t=scene();if(before<20&&t>=20)setTimeout(celebrate,800)},v&&fromHome?700:0);
- days();tasks(v?i:-1);return true;
+ days();tasks(v?i:-1);streakRow();prPill();return true;
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;play('tap');sel=+b.dataset.i;days();tasks()});
 function onTask(e){
@@ -856,10 +945,11 @@ function petView(quiet){
  }
  petTick();
  $('ptkind').textContent=PK[pt.k][1];$('ptname').textContent=pt.n;
- $('ptdays').textContent=ar(Math.floor((new Date(TODAY)-new Date(pt.born))/864e5)+1);
+ const dr=petDress(pt),cdn=careDays(pt);
+ $('ptdays').textContent=STG[dr.st][0];$('ptgrow').textContent=dr.st===2?ar(cdn)+' يوم رعاية':'باقي '+ar((dr.st?21:7)-cdn)+' أيام رعاية ويكبر';
  const night=isNight(new Date());$('room').classList.toggle('night',night);
  const pb=$('petbtn');
- if(!pb.firstChild||pb.dataset.k!==pt.k){pb.innerHTML=petSVG(pt.k);pb.dataset.k=pt.k}
+ if(!pb.firstChild||pb.dataset.k!==dr.key){pb.innerHTML=petSVG2(pt.k,dr.acc,STG[dr.st][1]);pb.dataset.k=dr.key}
  const svgP=pb.querySelector('.pet');const keep=['eat','hop'].filter(c=>svgP.classList.contains(c));
  svgP.setAttribute('class','pet '+[...petMood(pt),...keep].join(' '));
  $('needs').innerHTML=NEED.map(([k,l,c])=>`<div class="need ${pt.s[k]<30?'low':''}" style="--c:${c}">${ICO[k]}<span class="bar" role="progressbar" aria-label="${l}" aria-valuenow="${Math.round(pt.s[k])}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(3,pt.s[k])}%"></i></span></div>`).join('');
@@ -877,7 +967,7 @@ $('items').addEventListener('click',e=>{
  if(isNight(new Date())){play('uncheck');petSay('ششش… '+pt.n+' نايم، خلّه يرتاح');return}
  if(!pt.it[k]){play('uncheck');petSay('ما عندك '+ITN[k]+'. '+'تجيبه '+ITSRC[k]);return}
  if(pt.s[k]>=97){play('tap');petSay(k==='f'?'شبعان والحمد لله!':k==='w'?'مو عطشان الحين':k==='c'?'نظيف وريحتي حلوة!':'تعبت من اللعب، خلّنا بعدين');return}
- pt.it[k]--;pt.s[k]=Math.min(100,pt.s[k]+35);
+ pt.it[k]--;pt.s[k]=Math.min(100,pt.s[k]+35);petCare(pt);
  const v=Object.values(pt.s);if(pt.sick&&v.every(x=>x>=45)){pt.sick=0;petHealed=true}
  save();vib(12);petFx(k);
  if(k==='f'||k==='w'){play('plink');setTimeout(()=>{petAnim('eat',1100);play('check')},450)}else if(k==='c'){play('phase')}else{petAnim('hop',600);play('done')}
@@ -914,41 +1004,111 @@ function celebrate(){
  $('bShort').textContent=n[0];$('bFull').textContent=n[1];
  const o=$('bloom');o.classList.add('on');vib([40,60,40,60,120]);play('bloom');
  const cols=[n[3],'#7b5cff','#3aa0ff','#fff','#ff6fa8'];
- for(let i=0;i<44;i++){const p=document.createElement('i');p.className='conf';p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.borderRadius=i%2?'50%':'3px';p.style.animationDuration=2.8+Math.random()*2.8+'s';p.style.animationDelay=Math.random()*1.2+'s';o.appendChild(p);setTimeout(()=>p.remove(),7500)}
+ if(!MOURN)for(let i=0;i<44;i++){const p=document.createElement('i');p.className='conf';p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.borderRadius=i%2?'50%':'3px';p.style.animationDuration=2.8+Math.random()*2.8+'s';p.style.animationDelay=Math.random()*1.2+'s';o.appendChild(p);setTimeout(()=>p.remove(),7500)}
  $('bOk').focus();
 }
 $('bOk').onclick=()=>{play('tap');$('bloom').classList.remove('on');garden()};
 
-/* ---------- occasions (Umm al-Qura calendar) ---------- */
+/* ---------- occasions, seasons & themes (Umm al-Qura calendar) ---------- */
 const R=1;
+// [month, day, type f=joy h=mourning, text, theme, onRiwaya, female]
 const OCC=[
- [1,10,'h','ذكرى استشهاد الإمام الحسين عليه السلام، يوم عاشوراء'],[1,25,'h','ذكرى استشهاد الإمام علي بن الحسين زين العابدين عليه السلام',R],
- [2,7,'h','ذكرى استشهاد الإمام الحسن المجتبى عليه السلام',R],[2,17,'h','ذكرى استشهاد الإمام علي بن موسى الرضا عليه السلام',R],[2,20,'h','ذكرى أربعين الإمام الحسين عليه السلام'],[2,28,'h','ذكرى وفاة النبي محمد صلى الله عليه وآله'],
- [3,8,'h','ذكرى استشهاد الإمام الحسن العسكري عليه السلام'],[3,17,'f','مولد النبي محمد صلى الله عليه وآله ومولد الإمام جعفر الصادق عليه السلام'],
- [4,10,'f','مولد الإمام الحسن العسكري عليه السلام',R],
- [5,5,'f','مولد السيدة زينب عليها السلام'],[5,13,'h','ذكرى استشهاد السيدة فاطمة الزهراء عليها السلام',R,1],
- [6,3,'h','ذكرى استشهاد السيدة فاطمة الزهراء عليها السلام',R,1],[6,20,'f','مولد السيدة فاطمة الزهراء عليها السلام'],
- [7,1,'f','مولد الإمام محمد الباقر عليه السلام'],[7,3,'h','ذكرى استشهاد الإمام علي الهادي عليه السلام'],[7,9,'f','مولد عبد الله الرضيع عليه السلام'],[7,10,'f','مولد الإمام محمد الجواد عليه السلام'],[7,13,'f','مولد الإمام علي بن أبي طالب عليه السلام'],[7,15,'h','ذكرى وفاة السيدة زينب عليها السلام',R,1],[7,25,'h','ذكرى استشهاد الإمام موسى الكاظم عليه السلام'],[7,27,'f','ذكرى المبعث النبوي الشريف'],
- [8,3,'f','مولد الإمام الحسين عليه السلام'],[8,4,'f','مولد أبي الفضل العباس عليه السلام'],[8,5,'f','مولد الإمام علي بن الحسين زين العابدين عليه السلام'],[8,11,'f','مولد علي الأكبر عليه السلام'],[8,15,'f','مولد مولانا صاحب العصر والزمان الإمام المهدي عجّل الله تعالى فرجه الشريف'],
- [9,15,'f','مولد الإمام الحسن المجتبى عليه السلام'],[9,19,'h','ذكرى ضربة الإمام علي عليه السلام'],[9,21,'h','ذكرى استشهاد الإمام علي عليه السلام'],
- [10,25,'h','ذكرى استشهاد الإمام جعفر الصادق عليه السلام'],
- [11,11,'f','مولد الإمام علي بن موسى الرضا عليه السلام'],[11,29,'h','ذكرى استشهاد الإمام محمد الجواد عليه السلام',R],
- [12,7,'h','ذكرى استشهاد الإمام محمد الباقر عليه السلام'],[12,15,'f','مولد الإمام علي الهادي عليه السلام',R],[12,18,'f','عيد الغدير الأغر'],[12,24,'f','يوم المباهلة']];
+ [1,10,'h','ذكرى استشهاد الإمام الحسين عليه السلام، يوم عاشوراء','hussain'],[1,25,'h','ذكرى استشهاد الإمام علي بن الحسين زين العابدين عليه السلام','sajjad',R],
+ [2,7,'h','ذكرى استشهاد الإمام الحسن المجتبى عليه السلام','hassan',R],[2,17,'h','ذكرى استشهاد الإمام علي بن موسى الرضا عليه السلام','rida',R],[2,20,'h','ذكرى أربعين الإمام الحسين عليه السلام','hussain'],[2,28,'h','ذكرى وفاة النبي محمد صلى الله عليه وآله','prophet'],
+ [3,8,'h','ذكرى استشهاد الإمام الحسن العسكري عليه السلام','samarra'],[3,17,'f','مولد النبي محمد صلى الله عليه وآله ومولد الإمام جعفر الصادق عليه السلام','prophet'],
+ [4,10,'f','مولد الإمام الحسن العسكري عليه السلام','samarra',R],
+ [5,5,'f','مولد السيدة زينب عليها السلام','zaynab'],[5,13,'h','ذكرى استشهاد السيدة فاطمة الزهراء عليها السلام','fatima',R,1],
+ [6,3,'h','ذكرى استشهاد السيدة فاطمة الزهراء عليها السلام','fatima',R,1],[6,20,'f','مولد السيدة فاطمة الزهراء عليها السلام','fatima'],
+ [7,1,'f','مولد الإمام محمد الباقر عليه السلام','baqir'],[7,3,'h','ذكرى استشهاد الإمام علي الهادي عليه السلام','samarra'],[7,9,'f','مولد عبد الله الرضيع عليه السلام','radi'],[7,10,'f','مولد الإمام محمد الجواد عليه السلام','kadhimiya'],[7,13,'f','مولد الإمام علي بن أبي طالب عليه السلام','kaaba'],[7,15,'h','ذكرى وفاة السيدة زينب عليها السلام','zaynab',R,1],[7,25,'h','ذكرى استشهاد الإمام موسى الكاظم عليه السلام','kadhimiya'],[7,27,'f','ذكرى المبعث النبوي الشريف','mabath'],
+ [8,3,'f','مولد الإمام الحسين عليه السلام','hussain'],[8,4,'f','مولد أبي الفضل العباس عليه السلام','abbas'],[8,5,'f','مولد الإمام علي بن الحسين زين العابدين عليه السلام','sajjad'],[8,11,'f','مولد علي الأكبر عليه السلام','akbar'],[8,15,'f','مولد مولانا صاحب العصر والزمان الإمام المهدي عجّل الله تعالى فرجه الشريف','mahdi'],
+ [9,15,'f','مولد الإمام الحسن المجتبى عليه السلام، ليلة القرقيعان','hassan'],[9,19,'h','ذكرى ضربة الإمام علي عليه السلام','najaf'],[9,21,'h','ذكرى استشهاد الإمام علي عليه السلام','najaf'],
+ [10,1,'f','عيد الفطر المبارك','eid'],[10,25,'h','ذكرى استشهاد الإمام جعفر الصادق عليه السلام','sadiq'],
+ [11,11,'f','مولد الإمام علي بن موسى الرضا عليه السلام','rida'],[11,29,'h','ذكرى استشهاد الإمام محمد الجواد عليه السلام','kadhimiya',R],
+ [12,7,'h','ذكرى استشهاد الإمام محمد الباقر عليه السلام','baqir'],[12,10,'f','عيد الأضحى المبارك','eid'],[12,15,'f','مولد الإمام علي الهادي عليه السلام','samarra',R],[12,18,'f','عيد الغدير الأغر','najaf'],[12,24,'f','يوم المباهلة','prophet']];
+// theme: c1, c2, motif, night sky?
+const TH={
+ prophet:['#1f9d55','#f2c94c','greendome'],kaaba:['#1f9d55','#f2c94c','kaaba'],najaf:['#1f9d55','#f2c94c','dome2'],
+ fatima:['#ff6fa8','#fff2f6','rose'],zaynab:['#7b5cff','#f2c94c','dome1'],hassan:['#2fb35a','#ffd23f','lantern'],
+ hussain:['#ef4b5a','#f2c94c','domeflag'],abbas:['#3aa0ff','#f2c94c','domeflag'],akbar:['#2fb35a','#f2c94c','dome1'],
+ sajjad:['#18b3a6','#f2c94c','book'],baqir:['#ff7a3d','#ffd23f','book'],sadiq:['#e0489a','#ffd23f','book'],
+ kadhimiya:['#5b6cf0','#f2c94c','twin'],rida:['#22a4e0','#f2c94c','doves'],samarra:['#f0a000','#fff1bd','bigdome'],
+ radi:['#7fd0ff','#fffbe6','cradle'],mahdi:['#f2c94c','#fffbe6','lantern',1],mabath:['#1f9d55','#fffbe6','rays'],
+ eid:['#ff6fa8','#ffd23f','lantern'],ramadan:['#7b5cff','#f2c94c','lantern',1]};
 let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'})}catch(e){}
 function hmd(d){if(!HF)return null;try{const ps=HF.formatToParts(d);return [+ps.find(x=>x.type==='month').value,+ps.find(x=>x.type==='day').value]}catch(e){return null}}
-function occFind(){for(let i=0;i<6;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),h=hmd(d);if(!h)return null;const o=OCC.find(x=>x[0]===h[0]&&x[1]===h[1]);if(o)return {o,i}}return null}
+function season(h){
+ if(!h)return null;const [m,d]=h;
+ if(m===1&&d<=13)return [1,d,'h','أيام محرم الحرام، أيام عزاء الإمام الحسين عليه السلام','hussain'];
+ if(m===9)return [9,d,'r','شهر رمضان المبارك','ramadan'];
+ if(m===10&&d<=3)return [10,d,'f','أيام عيد الفطر المبارك','eid'];
+ if(m===12&&d>=10&&d<=13)return [12,d,'f','أيام عيد الأضحى المبارك','eid'];
+ return null;
+}
+function occFind(){
+ const h0=hmd(now);if(!h0)return null;
+ const o0=OCC.find(x=>x[0]===h0[0]&&x[1]===h0[1]);if(o0)return {o:o0,i:0};
+ const s=season(h0);if(s)return {o:s,i:0,season:1};
+ for(let i=1;i<6;i++){const h=hmd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));const o=h&&OCC.find(x=>x[0]===h[0]&&x[1]===h[1]);if(o)return {o,i}}
+ return null;
+}
 const OCN=occFind();
-const STAR='<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',CANDLE='<svg viewBox="0 0 24 24"><path d="M9 21h6M10 21V11h4v10M12 8c-1.2-1-1.2-2.6 0-4 1.2 1.4 1.2 3 0 4z"/></svg>';
+const TODAY_T=OCN&&OCN.i===0?OCN.o:null;            // today's occasion or season
+const MOURN=!!(TODAY_T&&TODAY_T[2]==='h');
+const THM=TODAY_T?TH[TODAY_T[4]]:null;
+root.classList.toggle('mourn',MOURN);
+/* motifs, drawn in a 120x120 box standing on y=120 */
+function dome(c,{mins=0,flag='',small=0}={}){
+ const g='#f2c94c',w=small?.7:1;
+ let s='';
+ if(mins)s+=[14,106].map(x=>`<rect x="${x-4}" y="34" width="8" height="86" fill="${c}"/><path d="M${x-6} 36 q6 -14 12 0z" fill="${g}"/><path d="M${x} 22 v-6" stroke="${g}" stroke-width="2"/>`).join('');
+ s+=`<g transform="translate(60 120) scale(${w}) translate(-60 -120)"><rect x="22" y="92" width="76" height="28" fill="${c}"/><rect x="36" y="74" width="48" height="20" fill="${c}"/><path d="M32 76 C30 48 60 36 60 18 C60 36 90 48 88 76Z" fill="${g}"/><path d="M60 18 V6" stroke="${g}" stroke-width="3"/><circle cx="60" cy="5" r="3" fill="${g}"/>${flag?`<path d="M60 6 l18 5 l-18 6z" fill="${flag}"/>`:''}<rect x="52" y="102" width="16" height="18" rx="8" fill="#000" opacity=".25"/></g>`;
+ return s;
+}
+function motif(name,c1,c2,dark){
+ const ink=dark?'#1c2140':c1;
+ switch(name){
+  case 'greendome':return dome(ink,{mins:1}).replace(/#f2c94c/g,dark?'#4a5070':'#2fb35a');
+  case 'dome1':return dome(ink);
+  case 'dome2':return dome(ink,{mins:1});
+  case 'domeflag':return dome(ink,{mins:1,flag:dark?'#111':'#ef4b5a'});
+  case 'twin':return `<g transform="translate(-22 0)">${dome(ink,{small:1})}</g><g transform="translate(22 0)">${dome(ink,{small:1})}</g>`+[6,114].map(x=>`<rect x="${x-3}" y="40" width="6" height="80" fill="${ink}"/><path d="M${x-5} 42 q5 -12 10 0z" fill="#f2c94c"/>`).join('');
+  case 'bigdome':return `<rect x="10" y="96" width="100" height="24" fill="${ink}"/><path d="M18 98 C14 50 60 30 60 14 C60 30 106 50 102 98Z" fill="#f2c94c"/><path d="M60 14V4" stroke="#f2c94c" stroke-width="3"/>`;
+  case 'kaaba':return `<path d="M22 44 L60 34 L98 44 V120 H22Z" fill="#1d1d1d"/><path d="M22 56 L60 46 L98 56 V64 L60 54 L22 64Z" fill="#f2c94c"/><rect x="70" y="84" width="14" height="30" fill="#f2c94c" opacity=".85"/>`;
+  case 'rose':return [[60,58,22],[36,80,16],[84,80,16]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${dark?'#4a5070':c1}"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="${dark?'#6a7090':'#ff9cc6'}"/><circle cx="${x}" cy="${y}" r="${r*.22}" fill="${dark?'#2b2f4a':'#ff4f8f'}"/>`).join('')+`<path d="M60 80 V120 M36 96 L50 120 M84 96 L70 120" stroke="${dark?'#2b2f4a':'#2fb35a'}" stroke-width="4"/>`;
+  case 'book':return `<path d="M60 46 C46 36 26 36 14 42 V106 C26 100 46 100 60 110 C74 100 94 100 106 106 V42 C94 36 74 36 60 46Z" fill="${dark?'#2b2f4a':'#fff'}" stroke="${ink}" stroke-width="5"/><path d="M60 46 V110" stroke="${ink}" stroke-width="4"/><path d="M26 58 h22 M26 70 h22 M72 58 h22 M72 70 h22 M26 82 h16 M72 82 h16" stroke="${dark?'#6a7090':c1}" stroke-width="3" stroke-linecap="round"/><path d="M60 28 l4 -10 M44 32 l-6 -8 M76 32 l6 -8" stroke="${dark?'#6a7090':'#f2c94c'}" stroke-width="3" stroke-linecap="round"/>`;
+  case 'lantern':return lan(60,30,dark?'#4a5070':c1,1.1)+lan(24,56,dark?'#4a5070':c2,.75)+lan(96,56,dark?'#4a5070':'#7b5cff',.75);
+  case 'moon':return `<circle cx="60" cy="54" r="40" fill="#fff6d6" opacity=".35"/><circle cx="60" cy="54" r="28" fill="#fffbe6"/>`+lan(20,76,c1,.6)+lan(100,76,c1,.6);
+  case 'crescent':return `<path d="M76 22 a36 36 0 1 0 0 64 a28 28 0 1 1 0 -64z" fill="#fff1bd"/><path d="M92 40 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#fff1bd"/>`+lan(30,80,c1,.65);
+  case 'cradle':return `<path d="M18 70 a42 42 0 0 0 84 0z" fill="${dark?'#4a5070':c1}"/><path d="M14 70 h92" stroke="${dark?'#2b2f4a':'#fff'}" stroke-width="5" stroke-linecap="round"/><path d="M30 110 q30 14 60 0" stroke="${dark?'#2b2f4a':'#f2c94c'}" stroke-width="5" fill="none"/><path d="M60 22 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#f2c94c"/>`;
+  case 'doves':return dome(ink,{mins:1})+[[20,30],[96,22],[84,44]].map(([x,y])=>`<path d="M${x} ${y} q6 -6 12 0 q6 -6 12 0 q-6 4 -12 1 q-6 3 -12 -1z" fill="#fff" stroke="#9fb4d6" stroke-width="1.5"/>`).join('');
+  case 'rays':return `<circle cx="60" cy="60" r="24" fill="#fffbe6"/>`+Array.from({length:12},(_,i)=>`<path d="M60 60 L${60+52*Math.cos(i*Math.PI/6)} ${60+52*Math.sin(i*Math.PI/6)}" stroke="#f2c94c" stroke-width="4" stroke-linecap="round" opacity=".8"/>`).join('');
+ }
+ return '';
+}
+function lan(x,y,c,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -26 V-14" stroke="#c9a24a" stroke-width="2"/><path d="M-9 -14 h18 l-4 -6 h-10z" fill="#c9a24a"/><path d="M-12 -14 L12 -14 L16 6 L8 22 H-8 L-16 6Z" fill="${c}"/><path d="M-6 -8 L6 -8 L9 6 L4 16 H-4 L-9 6Z" fill="#fff6c8" opacity=".85"/><path d="M-8 22 h16 l-3 6 h-10z" fill="#c9a24a"/></g>`}
+function bunting(cols){let s='<path d="M0 2 Q130 22 270 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/>';for(let i=0;i<14;i++){const t=(i+.5)/14,x=270*t,y=2+(1-Math.pow(2*t-1,2))*10-(t*2);s+=`<path d="M${x-7} ${y} L${x+7} ${y} L${x} ${y+13}Z" fill="${cols[i%cols.length]}"/>`}return s}
+function themeScene(){
+ const stops=document.querySelectorAll('#gs stop'),sun=$('sunG'),moon=$('moonG'),stars=$('starsG'),deco=$('decoG'),mt=$('motifG');
+ const night=MOURN||(THM&&THM[3]);
+ const sky=MOURN?['#2b3157','#5a5d86','#b9a9c4','#b9a9c4']:night?['#1b2a5c','#3b4f9a','#f6d9a8','#f6d9a8']:['#7fd0ff','#bfeaff','#ffefd2','#ffefd2'];
+ stops.forEach((s,i)=>s.setAttribute('stop-color',sky[i]));
+ root.classList.toggle('nightsky',!!night);sun.style.display=night?'none':'';moon.style.display=night?'':'none';stars.style.display=night?'':'none';
+ deco.innerHTML=!THM||MOURN||THM[3]?'':bunting([THM[0],THM[1],'#fff']);
+ const full=TODAY_T&&TODAY_T[4]==='mahdi';moon.innerHTML=full?'<circle cx="320" cy="104" r="52" fill="#fff6d6" opacity=".2"/><circle cx="320" cy="104" r="30" fill="#fff6d6"/>':'<circle cx="320" cy="104" r="46" fill="#fff6d6" opacity=".18"/><path d="M332 76 a30 30 0 1 0 0 56 a23 23 0 1 1 0 -56z" fill="#fff3c4"/>';
+ mt.innerHTML=THM?`<g transform="translate(6 178) scale(1)" opacity="${MOURN?.95:1}">${motif(THM[2],THM[0],THM[1],MOURN)}</g>`:'';
+ if(MOURN){$('tc').setAttribute('content','#2b3157')}
+}
 const inD=i=>i===1?'بكرة':i===2?'بعد يومين':'بعد '+ar(i)+' أيام';
 function occ(){
  const e=$('occ');if(!OCN){e.hidden=true;return}
- const {o,i}=OCN,f=o[2]==='f',r=o[4]?'<i> (على رواية)</i>':'';
- const act=f?'صلِّ على محمد وآل محمد عشر مرات، وهنّئ أهلك':'اقرأ سورة الفاتحة وأهدِ ثوابها '+(o[5]?'لروحها الطاهرة':'لروحه الطاهرة');
+ const {o,i}=OCN,ty=o[2],r=o[5]?'<i> (على رواية)</i>':'',th=TH[o[4]]||TH.prophet;
+ const act=ty==='h'?'اقرأ سورة الفاتحة وأهدِ ثوابها '+(o[6]?'لروحها الطاهرة':(o[4]==='hussain'&&OCN.season?'للإمام الحسين عليه السلام':'لروحه الطاهرة')):ty==='r'?'اقرأ ولو صفحة من القرآن الكريم اليوم':'صلِّ على محمد وآل محمد عشر مرات، وهنّئ أهلك';
  const pr=prof(),done=!!(pr.oc&&pr.oc[TODAY]);
- e.className='occ'+(f?'':' h');e.hidden=false;
- e.innerHTML=`<span class="oi">${f?STAR:CANDLE}</span><span class="ot"><small>${i?inD(i):'مناسبة اليوم'}</small><b>${o[3]}${r}</b>${i?'':`<p>${act}</p>`}</span>${i?'':`<button type="button" id="ocb" aria-pressed="${done}">${done?'تقبّل الله':'سوّيتها'}</button>`}`;
+ e.className='occ'+(i?' soon':ty==='h'?' h':' f');e.hidden=false;
+ if(!i)e.style.setProperty('--o1',th[0]),e.style.setProperty('--o2',th[1]);
+ e.innerHTML=`<span class="oi"><svg viewBox="0 0 120 120">${motif(th[2],th[0],th[1],ty==='h')}</svg></span><span class="ot"><small>${i?inD(i):OCN.season?'هالأيام':'مناسبة اليوم'}</small><b>${o[3]}${r}</b>${i?'':`<p>${act}</p>`}</span>${i?'':`<button type="button" id="ocb" aria-pressed="${done}">${done?'تقبّل الله':'سوّيتها'}</button>`}`;
 }
-$('occ').addEventListener('click',e=>{if(!e.target.closest('#ocb'))return;const pr=prof();pr.oc=pr.oc||{};if(pr.oc[TODAY])return;pr.oc[TODAY]=1;save();play('done');vib([30,40,30]);toast('تقبّل الله منك');occ()});
+$('occ').addEventListener('click',e=>{if(!e.target.closest('#ocb'))return;const pr=prof();pr.oc=pr.oc||{};if(pr.oc[TODAY])return;pr.oc[TODAY]=1;save();play(MOURN?'bell':'done');vib([30,40,30]);toast('تقبّل الله منك');occ()});
 
 /* ---------- weekly summary for Baba ---------- */
 const YES='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
@@ -957,25 +1117,215 @@ function weekDates(){const st=new Date(now.getFullYear(),now.getMonth(),now.getD
 function sumData(){
  const pr=prof(),w=wk(pr,WK),dates=weekDates(),cnt=o=>dates.filter(d=>o&&o[d]).length;
  const rr=pr.rr||{};
- return {pr,w,t:tot(w),tb:cnt(pr.tbd),hd:dates.filter(d=>rr[d]&&rr[d].h).length,du:dates.filter(d=>rr[d]&&rr[d].u).length,bl:Math.min(blooms(pr).length,14)};
+ const gd=pr.gd||{};
+ return {pr,w,gd:dates.reduce((a,d)=>a+((gd[d]||[]).length),0),sk:streak().n,t:tot(w),tb:cnt(pr.tbd),hd:dates.filter(d=>rr[d]&&rr[d].h).length,du:dates.filter(d=>rr[d]&&rr[d].u).length,bl:Math.min(blooms(pr).length,14)};
 }
 function summary(){
  const x=sumData();
  $('sumh').textContent='ملخص أسبوع '+x.pr.name;
  $('sumbody').innerHTML=`<p class="sumsub">${ar(x.t)} من ${ar(20)} قطرة هالأسبوع${x.t>=20?'، ونبتته تفتّحت':''}</p>
  <table class="sumt"><thead><tr><th></th>${SHORT.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${DAYS.map((d,i)=>`<tr><td>${d}</td>${x.w.d[i].map((v,k)=>`<td>${v?`<span class="y" style="--c:${TASKS[k][2]}">${YES}</span>`:'<span class="n"></span>'}</td>`).join('')}</tr>`).join('')}</tbody></table>
- <div class="sumstats"><div><b>${ar(x.tb)}</b>أيام تسبيح الزهراء</div><div><b>${ar(x.hd)}</b>أيام حديث اليوم</div><div><b>${ar(x.du)}</b>أيام دعاء اليوم</div></div>`;
+ <div class="sumstats"><div><b>${ar(x.tb)}</b>أيام تسبيح الزهراء</div><div><b>${ar(x.hd)}</b>أيام حديث اليوم</div><div><b>${ar(x.du)}</b>أيام دعاء اليوم</div><div><b>${ar(x.gd)}</b>ملصقات عمل خير</div><div><b>${ar(x.sk)}</b>أيام ورا بعض</div><div><b>${ar(x.bl)}</b>زهور الحديقة</div></div>`;
  $('sum').classList.add('on');
 }
 function sumText(){
  const x=sumData();
- return ['ملخص أسبوع '+x.pr.name+' في حديقة الأنوار','قطرات النبتة: '+ar(x.t)+' من '+ar(20)+(x.t>=20?' (تفتّحت)':''),...DAYS.map((d,i)=>d+': '+ar(x.w.d[i].filter(Boolean).length)+' من '+ar(4)+' مهام'),'تسبيح الزهراء عليها السلام: '+ar(x.tb)+' أيام','حديث اليوم: '+ar(x.hd)+' أيام، دعاء اليوم: '+ar(x.du)+' أيام','زهور الحديقة: '+ar(x.bl)+' من '+ar(14)].join('\n');
+ return ['ملخص أسبوع '+x.pr.name+' في حديقة الأنوار','قطرات النبتة: '+ar(x.t)+' من '+ar(20)+(x.t>=20?' (تفتّحت)':''),...DAYS.map((d,i)=>d+': '+ar(x.w.d[i].filter(Boolean).length)+' من '+ar(4)+' مهام'),'تسبيح الزهراء عليها السلام: '+ar(x.tb)+' أيام','حديث اليوم: '+ar(x.hd)+' أيام، دعاء اليوم: '+ar(x.du)+' أيام','ملصقات عمل الخير: '+ar(x.gd),'سلسلة الأيام: '+ar(x.sk),'زهور الحديقة: '+ar(x.bl)+' من '+ar(14)].join('\n');
 }
 $('gsum').onclick=()=>{play('tap');summary()};
 $('esum').onclick=()=>{play('tap');$('sheet').classList.remove('on');summary()};
 $('sumclose').onclick=()=>{play('tap');$('sum').classList.remove('on')};
 $('sum').addEventListener('click',e=>{if(e.target.id==='sum')$('sum').classList.remove('on')});
 $('sumshare').onclick=async()=>{play('tap');const t=sumText();try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('نسخت الملخص، الصقه لبابا')}catch(e){toast('ما قدرت أنسخ')}};
+
+/* ---------- prayer times (offline, PrayTimes-style) ---------- */
+const PR={
+ dtr:d=>d*Math.PI/180,rtd:r=>r*180/Math.PI,
+ sin(d){return Math.sin(this.dtr(d))},cos(d){return Math.cos(this.dtr(d))},tan(d){return Math.tan(this.dtr(d))},
+ asin(x){return this.rtd(Math.asin(x))},acos(x){return this.rtd(Math.acos(x))},atan2(y,x){return this.rtd(Math.atan2(y,x))},
+ fix(a,b){a=a-b*Math.floor(a/b);return a<0?a+b:a},
+ julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5},
+ sun(jd){const D=jd-2451545,g=this.fix(357.529+.98560028*D,360),q=this.fix(280.459+.98564736*D,360),L=this.fix(q+1.915*this.sin(g)+.02*this.sin(2*g),360),e=23.439-.00000036*D;
+  const RA=this.fix(this.atan2(this.cos(e)*this.sin(L),this.cos(L))/15,24);return {decl:this.asin(this.sin(e)*this.sin(L)),eqt:q/15-RA}},
+ times(date,lat,lng,tz,method){
+  const jd=this.julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/(15*24);
+  const mid=t=>this.fix(12-this.sun(jd+t).eqt,24);
+  const ang=(a,t,ccw)=>{const dc=this.sun(jd+t).decl,n=mid(t),T=this.acos((-this.sin(a)-this.sin(dc)*this.sin(lat))/(this.cos(dc)*this.cos(lat)))/15;return n+(ccw?-T:T)};
+  const M=method==='uq'?{f:18.5,m:0}:{f:16,m:4};
+  const r={fajr:ang(M.f,5/24,true),sunrise:ang(.833,6/24,true),dhuhr:mid(12/24),sunset:ang(.833,18/24,false)};
+  r.maghrib=M.m?ang(M.m,18/24,false):r.sunset;
+  for(const k in r)r[k]+=tz-lng/15;
+  return r;
+ }
+};
+const CITIES=[
+ ['الدمام',26.4207,50.0888,3],['القطيف',26.5196,50.0115,3],['الأحساء',25.3833,49.5866,3],['الخبر',26.2172,50.1971,3],['الرياض',24.7136,46.6753,3],
+ ['جدة',21.4858,39.1925,3],['مكة المكرمة',21.4225,39.8262,3],['المدينة المنورة',24.4672,39.6111,3],['المنامة',26.2235,50.5876,3],['الكويت',29.3759,47.9774,3],
+ ['الدوحة',25.2854,51.531,3],['دبي',25.2048,55.2708,4],['مسقط',23.588,58.3829,4],['كربلاء',32.616,44.0249,3],['النجف',32.0259,44.3462,3],
+ ['الكاظمية، بغداد',33.3796,44.3383,3],['سامراء',34.1981,43.8743,3],['مشهد',36.2972,59.6067,3.5],['قم',34.6416,50.8746,3.5],['دمشق',33.5138,36.2765,3]];
+const PLB={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر والعصر',maghrib:'المغرب والعشاء'};
+const PSH={fajr:'الفجر',dhuhr:'الظهر',maghrib:'المغرب'};
+function prSet(){S.pray=S.pray||{c:0,m:'jafari',o:{fajr:0,dhuhr:0,maghrib:0}};return S.pray}
+function prPlace(){const p=prSet();if(p.gps)return {n:'موقعي الحالي',lat:p.gps[0],lng:p.gps[1],tz:-new Date().getTimezoneOffset()/60};const c=CITIES[p.c]||CITIES[0];return {n:c[0],lat:c[1],lng:c[2],tz:c[3]}}
+function prToday(d){const p=prSet(),pl=prPlace(),t=PR.times(d||now,pl.lat,pl.lng,pl.tz,p.m);for(const k of ['fajr','dhuhr','maghrib'])t[k]+=(p.o[k]||0)/60;return t}
+function hhmm(h){h=PR.fix(h+.5/60,24);let H=Math.floor(h),m=Math.floor((h-H)*60);const ap=H<12?'ص':'م';H=H%12||12;return ar(H)+':'+(m<10?ar(0):'')+ar(m)+' '+ap}
+function nowH(){const d=new Date(),pl=prPlace(),dev=-d.getTimezoneOffset()/60;return d.getHours()+d.getMinutes()/60+(pl.tz-dev)}
+function prNext(){
+ const t=prToday(),h=nowH();
+ for(const k of ['fajr','dhuhr','maghrib'])if(t[k]>h)return {k,at:t[k],left:t[k]-h};
+ const tm=prToday(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1));return {k:'fajr',at:tm.fajr,left:tm.fajr+24-h};
+}
+const leftTxt=x=>{const m=Math.round(x*60),H=Math.floor(m/60),M=m%60;return 'بعد '+(H?(H===1?'ساعة':H===2?'ساعتين':ar(H)+' ساعات')+(M?' و':''):'')+(M?ar(M)+' د':'')};
+function prPill(){
+ const e=$('pray');if(!e)return;const t=prToday(),h=nowH(),pr=prof();
+ const dhuhrDue=h>=t.dhuhr&&h<t.maghrib&&!(wk(pr,WK).d[tday]||[])[0]&&today>=0;
+ if(dhuhrDue){e.className='pray due';e.innerHTML=`${PIC}<span>أذّن الظهر، صلّيت؟</span>`;return}
+ const n=prNext();e.className='pray';e.innerHTML=`${PIC}<span>${PSH[n.k]} ${hhmm(n.at)}<small>${leftTxt(n.left)}</small></span>`;
+}
+const PIC='<svg viewBox="0 0 24 24"><path d="M12 3c-1.6 1.8-1.6 3.4 0 4.6 1.6-1.2 1.6-2.8 0-4.6zM7 21V12a5 5 0 0 1 10 0v9M4 21h16M10 21v-4a2 2 0 0 1 4 0v4"/></svg>';
+function prSheet(){
+ const p=prSet(),t=prToday(),pl=prPlace();
+ $('prbody').innerHTML=`<p class="sumsub">${pl.n} · ${hijri||''}</p>
+ <div class="prlist">${['fajr','sunrise','dhuhr','maghrib'].map(k=>`<div class="pr-r${k==='sunrise'?' dim':''}"><b>${PLB[k]}</b><span>${hhmm(t[k])}</span></div>`).join('')}</div>
+ <label class="lab" for="prcity">المدينة</label>
+ <select id="prcity" class="ein">${CITIES.map((c,i)=>`<option value="${i}" ${!p.gps&&p.c===i?'selected':''}>${c[0]}</option>`).join('')}${p.gps?'<option value="gps" selected>موقعي الحالي</option>':''}</select>
+ <button class="btn chunk prgps" id="prgps" type="button">استخدم موقعي الحالي</button>
+ <details class="prmore"><summary>تعديل الحساب</summary>
+  <div class="prm"><button type="button" data-m="jafari" aria-pressed="${p.m==='jafari'}">جعفري</button><button type="button" data-m="uq" aria-pressed="${p.m==='uq'}">أم القرى</button></div>
+  ${['fajr','dhuhr','maghrib'].map(k=>`<div class="pro"><span>${PSH[k]}</span><button type="button" data-o="${k}" data-d="-1" aria-label="أنقص دقيقة">−</button><b>${(p.o[k]>0?'+':'')+ar(p.o[k])} د</b><button type="button" data-o="${k}" data-d="1" aria-label="زد دقيقة">+</button></div>`).join('')}
+  <p class="prn">لو تقويم منطقتكم يختلف بدقيقة أو دقيقتين، عدّلها هنا</p>
+ </details>`;
+ $('prsh').classList.add('on');
+}
+$('prbody').addEventListener('change',e=>{if(e.target.id!=='prcity')return;const p=prSet();if(e.target.value==='gps')return;p.c=+e.target.value;delete p.gps;save();prSheet();prPill()});
+$('prbody').addEventListener('click',e=>{
+ const p=prSet(),m=e.target.closest('[data-m]'),o=e.target.closest('[data-o]');
+ if(m){p.m=m.dataset.m;save();play('tap');prSheet();prPill();const d=$('prbody').querySelector('details');if(d)d.open=true;return}
+ if(o){p.o[o.dataset.o]=Math.max(-15,Math.min(15,(p.o[o.dataset.o]||0)+ +o.dataset.d));save();play('tap');prSheet();prPill();const d=$('prbody').querySelector('details');if(d)d.open=true;return}
+ if(e.target.closest('#prgps')){
+  if(!navigator.geolocation){toast('الجوال ما يدعم تحديد الموقع');return}
+  toast('أحدد موقعك…');
+  navigator.geolocation.getCurrentPosition(pos=>{p.gps=[+pos.coords.latitude.toFixed(4),+pos.coords.longitude.toFixed(4)];save();play('check');prSheet();prPill();toast('تم، المواقيت حسب موقعك')},()=>toast('ما قدرت أحدد الموقع، اختر المدينة'),{timeout:15000,maximumAge:36e5});
+ }
+});
+$('prclose').onclick=()=>{play('tap');$('prsh').classList.remove('on')};
+$('prsh').addEventListener('click',e=>{if(e.target.id==='prsh')$('prsh').classList.remove('on')});
+setInterval(()=>{if(cur==='home'&&S.a&&S.p[S.a])prPill()},60000);
+$('pray').onclick=()=>{play('tap');prSheet()};
+
+/* ---------- pet growth & wardrobe ---------- */
+const PGEO={dove:{hy:60,ey:110,ny:166,tc:'#c9d6ea'},cat:{hy:56,ey:102,ny:158,tc:'#f3a85e'},lamb:{hy:48,ey:112,ny:156,tc:'#e3d4ba'}};
+const ACCS=[
+ {id:'scarf',slot:'neck',n:'وشاح',cd:2},{id:'bow',slot:'head',n:'فيونكة',bl:1},{id:'glasses',slot:'face',n:'نظارة',cd:7},
+ {id:'cap',slot:'head',n:'طاقية',cd:12},{id:'flowers',slot:'head',n:'تاج ورد',bl:2},{id:'crown',slot:'head',n:'تاج ذهبي',cd:21}];
+const STG=[['صغير',.74],['يكبر',.88],['كبير',1]];
+function accSVG(id,k,mourn){
+ const g=PGEO[k],hy=g.hy,ey=g.ey,ny=g.ny;
+ switch(id){
+  case 'scarf':{const c=mourn?'#1d1d24':'#ef4b5a';return `<path d="M58 ${ny-8} q42 16 84 0 l2 13 q-44 18 -88 0z" fill="${c}"/><path d="M116 ${ny+3} l14 26 l-18 -7z" fill="${c}"/><path d="M60 ${ny-6} q40 14 80 0" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/>`}
+  case 'bow':return `<g transform="translate(134 ${hy+16}) rotate(18)"><path d="M0 0 l-17 -11 v22z M0 0 l17 -11 v22z" fill="#ff6fa8" stroke="#fff" stroke-width="2"/><circle r="5.5" fill="#ff4f8f" stroke="#fff" stroke-width="2"/></g>`;
+  case 'glasses':return `<g fill="rgba(255,255,255,.25)" stroke="#23305a" stroke-width="3.2"><circle cx="80" cy="${ey}" r="15"/><circle cx="120" cy="${ey}" r="15"/></g><path d="M95 ${ey-2} q5 -4 10 0" stroke="#23305a" stroke-width="3" fill="none"/>`;
+  case 'cap':return `<path d="M66 ${hy+18} a34 22 0 0 1 68 0 z" fill="#fff" stroke="#d6e0ef" stroke-width="2.5"/><path d="M70 ${hy+13} h60" stroke="#7fd0ff" stroke-width="2.4" stroke-dasharray="3 5"/><path d="M78 ${hy+5} h44" stroke="#7fd0ff" stroke-width="2.4" stroke-dasharray="3 5"/>`;
+  case 'flowers':return [72,86,100,114,128].map((x,i)=>{const y=hy+10-Math.sin(i/4*Math.PI)*8,c=['#ff6fa8','#ffd23f','#7b5cff','#ffd23f','#ff6fa8'][i];return `<circle cx="${x}" cy="${y}" r="7.5" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff6b0"/>`}).join('')+`<path d="M66 ${hy+14} q34 -20 68 0" stroke="#2fb35a" stroke-width="3" fill="none"/>`;
+  case 'crown':return `<path d="M74 ${hy+16} l4 -22 l11 13 l11 -18 l11 18 l11 -13 l4 22z" fill="#f2c94c" stroke="#d39e00" stroke-width="2.4" stroke-linejoin="round"/><circle cx="100" cy="${hy+8}" r="3.4" fill="#ef4b5a"/><circle cx="86" cy="${hy+11}" r="2.6" fill="#3aa0ff"/><circle cx="114" cy="${hy+11}" r="2.6" fill="#2fb35a"/>`;
+ }
+ return '';
+}
+const careDays=pt=>Object.values(pt.cd||{}).filter(v=>v>=2).length;
+const stageOf=pt=>{const c=careDays(pt);return c>=21?2:c>=7?1:0};
+function accUnlocked(a,pt){const pr=prof();return a.cd?careDays(pt)>=a.cd:Math.min(blooms(pr).length,14)>=a.bl}
+function petDress(pt){
+ const st=stageOf(pt),w0=pt.wear||{},mourn=MOURN,w={};
+ for(const sl in w0){const a=ACCS.find(x=>x.id===w0[sl]);if(a&&accUnlocked(a,pt))w[sl]=w0[sl]}
+ let acc='';
+ const neck=mourn?'scarf':w.neck,head=w.head&&!(mourn&&w.head!=='cap')?w.head:'',face=w.face;
+ if(neck)acc+=accSVG('scarf',pt.k,mourn);
+ if(face)acc+=accSVG(face,pt.k);
+ if(head)acc+=accSVG(head,pt.k);
+ if(st===0&&pt.k!=='dove'&&!head)acc+=`<path d="M98 ${PGEO[pt.k].hy+6} q-7 -13 4 -16 q-6 7 2 11" fill="none" stroke="${PGEO[pt.k].tc}" stroke-width="4.5" stroke-linecap="round"/>`;
+ return {st,acc,key:pt.k+st+(neck||'')+(head||'')+(face||'')+(mourn?'m':'')};
+}
+function petSVG2(k,acc,scale){
+ return petSVG(k).replace('<g class="pb">',`<g transform="translate(100 200) scale(${scale}) translate(-100 -200)"><g class="pb">`).replace('</g><g class="flies"',acc+'</g></g><g class="flies"');
+}
+function wardrobe(){
+ const pt=prof().pet;if(!pt)return;const w=pt.wear||{};
+ $('wrbody').innerHTML=`<p class="sumsub">${STG[stageOf(pt)][0]} · ${ar(careDays(pt))} يوم رعاية</p><div class="wr">${ACCS.map(a=>{const ok=accUnlocked(a,pt),on=w[a.slot]===a.id;return `<button class="wri chunk ${ok?'':'lock'}" type="button" data-a="${a.id}" aria-pressed="${on}" ${ok?'':'aria-disabled="true"'}>${petSVG2(pt.k,accSVG(a.id,pt.k),1).replace('class="pet"','class="pet happy"')}<b>${a.n}</b><small>${ok?(on?'لابسه':'جرّبه'):a.cd?'بعد '+ar(a.cd)+' أيام رعاية':'بعد '+ar(a.bl)+(a.bl===1?' زهرة':' زهور')+' في الحديقة'}</small></button>`}).join('')}</div>
+ <p class="prn">يوم الرعاية: يوم تعطي فيه صديقك غرضين أو أكثر${MOURN?'. اليوم يلبس وشاح أسود احترامًا للمناسبة':''}</p>`;
+ $('wrsh').classList.add('on');
+}
+$('wrbody').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const pt=prof().pet,a=ACCS.find(x=>x.id===b.dataset.a);
+ if(!accUnlocked(a,pt)){play('uncheck');toast(b.querySelector('small').textContent);return}
+ pt.wear=pt.wear||{};pt.wear[a.slot]=pt.wear[a.slot]===a.id?'':a.id;save();play('check');wardrobe();petView(true);
+});
+$('wrclose').onclick=()=>{play('tap');$('wrsh').classList.remove('on')};
+$('wrsh').addEventListener('click',e=>{if(e.target.id==='wrsh')$('wrsh').classList.remove('on')});
+$('ptwr').onclick=()=>{play('tap');wardrobe()};
+function petCare(pt){
+ pt.cd=pt.cd||{};pt.cd[TODAY]=(pt.cd[TODAY]||0)+1;
+ const st=stageOf(pt);
+ if(st>(pt.stage||0)){pt.stage=st;save();setTimeout(()=>{petAnim('hop',600);play(MOURN?'bell':'bloom');petSay('ما شاء الله! '+pt.n+' كبر وصار '+STG[st][0]+'!');toast(pt.n+' كبر!')},1400)}
+}
+
+/* ---------- good-deed stickers ---------- */
+const DEEDS=[
+ ['mama','ساعدت ماما','#ff6fa8','M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
+ ['baba','ساعدت بابا','#3aa0ff','M4 11l8-7 8 7v9H4zM10 20v-5h4v5'],
+ ['salam','سلّمت أول','#2fb35a','M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10.5V5a1.5 1.5 0 0 1 3 0v5.5M13 10.5V6a1.5 1.5 0 0 1 3 0v5M16 10a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.4-4.3a1.5 1.5 0 0 1 2.6-1.5L7 14'],
+ ['sadaqa','تصدّقت','#e09a00','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v10M15 9.2c-.4-1-1.6-1.7-3-1.7-1.7 0-3 .8-3 2s1.3 1.7 3 2.3 3 1.1 3 2.4-1.3 2-3 2c-1.4 0-2.6-.6-3-1.6'],
+ ['grand','زرت جدي وجدتي','#7b5cff','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.3-5 5-5s5 2 5 5M11 20c0-3 2.3-5 5-5s5 2 5 5'],
+ ['forgive','سامحت أحد زعّلني','#18b3a6','M3 12l4-4 4 2.5 3-2.5 3.5 1 3.5 3.5M7 13.5l3.2 3.2a1.4 1.4 0 0 0 2-2M11 18l1 1a1.4 1.4 0 0 0 2-2M14 16l1 1a1.4 1.4 0 0 0 2-2l-3.4-3.4'],
+ ['kind','قلت كلمة حلوة','#e0489a','M4 5h16v10H9.5L5 19v-4H4zM8.5 10h.01M12 10h.01M15.5 10h.01'],
+ ['share','شاركت أغراضي','#ff7a3d','M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2.2-3.5-6-3-5 0M12 7c2.2-3.5 6-3 5 0'],
+ ['smile','ابتسمت بوجه أحد','#d39e00','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 14a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01'],
+ ['help','ساعدت أحد محتاج','#5b6cf0','M12 20c-4-2.8-8-6-8-10l3-3 5 4 5-4 3 3c0 4-4 7.2-8 10z']];
+const stk=(d,sz)=>`<span class="stk" style="--c:${d[2]};--r:${((d[0].length*37)%14)-7}deg;${sz?`--s:${sz}px`:''}"><svg viewBox="0 0 24 24"><path d="${d[3]}"/></svg></span>`;
+const todayDeeds=()=>{const pr=prof();pr.gd=pr.gd||{};return pr.gd[TODAY]||[]};
+function deedCard(){
+ const t=todayDeeds(),e=$('deedc');
+ e.innerHTML=`<div class="dc-t"><b>عمل خير اليوم</b><small>${t.length?'ما شاء الله! '+ar(t.length)+(t.length===1?' ملصق':' ملصقات'):'سوّيت شي حلو اليوم؟ ألصقه هنا'}</small></div><div class="dc-s">${t.map(id=>stk(DEEDS.find(d=>d[0]===id),38)).join('')}<button class="dc-add chunk" id="dcadd" type="button" aria-label="أضف ملصق"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+}
+function deedSheet(){
+ const t=todayDeeds();
+ $('dsbody').innerHTML=`<p class="sumsub">اختر اللي سوّيته اليوم، كل ملصق ينحط في دفترك</p><div class="dgrid">${DEEDS.map(d=>`<button class="dg chunk" type="button" data-d="${d[0]}" aria-pressed="${t.includes(d[0])}" style="--c:${d[2]}">${stk(d,52)}<b>${d[1]}</b></button>`).join('')}</div>`;
+ $('dsh').classList.add('on');
+}
+$('deedc').addEventListener('click',e=>{if(e.target.closest('#dcadd')||e.target.closest('.dc-s')){play('tap');deedSheet()}});
+$('dsbody').addEventListener('click',e=>{
+ const b=e.target.closest('[data-d]');if(!b)return;const pr=prof();pr.gd=pr.gd||{};const t=pr.gd[TODAY]=pr.gd[TODAY]||[];
+ if(t.includes(b.dataset.d)){play('tap');toast('ألصقته اليوم، ما شاء الله');return}
+ t.push(b.dataset.d);save();play('plink');vib(12);b.setAttribute('aria-pressed','true');b.querySelector('.stk').classList.add('slap');deedCard();
+ toast('الله يتقبّل منك');
+});
+$('dsclose').onclick=()=>{play('tap');$('dsh').classList.remove('on')};
+$('dsh').addEventListener('click',e=>{if(e.target.id==='dsh')$('dsh').classList.remove('on')});
+function stickerBook(){
+ const pr=prof(),gd=pr.gd||{},dates=weekDates(),all=Object.values(gd).reduce((a,b)=>a+b.length,0);
+ $('book').innerHTML=`<div class="bk-h"><h2>دفتر ملصقاتي</h2><span>${ar(all)} ملصق كلها</span></div><div class="bk-p">${DAYS.map((d,i)=>{const l=gd[dates[i]]||[];return `<div class="bk-r"><b>${d}</b><div>${l.length?l.map(id=>stk(DEEDS.find(x=>x[0]===id),34)).join(''):'<i></i>'}</div></div>`}).join('')}</div>`;
+}
+
+/* ---------- gentle streak (school days, one candle a week) ---------- */
+function streak(){
+ const pr=prof(),start=new Date(+String(S.a).slice(1)||Date.now());start.setHours(0,0,0,0);
+ let n=0;const used={};
+ for(let i=0;i<150;i++){
+  const day=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);if(day<start)break;
+  const wd=day.getDay();if(wd>4)continue;
+  const key=dkey(new Date(day.getFullYear(),day.getMonth(),day.getDate()-wd)),w=pr.w&&pr.w[key];
+  if(w&&w.d[wd].every(Boolean)){n++;continue}
+  if(i===0)continue;
+  if(!used[key]){used[key]=1;continue}
+  break;
+ }
+ return {n,candle:!used[WK]};
+}
+const LANT='<svg viewBox="0 0 24 24"><path d="M12 2v2M9 4h6l1 2H8zM7 6h10l1.5 8L15 20H9l-3.5-6z"/><path d="M12 10c-1.2 1.2-1.2 2.8 0 4 1.2-1.2 1.2-2.8 0-4z" fill="#ffb800" stroke="none"/></svg>';
+function streakRow(){
+ const s=streak(),e=$('strk');
+ e.innerHTML=`<span class="sk-a">${LANT}<b>${s.n?ar(s.n)+(s.n===1?' يوم':s.n===2?' يومين':' أيام')+' ورا بعض':'خلّص مهام اليوم كلها وتبدأ سلسلتك'}</b></span><span class="sk-c ${s.candle?'':'used'}" title="شمعة الأسبوع">${CNDL}${s.candle?'شمعة الأسبوع معك':'استعملت شمعة الأسبوع'}</span>`;
+}
+const CNDL='<svg viewBox="0 0 24 24"><path d="M9 21h6M10 21v-9h4v9"/><path d="M12 9c-1.3-1-1.3-2.8 0-4.5 1.3 1.7 1.3 3.5 0 4.5z" fill="#ffb800" stroke="none"/></svg>';
 
 /* ---------- navigation ---------- */
 let cur='home';
@@ -984,7 +1334,7 @@ function show(v){
  cur=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
  document.body.className='b-'+v;root.style.backgroundColor=({pet:'#ffe9f2',home:'#fff',tasbih:'#ffd23f',hadith:'#7b5cff',garden:'#6ccb4f'})[v];$('tc').setAttribute('content',TC[v]);
- if(v==='tasbih')beads();if(v==='hadith')hadith();if(v==='garden')garden();if(v==='pet')petView();if(v==='home'){scene();occ();days();tasks()}
+ if(v==='tasbih')beads();if(v==='hadith')hadith();if(v==='garden'){garden();stickerBook()}if(v==='pet')petView();if(v==='home'){themeScene();scene();occ();prPill();streakRow();days();tasks();deedCard()}
  window.scrollTo(0,0);
 }
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t||t.dataset.v===cur)return;play('tap');vib(6);show(t.dataset.v)});
@@ -1014,7 +1364,7 @@ $('av').onclick=()=>{play('tap');const p=prof();$('ename').value=p.name;epick=Ma
 $('esw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;epick=+b.dataset.i;tone(440+epick*110,0,.15,'triangle',.1);$('esw').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('esave').onclick=()=>{const v=$('ename').value.trim(),p=prof();if(v)p.name=v;p.c=epick;save();$('sheet').classList.remove('on');header();play('check');toast('تم الحفظ')};
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').classList.remove('on');$('sum').classList.remove('on');$('bloom').classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['prsh','wrsh','dsh'].forEach(x=>$(x).classList.remove('on'));$('sheet').classList.remove('on');$('sum').classList.remove('on');$('bloom').classList.remove('on')}});
 
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false)}
