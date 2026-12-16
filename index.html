@@ -96,7 +96,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 .dbar{display:flex;gap:3px;margin:8px 0 0}
 .dbar i{flex:1;height:10px;border-radius:5px;background:#e9eff8;transition:background .4s}
 .dbar i.on{background:linear-gradient(#6cc2ff,#1f7fe0)}
-.dbar i:nth-child(4n):not(:last-child){margin-inline-end:6px}
+.dbar i.g{margin-inline-end:6px}
 .sheetm h2.sec{font-size:22px;line-height:1.4;margin:24px 2px 10px}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .day{display:grid;justify-items:center;gap:4px;padding:10px 2px 8px;background:#f1f5fb;font-weight:800;font-size:14px;--d:#d7e0ee}
@@ -900,7 +900,9 @@ const QF='2026-12-16';// first day of the 5th task; older days keep 4
 const addD=(k,i)=>{const d=new Date(k+'T00:00:00');d.setDate(d.getDate()+i);return dkey(d)};
 function wk(pr,k){pr.w=pr.w||{};const w=pr.w[k]||(pr.w[k]={d:[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]});for(let i=0;i<5;i++)if(w.d[i].length<5&&addD(k,i)>=QF)w.d[i].push(0);return w}
 const tot=w=>w.d.flat().reduce((a,b)=>a+b,0);
-const blooms=pr=>Object.keys(pr.w||{}).filter(k=>tot(pr.w[k])>=20).sort();
+const need=w=>w.d.reduce((a,d)=>a+d.length,0);// every task of the week (20 before the 5th task, 25 after)
+const vis=w=>{const T=tot(w),N=need(w);return T>=N?20:Math.min(19,Math.floor(T*20/N))};
+const blooms=pr=>Object.keys(pr.w||{}).filter(k=>tot(pr.w[k])>=need(pr.w[k])).sort();
 const idxFor=(pr,k)=>blooms(pr).filter(x=>x<k).length%14;
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1900)}
@@ -955,7 +957,7 @@ $('flg').innerHTML=`<g transform="translate(${top.x} ${top.y-6})"><g class="fl" 
 const STAGES=[[0,'أنا بذرة، اسقيني!'],[1,'طلعت! شكرًا على القطرة'],[5,'قاعدة أكبر يوم بعد يوم'],[11,'صرت شجيرة حلوة'],[17,'قرّبت أتفتّح!'],[20,'تفتّحت، ما شاء الله!']];
 let lastStage='';
 function scene(){
- const pr=prof(),w=wk(pr,WK),t=tot(w),f=t?.08+.92*Math.min(1,t/16):0,n=NAMES[idxFor(pr,WK)];
+ const pr=prof(),w=wk(pr,WK),T=tot(w),N=need(w),t=vis(w),f=t?.08+.92*Math.min(1,t/16):0,n=NAMES[idxFor(pr,WK)];
  root.style.setProperty('--p1',n[2]);root.style.setProperty('--p2',n[3]);
  stem.style.strokeDashoffset=L*(1-f);
  svg.querySelectorAll('#leaves > g').forEach((g,i)=>{const on=i<5?t>=LN[i]:t>=1&&t<8;g.querySelectorAll('path').forEach(p=>p.style.transform=on?'scale(1)':'scale(0)')});
@@ -969,7 +971,7 @@ function scene(){
  if(st!==lastStage&&lastStage){const b=$('bub');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
  lastStage=st;
  requestAnimationFrame(()=>placeBub(t));
- $('pnum').textContent=ar(Math.min(t,20))+' من '+ar(20)+' قطرة';$('dbar').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<t?'on':''}"></i>`).join('');
+ $('pnum').textContent=ar(T)+' من '+ar(N)+' قطرة';{let c=0;$('dbar').innerHTML=w.d.map((d,di)=>d.map((_,j)=>`<i class="${c++<T?'on':''}${j===d.length-1&&di<4?' g':''}"></i>`).join('')).join('')}
  return t;
 }
 function placeBub(t){
@@ -981,8 +983,8 @@ function placeBub(t){
  const nx=Math.min(x,hr.width-b.offsetWidth-10),ny=Math.max(pt.y-hr.top-b.offsetHeight-12,78);
  b.style.translate=nx+'px '+ny+'px';
 }
-addEventListener('resize',()=>{if(S.a&&S.p[S.a]&&cur==='home')placeBub(tot(wk(prof(),WK)))});
-try{document.fonts.ready.then(()=>S.a&&S.p[S.a]&&cur==='home'&&placeBub(tot(wk(prof(),WK))))}catch(e){}
+addEventListener('resize',()=>{if(S.a&&S.p[S.a]&&cur==='home')placeBub(vis(wk(prof(),WK)))});
+try{document.fonts.ready.then(()=>S.a&&S.p[S.a]&&cur==='home'&&placeBub(vis(wk(prof(),WK))))}catch(e){}
 function drop(){
  const c=document.createElementNS(NS,'path');
  c.setAttribute('d','M0 -14 C 8 -4, 9 5, 0 9 C -9 5, -8 -4, 0 -14Z');c.setAttribute('fill','#3aa0ff');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2.5');
@@ -1004,11 +1006,11 @@ function tasks(stampI){
  $('tasks').innerHTML=TASKS.slice(0,w.d[sel].length).map((t,i)=>`<div role="checkbox" tabindex="0" class="task chunk ${i===stampI?'stamp':''}" data-i="${i}" aria-checked="${!!w.d[sel][i]}" style="--tc:${t[2]}"><span class="ic"><svg viewBox="0 0 28 28"><path d="${t[3]}"/></svg></span><span class="ck">${CK}</span><b>${t[0]}</b><small>${t[1]}</small>${t[4]?`<button class="go" type="button" data-go="${t[4]}">${t[5]}</button>`:''}</div>`).join('');
 }
 function setTask(day,i,v,fromHome){
- const w=wk(prof(),WK),before=tot(w);
+ const w=wk(prof(),WK),before=tot(w)>=need(w);
  if(!!w.d[day][i]===v)return false;
  w.d[day][i]=v?1:0;save();
  if(v){vib(15);play('check');if(fromHome){drop();avWater()}petAward(day,i);const dk=weekDates()[day];starAward(dk+'-t'+i,1);if(w.d[day].every(Boolean))starAward(dk+'-full',2,'لأنك خلّصت مهام اليوم كلها!')}else play('uncheck');
- setTimeout(()=>{const t=scene();if(before<20&&t>=20)setTimeout(celebrate,800)},v&&fromHome?700:0);
+ setTimeout(()=>{const t=scene();if(!before&&t>=20)setTimeout(celebrate,800)},v&&fromHome?700:0);
  days();tasks(v?i:-1);streakRow();prPill();return true;
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;play('tap');sel=+b.dataset.i;days();tasks()});
@@ -1369,19 +1371,19 @@ function sumData(){
  const pr=prof(),w=wk(pr,WK),dates=weekDates(),cnt=o=>dates.filter(d=>o&&o[d]).length;
  const rr=pr.rr||{};
  const gd=pr.gd||{};
- return {pr,w,gd:weekDeeds().length,sk:streak().n,t:tot(w),tb:cnt(pr.tbd),hd:dates.filter(d=>rr[d]&&rr[d].h).length,du:dates.filter(d=>rr[d]&&rr[d].u).length,bl:Math.min(blooms(pr).length,14)};
+ return {pr,w,gd:weekDeeds().length,sk:streak().n,t:tot(w),n:need(w),tb:cnt(pr.tbd),hd:dates.filter(d=>rr[d]&&rr[d].h).length,du:dates.filter(d=>rr[d]&&rr[d].u).length,bl:Math.min(blooms(pr).length,14)};
 }
 function summary(){
  const x=sumData();
  $('sumh').textContent='ملخص أسبوع '+x.pr.name;
- $('sumbody').innerHTML=`<p class="sumsub">${ar(Math.min(x.t,20))} من ${ar(20)} قطرة هالأسبوع${x.t>=20?'، ونبتته تفتّحت':''}</p>
+ $('sumbody').innerHTML=`<p class="sumsub">${ar(x.t)} من ${ar(x.n)} قطرة هالأسبوع${x.t>=x.n?'، ونبتته تفتّحت':''}</p>
  <table class="sumt"><thead><tr><th></th>${SHORT.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${DAYS.map((d,i)=>`<tr><td>${d}</td>${TASKS.map((_,k)=>x.w.d[i][k]).map((v,k)=>k>=x.w.d[i].length?'<td>–</td>':`<td>${v?`<span class="y" style="--c:${TASKS[k][2]}">${YES}</span>`:'<span class="n"></span>'}</td>`).join('')}</tr>`).join('')}</tbody></table>
  <div class="sumstats"><div><b>${ar(x.tb)}</b>أيام تسبيح الزهراء</div><div><b>${ar(x.hd)}</b>أيام حديث اليوم</div><div><b>${ar(x.du)}</b>أيام دعاء اليوم</div><div><b>${ar(x.gd)}</b>ملصقات عمل خير</div><div><b>${ar(x.sk)}</b>أيام ورا بعض</div><div><b>${ar(x.bl)}</b>زهور الحديقة</div></div>`;
  $('sum').classList.add('on');
 }
 function sumText(){
  const x=sumData();
- return ['ملخص أسبوع '+x.pr.name+' في حديقة الأنوار','قطرات النبتة: '+ar(Math.min(x.t,20))+' من '+ar(20)+(x.t>=20?' (تفتّحت)':''),...DAYS.map((d,i)=>d+': '+ar(x.w.d[i].filter(Boolean).length)+' من '+ar(x.w.d[i].length)+' مهام'),'تسبيح الزهراء عليها السلام: '+ar(x.tb)+' أيام','حديث اليوم: '+ar(x.hd)+' أيام، دعاء اليوم: '+ar(x.du)+' أيام','ملصقات عمل الخير: '+ar(x.gd),'سلسلة الأيام: '+ar(x.sk),'زهور الحديقة: '+ar(x.bl)+' من '+ar(14)].join('\n');
+ return ['ملخص أسبوع '+x.pr.name+' في حديقة الأنوار','قطرات النبتة: '+ar(x.t)+' من '+ar(x.n)+(x.t>=x.n?' (تفتّحت)':''),...DAYS.map((d,i)=>d+': '+ar(x.w.d[i].filter(Boolean).length)+' من '+ar(x.w.d[i].length)+' مهام'),'تسبيح الزهراء عليها السلام: '+ar(x.tb)+' أيام','حديث اليوم: '+ar(x.hd)+' أيام، دعاء اليوم: '+ar(x.du)+' أيام','ملصقات عمل الخير: '+ar(x.gd),'سلسلة الأيام: '+ar(x.sk),'زهور الحديقة: '+ar(x.bl)+' من '+ar(14)].join('\n');
 }
 $('gsum').onclick=()=>{play('tap');summary()};
 $('esum').onclick=()=>{play('tap');$('sheet').classList.remove('on');summary()};
@@ -1978,7 +1980,7 @@ $('fn').addEventListener('submit',e=>{e.preventDefault();const v=$('iname').valu
 $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.i;tone(440+pick*110,0,.15,'triangle',.1);$('sw').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('start').onclick=()=>{const id='k'+Date.now();S.p[id]={name:pendingName,c:pick,w:{}};S.a=id;save();$('onb').classList.remove('on');cur='home';all();splash(true)};
 function splash(sound){
- const p=prof(),s=$('splash'),t=tot(wk(p,WK));
+ const p=prof(),s=$('splash'),t=vis(wk(p,WK));
  $('sgreet').textContent=greetW();$('sname').textContent='أهلًا يا '+p.name;
  if(isBday()){$('sline').textContent='كل عام وأنت بخير! يومك حلو مثلك';if(!MOURN)setTimeout(()=>{for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=['#ff6fa8','#ffd23f','#7b5cff','#3aa0ff','#2fb35a'][i%5];c.style.animationDuration=2.5+Math.random()*2.5+'s';s.appendChild(c);setTimeout(()=>c.remove(),6000)}},300)}else $('sline').textContent=t>=20?'نبتتك تفتّحت هالأسبوع، ما شاء الله!':t?'نبتتك فيها '+ar(t)+' قطرة، يلا نكمّل':'نبتة جديدة تنتظر أول قطرة منك';
  s.classList.remove('out');s.classList.add('on');if(sound)play('bell');
