@@ -2385,7 +2385,12 @@ const _roomPlay=roomPlay;roomPlay=function(sl,q){if(petRoom!=='home')return;_roo
 const _show2=show;show=function(v){if(v!=='pet'&&napOn)napEnd(true);_show2(v)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmov').classList.contains('on'))gmClose()});
 
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(reg=>{
+ // pull new versions: check when the app comes back to the screen, and reload once a new version takes over
+ const had=!!navigator.serviceWorker.controller;let rl=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+}).catch(()=>{})}catch(e){}
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false)}
 }
 </script>
