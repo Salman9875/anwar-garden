@@ -361,15 +361,17 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 .choose .btn{margin-top:12px;--c:#c42a6c}
 </style>
 <section class="view" id="v-pet">
-  <div class="pt-head"><div style="flex:1"><small id="ptkind">صديقي</small><h1 id="ptname">صديقي</h1><button class="ptren" id="ptren" type="button" hidden aria-label="غيّر اسم صديقك"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>غيّر الاسم</button></div><span class="stchip pt-st"><svg viewBox="0 0 24 24" class="sti"><path d="M12 2.8l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 16.7 6.6 19.6l1-6.1L3.2 9.2l6.1-.8z" fill="#ffc93c" stroke="#d99a00" stroke-width="1.4" stroke-linejoin="round"/></svg><b>٠</b></span><div class="pt-age" id="ptage" hidden><b id="ptdays">صغير</b><span id="ptgrow"></span></div></div>
+  <div class="pt-head"><div style="flex:1"><small id="ptkind">صديقي</small><h1 id="ptname">صديقي</h1><button class="ptren" id="ptren" type="button" hidden aria-label="غيّر اسم صديقك"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>غيّر الاسم</button></div><span class="stchip pt-st"><svg viewBox="0 0 24 24" class="sti"><path d="M12 2.8l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 16.7 6.6 19.6l1-6.1L3.2 9.2l6.1-.8z" fill="#ffc93c" stroke="#d99a00" stroke-width="1.4" stroke-linejoin="round"/></svg><b>٠</b></span><span class="stchip cochip pt-st"><svg viewBox="0 0 24 24" class="sti"><circle cx="12" cy="12" r="9" fill="#ffb84d" stroke="#d98200" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3c4" stroke-width="1.6"/></svg><b>٠</b></span><div class="pt-age" id="ptage" hidden><b id="ptdays">صغير</b><span id="ptgrow"></span></div></div>
   <div id="ptmain" hidden>
+    <div class="rtabs" id="rtabs"></div>
     <div class="room" id="room">
-      <div class="win"></div><div class="dwall" id="dWall"></div><div class="rug"></div><div class="dfl" id="dFL"></div><div class="dfr" id="dFR"></div>
+      <div class="rmobj" id="rmobj"></div><div class="win"></div><div class="dwall" id="dWall"></div><div class="rug"></div><div class="dfl" id="dFL"></div><div class="dfr" id="dFR"></div>
       <div class="pt-bub" id="ptbub"></div>
       <button class="petbtn" id="petbtn" type="button" aria-label="دلّع صديقك"></button>
     </div>
     <div class="care">
       <div class="needs" id="needs"></div>
+      <div id="rtray"></div>
       <div class="items" id="items"></div>
       <p class="pt-note">مهامك اليومية تجيب أغراض صديقك</p>
       <button class="btn chunk ptwr" id="ptwr" type="button"><svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0 6 0l5 3-2 4-2-1v10H8V10l-2 1-2-4z"/></svg>الملابس</button>
@@ -779,6 +781,57 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 .dwall,.dfl,.dfr{cursor:pointer}
 .dwall.act,.dfl.act,.dfr.act{animation:wig .6s}
 @keyframes wig{25%{transform:rotate(-6deg) scale(1.06)}60%{transform:rotate(5deg)}}
+.rtabs{position:relative;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:8px 14px 2px;scrollbar-width:none}
+.rtabs button{flex:none;display:flex;align-items:center;gap:5px;min-height:40px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.75);font-weight:800;font-size:14px;color:var(--ink)}
+.rtabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rtabs button[aria-pressed=true]{background:#c42a6c;color:#fff}
+#v-pet.rm-kitchen{background:linear-gradient(#fff1a8 0%,#fffbe3 52%,#eadcc0 52.2%,#dccbad 100%)!important}
+#v-pet.rm-bath{background:linear-gradient(#cfeaff 0%,#f0f8ff 52%,#bfe3f7 52.2%,#a6d6f0 100%)!important}
+#v-pet.rm-bed{background:linear-gradient(#e3dbff 0%,#f6f3ff 52%,#d4c8f5 52.2%,#c3b4ef 100%)!important}
+#v-pet.rm-games{background:linear-gradient(#c9f2d9 0%,#effcf4 52%,#b9e8c4 52.2%,#9fdcae 100%)!important}
+#v-pet[class*=rm-] .dwall,#v-pet[class*=rm-] .dfl,#v-pet[class*=rm-] .dfr,#v-pet[class*=rm-] .rug,#v-pet[class*=rm-] .win{display:none}
+#v-pet.starwall[class*=rm-] .room::after{display:none}
+.rmobj{position:absolute;inset:0;z-index:0}
+.robj{position:absolute;bottom:14%;transform:translateX(-50%);width:22%;max-width:90px}
+.robj svg{display:block;width:100%;height:auto}
+.ro-fl{bottom:12%;width:20%;max-width:80px}.ro-tub{bottom:4%;width:78%;max-width:300px;z-index:0}.ro-soap{bottom:44%;width:15%;max-width:58px}.ro-lamp{bottom:26%;width:14%;max-width:56px}
+.robj.act{animation:wig .6s}
+#v-pet.rm-bath .petbtn,#v-pet.rm-bed .petbtn{z-index:1}
+#v-pet.rm-bath .petbtn{touch-action:none}
+.room.nap::before{content:"";position:absolute;inset:-200px 0 -400px;background:rgba(20,28,70,.42);pointer-events:none;z-index:2;transition:opacity .8s}
+.room.nap .robj[data-ro=lamp]{position:absolute;z-index:3}
+.need.nen{grid-column:1/-1}
+.cochip{margin-inline-start:4px}
+.snk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.snki{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:18px;background:#fff7ee;font-weight:800;font-size:13px;--d:#ffd9b8;min-height:44px}
+.snki svg{width:40px;height:40px}.snki small{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--soft)}.snki small .sti{width:14px;height:14px}
+.snki em{position:absolute;top:-6px;inset-inline-start:-4px;background:#ff8a3d;color:#fff;border-radius:10px;padding:0 7px;font-style:normal;font-size:12px}
+.rhint{margin:12px 0 4px;text-align:center}
+#ptmain.gmode .room{height:min(28dvh,200px)}
+.gcap{background:#fff8dc;border-radius:18px;padding:10px 14px;margin:12px 0 4px}
+.gcap b{display:block;font-size:14px}.gcap small{font-size:12px;color:var(--soft);font-weight:700}
+.gcap .bar{display:block;height:10px;background:#fff;border-radius:6px;overflow:hidden;margin-top:6px}.gcap .bar i{display:block;height:100%;background:#ffc93c}
+.gcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;background:#fff;border-radius:22px;padding:12px;text-align:start;--d:#e3e8f2;border:2px solid #eef1f7}
+.gcard i{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--c)}
+.gcard i svg{width:40px;height:40px}
+.gcard b{display:block;font:400 20px/1.2 Lalezar,sans-serif}.gcard small{color:var(--soft);font-size:13px;font-weight:700}
+.gmov{background:rgba(35,48,90,.55);place-items:center;padding:12px}
+.gmpan{width:min(440px,100%);background:#fff;border-radius:28px;padding:16px;text-align:center;animation:jump .3s}
+.gmpan h2{font:400 25px/1.2 Lalezar,sans-serif;margin:0 0 6px}
+.gmpan .btn{margin-top:10px}
+.ghud{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.field{position:relative;height:min(58dvh,420px);border-radius:20px;background:linear-gradient(#bfe6ff,#e9f7ff 74%,#8fe06a 74%);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.gdrop{position:absolute;top:0;width:42px;height:42px;margin-left:-21px;pointer-events:none}.gdrop svg{width:100%;height:100%}
+.catcher{position:absolute;bottom:2px;left:50%;width:104px;margin-left:-52px;pointer-events:none}.catcher svg{display:block;width:100%;height:auto}
+.ghint{position:absolute;inset:auto 0 46%;margin:0;font-weight:800;color:#23305a;transition:opacity .4s;pointer-events:none}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mcard{aspect-ratio:1;border-radius:16px;background:#7b5cff;display:grid;place-items:center;box-shadow:0 4px 0 #5a3fd6;position:relative}
+.mcard::before{content:"؟";color:#fff;font:400 30px Lalezar}
+.mcard svg{position:absolute;width:62%;height:62%;opacity:0;transition:opacity .15s}
+.mcard.up{background:#fff;box-shadow:0 4px 0 #d9d0ff}.mcard.up::before{content:none}.mcard.up svg{opacity:1}
+.mcard.got{background:#d8f5e2;box-shadow:none}
+.gmpet{width:130px;margin:0 auto}.gmpet svg{width:100%;height:auto}
+.gmres{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:18px}.gmres .sti{width:24px;height:24px}
 </style>
 <div class="ov splash sky-bg" id="splash" role="dialog" aria-label="ترحيب"><svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 80 14, 160 32, 220 42 S 340 12, 400 34 V120 H0Z" fill="#a5e589"/><path d="M0 84 C 100 56, 200 74, 270 68 S 370 64, 400 76 V120 H0Z" fill="#6ccb4f"/></svg><div><div class="sun"></div><small id="sgreet"></small><h1 id="sname"></h1><p id="sline"></p></div></div>
 
@@ -840,6 +893,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
 <div class="ov sheet" id="cfsh" role="alertdialog" aria-label="تأكيد الشراء"><div class="pan sumpan"><div class="grab"></div><h2 id="cfh"></h2><div class="cfprev" id="cfprev"></div><p class="cfp" id="cfp"></p><button class="btn chunk" id="cfyes" type="button" style="--c:#2fb35a">إيه، اشتريه</button><button class="btn chunk" id="cfno" type="button" style="--c:#fff;color:#23305a;--d:#d7e0ee">لا، رجوع</button></div></div>
 <div class="ov sheet" id="rnsh" role="dialog" aria-label="اسم صديقك"><div class="pan sumpan"><div class="grab"></div><h2>شنو تبي تسمّي صديقك؟</h2><input class="rnin" id="rnin" maxlength="14" autocomplete="off" aria-label="اسم صديقك"><button class="btn chunk" id="rnsave" type="button" style="--c:#c42a6c">احفظ الاسم</button><button class="btn chunk" id="rnclose" type="button" style="--c:#fff;color:#23305a;--d:#d7e0ee">رجوع</button></div></div>
 <div class="ov sheet" id="qzsh" role="dialog" aria-label="سؤال اليوم"><div class="pan sumpan"><div class="grab"></div><h2>سؤال اليوم</h2><div id="qzbody"></div><button class="btn chunk" id="qzclose" type="button" style="--c:#23305a">رجوع</button></div></div>
+<div class="ov gmov" id="gmov" role="dialog" aria-label="لعبة"><div class="gmpan" id="gmpan"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2191,6 +2245,144 @@ $('qzbody').addEventListener('click',e=>{
 $('qzclose').onclick=()=>{play('close');$('qzsh').classList.remove('on')};
 $('qzsh').addEventListener('click',e=>{if(e.target.id==='qzsh')$('qzsh').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){cfFn=null;['cfsh','rnsh','qzsh'].forEach(x=>$(x).classList.remove('on'))}});
+
+/* ---------- pet house: kitchen, bath, bedroom, energy, coins & mini-games ---------- */
+const COINCAP=30;
+const PR_ROOMS=[['home','غرفتي','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'],['kitchen','المطبخ','M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-2 2-2 6 0 8v10'],['bath','الحمّام','M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0'],['bed','النوم','M3 18v-7h18v7M3 14h18M7 11V8h4v3'],['games','الألعاب','M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-2a5 5 0 0 1 5-5z']];
+const COIN_I='<svg viewBox="0 0 24 24" class="sti"><circle cx="12" cy="12" r="9" fill="#ffb84d" stroke="#d98200" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#fff3c4" stroke-width="1.6"/></svg>';
+const SNK={dates:['تمر',4,{f:20},'<svg viewBox="0 0 48 48"><ellipse cx="18" cy="26" rx="8" ry="13" fill="#7a3b16" transform="rotate(-20 18 26)"/><ellipse cx="30" cy="26" rx="8" ry="13" fill="#8e4a1e" transform="rotate(18 30 26)"/><path d="M24 8 q2 6 0 10" stroke="#3f9e3c" stroke-width="3" fill="none"/></svg>'],
+ apple:['تفاح',3,{f:15},'<svg viewBox="0 0 48 48"><circle cx="18" cy="28" r="13" fill="#ef4b5a"/><circle cx="30" cy="28" r="13" fill="#ef4b5a"/><path d="M24 16 q0 -8 6 -10" stroke="#7a4a2a" stroke-width="3" fill="none"/><ellipse cx="32" cy="12" rx="6" ry="3" fill="#2fb35a"/></svg>'],
+ milk:['حليب',5,{f:12,w:18},'<svg viewBox="0 0 48 48"><path d="M16 14 h16 l2 6 v22 h-20 v-22z" fill="#fff" stroke="#9fd3ff" stroke-width="2.5"/><path d="M18 6 h12 v8 h-12z" fill="#3aa0ff"/><path d="M14 28 h20" stroke="#3aa0ff" stroke-width="4"/></svg>'],
+ fish:['سمك',8,{f:35},'<svg viewBox="0 0 48 48"><path d="M8 24 q14 -14 28 0 q-14 14 -28 0z M36 24 l9 -7 v14z" fill="#3aa0ff"/><circle cx="15" cy="22" r="2.2" fill="#fff"/></svg>']};
+const ROBJ={
+ kitchen:[['fridge',12,'<svg viewBox="0 0 70 120"><rect x="4" y="4" width="62" height="112" rx="10" fill="#fff" stroke="#c9d6ea" stroke-width="4"/><path d="M4 44h62" stroke="#c9d6ea" stroke-width="4"/><rect x="52" y="16" width="5" height="18" rx="2" fill="#9aa8c4"/><rect x="52" y="56" width="5" height="24" rx="2" fill="#9aa8c4"/></svg>','fl'],['bowl',84,'<svg viewBox="0 0 90 50"><ellipse cx="45" cy="30" rx="40" ry="16" fill="#ff8a3d"/><ellipse cx="45" cy="24" rx="34" ry="10" fill="#ffd2a8"/></svg>','fr']],
+ bath:[['tub',50,'<svg viewBox="0 0 160 80"><path d="M6 30h148v10a34 34 0 0 1-34 34H40A34 34 0 0 1 6 40z" fill="#fff" stroke="#9fd3ff" stroke-width="4"/><path d="M20 30V12a8 8 0 0 1 16 0" stroke="#9aa8c4" stroke-width="5" fill="none"/></svg>','tub'],['soap',86,'<svg viewBox="0 0 60 40"><rect x="6" y="8" width="48" height="26" rx="10" fill="#ff9cc6"/><circle cx="20" cy="18" r="4" fill="#fff"/><circle cx="34" cy="24" r="3" fill="#fff"/></svg>','soap']],
+ bed:[['bed',50,'<svg viewBox="0 0 120 70"><rect x="6" y="24" width="108" height="34" rx="14" fill="#b9a8ff"/><rect x="14" y="16" width="92" height="22" rx="11" fill="#fff"/><ellipse cx="34" cy="22" rx="16" ry="9" fill="#ffe0ee"/><rect x="10" y="56" width="8" height="10" rx="3" fill="#7b5cff"/><rect x="102" y="56" width="8" height="10" rx="3" fill="#7b5cff"/></svg>','tub'],['lamp',88,'<svg viewBox="0 0 70 110"><path d="M18 8 h34 l10 34 h-54z" fill="#ffd23f"/><path d="M35 42 V96" stroke="#7a5400" stroke-width="5"/><ellipse cx="35" cy="100" rx="20" ry="6" fill="#7a5400"/></svg>','lamp']]};
+let petRoom='home',napOn=false,soapOn=false,scrubN=0;
+const coinDay=()=>{const pr=prof();if(!pr.cg||pr.cg.d!==TODAY)pr.cg={d:TODAY,n:0};return pr.cg};
+function coinChips(){const n=ar(prof().co||0);document.querySelectorAll('.cochip b').forEach(b=>b.textContent=n)}
+/* energy: drops by day, refills at night and during naps */
+const _petTick=petTick;
+petTick=function(){
+ const pt=prof().pet;if(!pt)return _petTick();
+ if(pt.s.e==null)pt.s.e=80;
+ let t=pt.at||Date.now();_petTick();const end=pt.at;
+ while(t+6e5<=end){pt.s.e=Math.max(0,Math.min(100,pt.s.e+(isNight(new Date(t))?6:-.6)));t+=6e5}
+ if(pt.sick&&Object.values(pt.s).every(x=>x>=45)){pt.sick=0;petHealed=true}
+ save();
+};
+const _petMood=petMood;
+petMood=function(pt){const c=_petMood(pt);if(napOn&&!c.includes('sleep'))return ['sleep'];if(!c.includes('sleep')&&(pt.s.e||0)<20&&!c.includes('sad'))c.push('sad');return c};
+const _petMsg=petMsg;
+petMsg=function(pt){if(!isNight(new Date())&&!pt.sick&&(pt.s.e||0)<25)return 'تعبان… ودّني غرفة النوم أرتاح شوي';return _petMsg(pt)};
+const _petView2=petView;
+petView=function(q){
+ _petView2(q);const pt=prof().pet;if(!pt)return;
+ const e=pt.s.e==null?80:pt.s.e;
+ $('needs').insertAdjacentHTML('beforeend',`<div class="need nen ${e<25?'low':''}" style="--c:#7b5cff"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#ffd23f" stroke="#7b5cff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="bar" role="progressbar" aria-label="الطاقة" aria-valuenow="${Math.round(e)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(3,e)}%"></i></span></div>`);
+ coinChips();roomTabs();
+};
+function roomTabs(){$('rtabs').innerHTML=PR_ROOMS.map(r=>`<button type="button" data-rm="${r[0]}" aria-pressed="${r[0]===petRoom}"><svg viewBox="0 0 24 24"><path d="${r[2]}"/></svg>${r[1]}</button>`).join('')}
+function setRoom(r){
+ if(napOn&&r!=='bed')napEnd(true);
+ petRoom=r;soapOn=false;const v=$('v-pet');PR_ROOMS.forEach(x=>v.classList.toggle('rm-'+x[0],x[0]===r&&r!=='home'));
+ $('rmobj').innerHTML=(ROBJ[r]||[]).map(o=>`<button class="robj ro-${o[3]}" type="button" data-ro="${o[0]}" style="left:${o[1]}%">${o[2]}</button>`).join('');
+ $('ptmain').classList.toggle('gmode',r==='games');
+ roomTabs();rTray();petView(true);
+ const pt=prof().pet;if(!pt||isNight(new Date()))return;
+ petSay({home:'هلا! هذي غرفتي',kitchen:pt.s.f<60?'جوعان! افتح الثلاجة':'المطبخ ريحته حلوة',bath:pt.s.c<60?'أبي أتسبّح! جيب الصابونة':'نظيف بس أحب الشاور',bed:pt.s.e<60?'أحس بنعاس… طفّي الأباجورة':'مو نعسان الحين',games:'يلا نلعب!'}[r]);
+}
+function rTray(){
+ const pr=prof(),inv=pr.snk||{},t=$('rtray'),cd=coinDay();
+ if(petRoom==='kitchen')t.innerHTML=`<p class="lab">سناكات من العملات</p><div class="snk">${Object.keys(SNK).map(k=>{const s=SNK[k],n=inv[k]||0;return `<button class="snki chunk" type="button" data-snk="${k}">${n?`<em>${ar(n)}</em>`:''}${s[3]}<b>${s[0]}</b><small>${n?'أكّله':COIN_I+ar(s[1])}</small></button>`}).join('')}</div><p class="pt-note">العملات تجيك من الألعاب، والنجوم من مهامك اليومية</p>`;
+ else if(petRoom==='bath')t.innerHTML=`<p class="pt-note rhint">اضغط الصابونة، بعدين امسح على صديقك بإصبعك</p>`;
+ else if(petRoom==='bed')t.innerHTML=`<p class="pt-note rhint">${napOn?'صديقك نايم وطاقته ترجع. اضغط الأباجورة عشان يصحى':'اضغط الأباجورة عشان ينام وترجع طاقته'}</p>`;
+ else if(petRoom==='games')t.innerHTML=`<div class="gcap"><b>عملات الألعاب اليوم: ${ar(cd.n)} من ${ar(COINCAP)}</b><span class="bar"><i style="width:${cd.n/COINCAP*100}%"></i></span><small>بعد الحد تقدر تلعب للوناسة بس</small></div>
+  <button class="gcard chunk" type="button" data-gm="catch" style="--c:#cfeaff"><i>${SNK.dates[3]}</i><span><b>التقط التمر</b><small>اسحب صديقك بإصبعك والتقط التمر والتفاح، وانتبه من الحصى!</small></span></button>
+  <button class="gcard chunk" type="button" data-gm="mem" style="--c:#e3dbff"><i><svg viewBox="0 0 48 48"><rect x="6" y="10" width="16" height="22" rx="4" fill="#7b5cff"/><rect x="26" y="16" width="16" height="22" rx="4" fill="#ffd23f"/></svg></i><span><b>طابق البطاقات</b><small>قلّب البطاقات ولاقي كل زوجين</small></span></button>`;
+ else t.innerHTML='';
+}
+$('rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||b.dataset.rm===petRoom)return;play('whoosh');setRoom(b.dataset.rm)});
+$('rmobj').addEventListener('click',e=>{
+ const b=e.target.closest('[data-ro]');if(!b)return;const pt=prof().pet,a=b.dataset.ro;
+ b.classList.remove('act');void b.offsetWidth;b.classList.add('act');play('tap');
+ if(a==='lamp'||a==='bed'){if(napOn)napEnd();else napStart();return}
+ if(isNight(new Date())||napOn){petSay('ششش… '+pt.n+' نايم');return}
+ if(a==='fridge'){petSay('شنو ناكل؟ اختر من تحت');$('rtray').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ if(a==='bowl')petSay(pt.s.f>90?'شبعان والحمد لله':'حط لي أكل من الأغراض تحت');
+ if(a==='soap'){soapOn=true;play('pop');petSay('امسح علي بالصابون!')}
+ if(a==='tub')petSay(soapOn?'امسح علي!':'جيب الصابونة أول');
+});
+function napStart(){const pt=prof().pet;if(isNight(new Date())){petSay('نايم أصلًا… تصبح على خير');return}if(pt.s.e>=95){petSay('مو نعسان، طاقتي فل!');return}
+ napOn=true;$('room').classList.add('nap');play('bell');petView(true);rTray();petSay('تصبح على خير… ززز');napT()}
+function napT(){clearTimeout(napT.t);if(!napOn)return;const pt=prof().pet;if(!pt||cur!=='pet'){napEnd(true);return}pt.s.e=Math.min(100,(pt.s.e||0)+2);save();petView(true);if(pt.s.e>=100){napEnd();petSay('صحيت نشيط! الحمد لله');return}napT.t=setTimeout(napT,1000)}
+function napEnd(quiet){napOn=false;clearTimeout(napT.t);$('room').classList.remove('nap');if(!quiet){play('tap');petView(true);rTray()}}
+/* scrub in the bath */
+pb0.addEventListener('pointermove',e=>{
+ if(petRoom!=='bath'||!soapOn||!pDown)return;e.stopImmediatePropagation();pMoved=99;clearTimeout(pLong);
+ const pt=prof().pet;scrubN++;
+ if(scrubN%3===0){const r=$('room').getBoundingClientRect(),b=document.createElement('i');b.className='bubl';b.style.left=(e.clientX-r.left-9)+'px';b.style.top=(e.clientY-r.top-9)+'px';b.style.bottom='auto';$('room').appendChild(b);setTimeout(()=>b.remove(),2000)}
+ if(scrubN%10===0){pt.s.c=Math.min(100,pt.s.c+5);save();petView(true);if(pt.s.c>=100){soapOn=false;play('phase');petCare(pt);save();petSay('صرت نظيف ونعنوع!')}}
+},true);
+/* snacks */
+$('rtray').addEventListener('click',e=>{
+ const g=e.target.closest('[data-gm]');if(g){play('pop');g.dataset.gm==='catch'?catchGame():memGame();return}
+ const b=e.target.closest('[data-snk]');if(!b)return;const pr=prof(),pt=pr.pet,k=b.dataset.snk,s=SNK[k];pr.snk=pr.snk||{};
+ if(!(pr.snk[k]>0)){if((pr.co||0)<s[1]){play('uncheck');toast('تحتاج '+ar(s[1]-(pr.co||0))+' عملات زيادة، العب لعبة!');return}
+  askBuy(s[0],s[1],s[3],()=>{pr.co-=s[1];pr.snk[k]=(pr.snk[k]||0)+1;save();play('coin');toast('اشتريت '+s[0]+'!');coinChips();rTray()});
+  $('cfp').innerHTML=`بـ ${ar(s[1])} عملات، ويبقى عندك ${ar((pr.co||0)-s[1])}`;return}
+ if(isNight(new Date())||napOn){petSay('ششش… نايم');return}
+ if(pt.s.f>=95){play('tap');petSay('شبعان والحمد لله!');return}
+ pr.snk[k]--;for(const n in s[2])pt.s[n]=Math.min(100,pt.s[n]+s[2][n]);petCare(pt);save();
+ petFx('f');play('plink');setTimeout(()=>{petAnim('eat',1100);play('check')},450);petView(true);rTray();petSay('بسم الله… الحمد لله! '+s[0]+' لذيذ');
+});
+/* mini-games */
+function gmReward(n){const pr=prof(),cd=coinDay(),got=Math.max(0,Math.min(n,COINCAP-cd.n));cd.n+=got;pr.co=(pr.co||0)+got;const pt=pr.pet;pt.s.p=Math.min(100,pt.s.p+12);pt.s.e=Math.max(0,(pt.s.e||0)-8);save();coinChips();return got}
+function gmOpen(h){$('gmpan').innerHTML=h;$('gmov').classList.add('on')}
+function gmClose(){$('gmov').classList.remove('on');cancelAnimationFrame(cg.raf);cg.run=0;if(cur==='pet'){petView(true);rTray()}}
+$('gmov').addEventListener('click',e=>{if(e.target.closest('[data-gx]')){play('close');gmClose();return}const g=e.target.closest('[data-gm]');if(g){g.dataset.gm==='catch'?catchGame():memGame()}});
+const gmOk=()=>{const pt=prof().pet;if(isNight(new Date())){petSay('الحين وقت النوم، نلعب باجر إن شاء الله');return false}if((pt.s.e||0)<15){petSay('تعبان… ودّني غرفة النوم أرتاح أول');return false}return true};
+const petMini=()=>petSVG(prof().pet.k).replace('class="pet"','class="pet happy"');
+const gmEnd=(t,got)=>`<h2>${t}</h2><div class="gmpet">${petMini()}</div><p class="gmres">${got?COIN_I+' +'+ar(got)+' عملات':'وصلت حد عملات اليوم، بس صديقك انبسط!'}</p>`;
+const cg={};
+function catchGame(){
+ if(!gmOk())return;
+ gmOpen(`<h2>التقط التمر</h2><div class="ghud"><span id="gsc">النقاط: ${ar(0)}</span><span id="gtm"></span></div><div class="field" id="gfield"><div class="catcher" id="gcat">${petMini()}</div><p class="ghint" id="ghint">اسحب صديقك بإصبعك يمين ويسار</p></div><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#23305a;--d:#d7e0ee">اطلع</button>`);
+ const F=$('gfield'),C=$('gcat');Object.assign(cg,{x:50,tx:50,sc:0,t0:performance.now(),drops:[],last:0,run:1});
+ const aim=e=>{const r=F.getBoundingClientRect();cg.tx=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));$('ghint').style.opacity=0};
+ F.addEventListener('pointerdown',e=>{F.setPointerCapture(e.pointerId);aim(e);e.preventDefault()});
+ F.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)aim(e)});
+ F.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')cg.tx=Math.max(8,cg.tx-12);if(e.key==='ArrowRight')cg.tx=Math.min(92,cg.tx+12)});
+ F.tabIndex=0;F.focus({preventScroll:true});
+ const step=now=>{
+  if(!cg.run)return;const el=(now-cg.t0)/1000,left=Math.max(0,30-Math.floor(el)),H=F.clientHeight;
+  $('gtm').textContent=ar(left)+' ثانية';cg.x+=(cg.tx-cg.x)*.35;C.style.left=cg.x+'%';
+  if(now-cg.last>Math.max(420,700-el*8)){cg.last=now;const bad=Math.random()<.2,k=bad?0:Math.random()<.6?'dates':'apple',d=document.createElement('div');d.className='gdrop';
+   d.innerHTML=bad?'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="16" ry="12" fill="#8a8f9c"/><ellipse cx="20" cy="24" rx="6" ry="3" fill="#b5bac6"/></svg>':SNK[k][3];const x=8+Math.random()*84;d.style.left=x+'%';F.appendChild(d);cg.drops.push({d,x,y:-40,v:2.4+Math.random()*1.6+el*.06,bad})}
+  for(const o of cg.drops){o.y+=o.v;o.d.style.transform=`translateY(${o.y}px)`;
+   if(!o.done&&o.y>H-95&&o.y<H-35&&Math.abs(o.x-cg.x)<13){o.done=1;o.d.remove();if(o.bad){cg.sc=Math.max(0,cg.sc-2);play('uncheck');vib(40)}else{cg.sc++;play('plink')}$('gsc').textContent='النقاط: '+ar(cg.sc)}
+   if(o.y>H)o.d.remove()}
+  cg.drops=cg.drops.filter(o=>o.d.isConnected);
+  if(left<=0){cg.run=0;const got=gmReward(Math.round(cg.sc/2));play('done');gmOpen(gmEnd('جمعت '+ar(cg.sc)+' نقطة!',got)+`<button class="btn chunk" type="button" data-gm="catch" style="--c:#2fb35a">مرة ثانية</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#23305a;--d:#d7e0ee">رجوع</button>`);return}
+  cg.raf=requestAnimationFrame(step)};
+ cg.raf=requestAnimationFrame(step);
+}
+const MSYM=[LANT,'<svg viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 0 0 18 7 7 0 1 1 0-18z" fill="#f2c94c"/></svg>','<svg viewBox="0 0 24 24"><path d="M4 20V13a8 8 0 0 1 16 0v7z" fill="#1f9d55"/><path d="M12 5V2" stroke="#f2c94c" stroke-width="2"/><rect x="3" y="19" width="18" height="3" fill="#c9a24a"/></svg>','<svg viewBox="0 0 24 24"><ellipse cx="11" cy="13" rx="7" ry="6" fill="#fff" stroke="#9aa8c4"/><circle cx="16" cy="9" r="3.5" fill="#fff" stroke="#9aa8c4"/><path d="M19 9l3 1-3 1z" fill="#ff9a3c"/></svg>','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#7a3b16" stroke-width="2" stroke-dasharray="2 2.6"/><circle cx="12" cy="4" r="2" fill="#7a3b16"/></svg>',STAR_I];
+function memGame(){
+ if(!gmOk())return;
+ const deck=[0,1,2,3,4,5,0,1,2,3,4,5].sort(()=>Math.random()-.5);let open=[],got=0,moves=0,lock=false;
+ gmOpen(`<h2>طابق البطاقات</h2><div class="ghud"><span id="gmv">المحاولات: ${ar(0)}</span><span>لاقي ${ar(6)} أزواج</span></div><div class="mem" id="gmem">${deck.map((s,i)=>`<button class="mcard" type="button" data-c="${i}" aria-label="بطاقة">${MSYM[s]}</button>`).join('')}</div><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#23305a;--d:#d7e0ee">اطلع</button>`);
+ $('gmem').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c||lock||c.classList.contains('up'))return;
+  c.classList.add('up');play('tick');open.push(c);if(open.length<2)return;moves++;$('gmv').textContent='المحاولات: '+ar(moves);
+  const [a,b]=open;open=[];
+  if(deck[a.dataset.c]===deck[b.dataset.c]){a.classList.add('got');b.classList.add('got');got++;play('check');
+   if(got===6)setTimeout(()=>{const g=gmReward(Math.max(4,14-Math.max(0,moves-6)));play('done');gmOpen(gmEnd('خلّصتها بـ '+ar(moves)+' محاولة!',g)+`<button class="btn chunk" type="button" data-gm="mem" style="--c:#2fb35a">مرة ثانية</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#23305a;--d:#d7e0ee">رجوع</button>`)},600)}
+  else{lock=true;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');lock=false},850)}});
+}
+/* keep decor play in its own room */
+const _roomPlay=roomPlay;roomPlay=function(sl,q){if(petRoom!=='home')return;_roomPlay(sl,q)};
+const _show2=show;show=function(v){if(v!=='pet'&&napOn)napEnd(true);_show2(v)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmov').classList.contains('on'))gmClose()});
 
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false)}
