@@ -153,6 +153,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
     <h2 class="sec" id="th">مهام اليوم</h2>
     <div class="tasks" id="tasks"></div>
     <button class="wdoor hdoor chunk" id="hdoor" type="button"></button>
+    <div class="bkrem" id="bkrem" hidden></div>
     <div class="wkbox">
       <div class="prog"><h2>نبتة الأسبوع</h2><span id="pnum"></span></div>
       <div class="dbar" id="dbar"></div>
@@ -1239,6 +1240,19 @@ html,body{background:#fffaf0}
 /* the way in */
 .wdoor{position:relative;display:flex;align-items:center;width:100%;min-height:88px;margin-bottom:14px;padding:12px 16px;border-radius:24px;text-align:start;background:linear-gradient(to left,rgba(18,86,120,.92) 38%,rgba(18,86,120,.25) 78%,transparent),var(--map) 0 61%/100% auto;color:#fff}
 .hdoor{margin:16px 0 0}
+.hvcode{display:block;min-height:48px;margin:12px auto 0;padding:8px 22px;border-radius:18px;background:rgba(255,250,240,.93);color:var(--ink);font-weight:800;font-size:16px}
+.bkrem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;padding:14px;border-radius:26px;background:#ffeccc;border:2px solid #f5d49a}
+.bkrem[hidden]{display:none}
+.bkrem>div{flex:1 1 100%}.bkrem b{display:block;font:400 20px/1.4 Lalezar,sans-serif}.bkrem small{font-size:13.5px;font-weight:700;color:var(--soft)}
+.bkrem button{min-height:46px;padding:8px 20px;border-radius:16px;font-weight:800;color:#6b3a00}.bkrem .chunk{flex:1;background:#b0560c;color:#fff}
+.bkc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:24px;background:#fff1da}
+.bkav{flex:none;width:76px;height:76px;border-radius:22px;overflow:hidden;background:#ffdf9f}.bkav svg{display:block;width:100%;height:100%}
+.bkc>div{flex:1;min-width:0}.bkc b{display:block;font:400 23px/1.3 Lalezar,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bkc small{font-weight:700;font-size:13.5px;color:var(--soft)}
+.bkc p{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bkc p span{display:flex;align-items:center;gap:3px;padding:1px 9px;border-radius:10px;background:#fffaf0;font-weight:800;font-size:13.5px}.bkc .sti{width:16px;height:16px}
+.bkp{margin:12px 4px 4px;font-weight:700;font-size:15px;line-height:1.65;text-wrap:pretty}.bkw{color:#9a3412}
+.bkt{display:block;font-size:16px;resize:none;text-align:start}
+.bkmsg{min-height:1.6em;margin:6px 4px;font-weight:800;font-size:14.5px;color:#a8123a}
+#bksh .pan{max-height:96dvh;overflow:hidden auto}
 #sheet .pan{max-height:96dvh;overflow:hidden auto}
 .newg{display:block;width:100%;height:190px;border-radius:22px;margin:4px 0 10px;background:var(--map) 50% 68%/100% auto}
 .wdt{flex:1;display:grid;gap:2px}.wdt b{font:400 23px/1.3 Lalezar,sans-serif}.wdt small{font-size:13.5px;font-weight:700;opacity:.95}
@@ -1399,6 +1413,7 @@ button.plot:active{transform:scale(.95)}
     <h1>حديقة الأنوار</h1>
     <p>سوِّ مهامك كل يوم واسقِ نبتتك، وفي آخر الأسبوع تتفتّح باسم من أسماء أهل البيت عليهم السلام</p>
     <form id="fn"><input id="iname" maxlength="16" autocomplete="off" enterkeyhint="next" placeholder="شنو اسمك؟" required aria-label="اسمك"><button class="btn chunk" type="submit">التالي</button></form>
+    <button class="hvcode" id="hvcode" type="button">لعبت من قبل؟ عندي رمز</button>
   </div>
   <div class="step" id="st2">
     <div class="ill" id="onbill2"></div>
@@ -1420,6 +1435,7 @@ button.plot:active{transform:scale(.95)}
   <button class="btn chunk" id="esave" type="button">حفظ</button>
   <button class="btn chunk" id="eav" type="button" style="--c:#c42a6c">صمّم شخصيتي</button>
   <button class="btn chunk" id="esum" type="button" style="--c:#3a1f4a">ملخص الأسبوع لبابا</button>
+  <button class="btn chunk" id="ebk" type="button" style="--c:#b0560c">احفظ نسخة من تقدمي</button>
   <button class="btn chunk" id="eupd" type="button" style="--c:#1f8a4c">حدّث التطبيق</button>
   <p class="pt-note" id="ever"></p>
   <button class="reset-b" id="ereset" type="button">ابدأ من جديد</button>
@@ -1454,6 +1470,7 @@ button.plot:active{transform:scale(.95)}
 <div class="ov sheet" id="dcsh" role="dialog" aria-label="ديكور الغرفة"><div class="pan sumpan"><div class="grab"></div><h2>ديكور الغرفة</h2><div id="dcbody"></div><button class="btn chunk" id="dcclose" type="button" style="--c:#c42a6c">تم</button></div></div>
 <div class="ov sheet" id="biosh" role="dialog" aria-label="نبذة"><div class="pan sumpan biopan"><div class="grab"></div><div id="biobody"></div><button class="btn chunk" id="bioclose" type="button" style="--c:#3a1f4a">رجوع</button></div></div>
 <div class="ov sheet" id="vpsh" role="dialog" aria-label="مشغل الفيديو"><div class="pan sumpan"><div class="grab"></div><h2 id="vpt" class="vpt"></h2><div class="vpbox" id="vpbox"></div><a class="vpopen" id="vpopen" target="_blank" rel="noopener">افتحه في يوتيوب</a><button class="btn chunk" id="vpclose" type="button" style="--c:#3a1f4a">رجوع</button></div></div>
+<div class="ov sheet" id="bksh" role="dialog" aria-label="نسخة من تقدمك"><div class="pan sumpan"><div class="grab"></div><h2 id="bkh"></h2><div id="bkbody"></div><button class="btn chunk" id="bkclose" type="button" style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">رجوع</button></div></div>
 <div class="ov sheet" id="cfsh" role="alertdialog" aria-label="تأكيد الشراء"><div class="pan sumpan"><div class="grab"></div><h2 id="cfh"></h2><div class="cfprev" id="cfprev"></div><p class="cfp" id="cfp"></p><button class="btn chunk" id="cfyes" type="button" style="--c:#2fb35a">إيه، اشتريه</button><button class="btn chunk" id="cfno" type="button" style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">لا، رجوع</button></div></div>
 <div class="ov sheet" id="rnsh" role="dialog" aria-label="اسم صديقك"><div class="pan sumpan"><div class="grab"></div><h2>شنو تبي تسمّي صديقك؟</h2><input class="rnin" id="rnin" maxlength="14" autocomplete="off" aria-label="اسم صديقك"><button class="btn chunk" id="rnsave" type="button" style="--c:#c42a6c">احفظ الاسم</button><button class="btn chunk" id="rnclose" type="button" style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">رجوع</button></div></div>
 <div class="ov sheet" id="qzsh" role="dialog" aria-label="سؤال اليوم"><div class="pan sumpan"><div class="grab"></div><h2>سؤال اليوم</h2><div id="qzbody"></div><button class="btn chunk" id="qzclose" type="button" style="--c:#3a1f4a">رجوع</button></div></div>
@@ -3703,8 +3720,96 @@ $('rtray').addEventListener('click',e=>{
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wAt&&!document.querySelector('.ov.on:not(#world)'))$('wback').click()});
 $('wco').innerHTML=COIN_I+'<b></b>';
+/* ---------- progress backup: one code that holds everything the child has earned ---------- */
+/* letters and digits plus + and = only: chat apps turn _ * ~ into formatting */
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+=',BKP='anwar-garden-prev';
+const toB64=b=>{let o='',v=0,n=0;for(const x of b){v=v<<8|x;n+=8;while(n>=6){n-=6;o+=B64[v>>n&63]}v&=(1<<n)-1}return n?o+B64[v<<(6-n)&63]:o};
+const fromB64=t=>{const o=[];let v=0,n=0;for(const c of t){v=v<<6|B64.indexOf(c);n+=6;if(n>=8){n-=8;o.push(v>>n&255);v&=(1<<n)-1}}return o};
+const bkSum=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;return h.toString(36)};
+/* LZW with codes that grow from 9 to 16 bits; written here so it works on every phone and offline */
+function pack(txt){
+ const by=new TextEncoder().encode(txt),out=[];let D=new Map(),nx=257,w=9,v=0,n=0,cur0=-1;
+ const put=c=>{v=v*2**w+c;n+=w;while(n>=8){n-=8;const k=2**n;out.push(Math.floor(v/k)&255);v%=k}};
+ for(const b of by){if(cur0<0){cur0=b;continue}const k=cur0*256+b,h=D.get(k);if(h!==undefined){cur0=h;continue}
+  put(cur0);if(nx<65536){D.set(k,nx++);if(nx>2**w&&w<16)w++}cur0=b}
+ if(cur0>=0)put(cur0);
+ if(nx<65536){nx++;if(nx>2**w&&w<16)w++}put(256);if(n)out.push(v*2**(8-n)&255);return toB64(out);
+}
+function unpack(t){
+ const by=fromB64(t),D=[],out=[];for(let i=0;i<256;i++)D[i]=[i];D[256]=[];let w=9,v=0,n=0,p=0,old=null,nx=257;
+ const get=()=>{while(n<w){if(p>=by.length)throw Error('short');v=v*256+by[p++];n+=8}n-=w;const k=2**n,c=Math.floor(v/k);v%=k;return c};
+ for(;;){const c=get();if(c===256)break;let e=D[c];if(!e){if(c!==D.length||!old)throw Error('bad');e=old.concat(old[0])}
+  for(const x of e)out.push(x);if(old&&D.length<65536)D.push(old.concat(e[0]));old=e;if(nx<65536){nx++;if(nx>2**w&&w<16)w++}}
+ return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(out));
+}
+function bkCode(){const st=Object.assign({},S);delete st.p;delete st.a;const d=pack(JSON.stringify({n:1,t:Date.now(),p:prof(),s:st}));return 'ANWAR1:'+bkSum(d)+':'+d+':END'}
+/* a code comes from outside, so keep plain data only */
+const clean=v=>typeof v==='string'?v.replace(/[<>"'&`]/g,'').slice(0,400):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([k])=>!/^__proto__$|[<>"'&`]/.test(k)).map(([k,x])=>[k,clean(x)])):v;
+const isO=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function bkRead(txt){
+ const t=String(txt).replace(/[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,''),m=t.match(/ANWAR(\d+):([0-9a-z]+):([A-Za-z0-9+=]+):END/);
+ if(!m)throw Error(/ANWAR\d+:/.test(t)?'cut':'none');if(m[1]!=='1')throw Error('newer');if(bkSum(m[3])!==m[2])throw Error('cut');
+ const j=clean(JSON.parse(unpack(m[3]))),p=j.p;if(!isO(p)||typeof p.name!=='string'||!p.name.trim()||!isO(p.w))throw Error('none');
+ for(const k in p.w)if(!isO(p.w[k])||!Array.isArray(p.w[k].d))delete p.w[k];
+ if(p.pet){if(!isO(p.pet)||!PK[p.pet.k]||!isO(p.pet.s)||!isO(p.pet.it))delete p.pet;else p.pet.at=Date.now()}
+ if(p.g&&(!isO(p.g)||!Array.isArray(p.g.pl)))delete p.g;
+ return {t:+j.t||0,p,s:isO(j.s)?j.s:{}};
+}
+const BKERR={none:'ما لقينا رمز. الصق الرسالة كاملة مثل ما وصلتك',cut:'الرمز ناقص. انسخ الرسالة كاملة من أولها لآخرها',newer:'هالرمز من نسخة أحدث. حدّث التطبيق أول'};
+const bkDate=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long'});
+const bkLv=p=>{const x=(p.g&&+p.g.xp)||0;let l=1;while(l<30&&x>=LVX(l+1))l++;return l};
+const bkCard=(p,t)=>`<div class="bkc"><span class="bkav">${p.av?avatarSVG(p.av,{head:true}):p.pet?petSVG(p.pet.k,{coat:p.g&&p.g.coat&&(COATS[p.pet.k][p.g.coat[p.pet.k]-1]||[])[1]}):svgW('0 0 40 40',TABART.home())}</span><div><b></b><small>${t}</small><p><span>${STAR_I}${ar(+p.st||0)}</span><span>${COIN_I}${ar(+p.co||0)}</span><span>مستوى ${ar(bkLv(p))}</span><span>${ar(blooms(p).length)} ${blooms(p).length===1?'زهرة':'زهور'}</span></p></div></div>`;
+let bkIn=null;
+function bkSheet(only){
+ const p=prof(),prev=(()=>{try{const v=JSON.parse(localStorage.getItem(BKP));return v&&v.S&&Date.now()-v.t<7*864e5?v:null}catch(e){return null}})();bkIn=null;
+ $('bkh').textContent=only?'رجّع تقدمك':'نسخة من تقدمك';
+ $('bkbody').innerHTML=(only?'':`${bkCard(p,p.bk&&p.bk.d?'آخر نسخة: '+bkDate(p.bk.d):'ما حفظت نسخة إلى الحين')}<p class="bkp">أرسل الرمز لبابا أو ماما. لو ضاع الجوال أو تغيّر، ترجع لك نجومك وحيواناتك وكل شي.</p><button class="btn chunk" id="bksend" type="button" style="--c:#1f8a4c">أرسل الرمز</button><button class="btn chunk" id="bkcopy" type="button" style="--c:#7a55e0">انسخ الرمز</button><h3 class="wh">عندك رمز من قبل؟</h3>`)
+ +`<textarea class="ein bkt" id="bkt" rows="3" dir="rtl" autocomplete="off" spellcheck="false" aria-label="الصق الرسالة هنا" placeholder="الصق هنا الرسالة اللي فيها الرمز"></textarea><p class="bkmsg" id="bkmsg" role="status"></p><div id="bkpv"></div>${prev?'<button class="btn chunk" id="bkundo" type="button" style="--c:#54406a">رجّع اللي كان قبل الرمز</button>':''}`;
+ if(!only)$('bkbody').querySelector('.bkc b').textContent=p.name;$('bksh').classList.add('on');
+}
+function bkText(){return 'نسخة من تقدم '+prof().name+' في حديقة الأنوار، '+bkDate(Date.now())+'.\nاحتفظوا بهالرسالة. لو تغيّر الجوال: افتحوا التطبيق، اضغطوا «عندي رمز»، والصقوا الرسالة كاملة.\n'+location.origin+location.pathname+'\n\n'+bkCode()}
+function bkSaved(){const p=prof();p.bk={d:Date.now()};save();bkRemind();play('check');const e=$('bkbody').querySelector('.bkc small');if(e)e.textContent='آخر نسخة: '+bkDate(p.bk.d)}
+async function bkCopy(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';$('bksh').appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok;
+}
+$('bkbody').addEventListener('input',e=>{
+ if(e.target.id!=='bkt')return;const v=e.target.value;$('bkpv').innerHTML='';$('bkmsg').textContent='';bkIn=null;if(!v.trim())return;
+ try{bkIn=bkRead(v)}catch(x){$('bkmsg').textContent=BKERR[x.message]||BKERR.cut;return}
+ const c=S.a&&prof();play('phase');
+ $('bkpv').innerHTML=bkCard(bkIn.p,'نسخة '+bkDate(bkIn.t))+(c?'<p class="bkp bkw"></p>':'')+'<button class="btn chunk" id="bkgo" type="button" style="--c:#1f8a4c">رجّع هالتقدم</button>';
+ $('bkpv').querySelector('.bkc b').textContent=bkIn.p.name;
+ if(c)$('bkpv').querySelector('.bkw').textContent='انتبه: بياخذ مكان تقدم '+c.name+' الموجود الحين ('+ar(+c.st||0)+' نجمة، مستوى '+ar(bkLv(c))+').';
+ $('bkgo').scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+function bkApply(){
+ try{if(S.a&&S.p[S.a])localStorage.setItem(BKP,JSON.stringify({t:Date.now(),S}))}catch(e){}
+ const id='k'+Date.now(),b=bkIn;b.p.bk={d:b.t||Date.now()};
+ S=Object.assign({},S,b.s,{a:id,p:{[id]:b.p}});save();sessionStorage.setItem('anwar-rst','1');location.reload();
+}
+$('bkbody').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='bksend'){const t=bkText();play('tap');if(navigator.share)navigator.share({text:t}).then(bkSaved).catch(x=>{if(!x||x.name!=='AbortError')bkCopy(t).then(ok=>{if(ok){bkSaved();toast('انسخ الرمز، الصقه في الواتساب')}})});else bkCopy(t).then(ok=>{if(ok){bkSaved();toast('انتسخ! الصقه في الواتساب')}else toast('ما قدرنا ننسخ الرمز')});return}
+ if(b.id==='bkcopy'){bkCopy(bkText()).then(ok=>{if(ok){bkSaved();toast('انتسخ! الصقه في الواتساب')}else toast('ما قدرنا ننسخ الرمز')});return}
+ if(b.id==='bkgo'&&bkIn){b.disabled=true;bkApply();return}
+ if(b.id==='bkundo'){try{const v=JSON.parse(localStorage.getItem(BKP));S=v.S;save();localStorage.removeItem(BKP);sessionStorage.setItem('anwar-rst','1');location.reload()}catch(x){toast('ما لقينا التقدم القديم')}}
+});
+$('bkclose').onclick=()=>{play('close');$('bksh').classList.remove('on')};
+$('bksh').addEventListener('click',e=>{if(e.target.id==='bksh')$('bksh').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('bksh').classList.remove('on')});
+$('ebk').onclick=()=>{play('pop');$('sheet').classList.remove('on');bkSheet()};
+$('hvcode').onclick=()=>{play('pop');bkSheet(true)};
+/* a small card on the home page when the last copy is two weeks old */
+function bkRemind(){
+ const p=S.a&&prof(),e=$('bkrem');if(!p)return;const k=p.bk||{},now=Date.now();
+ e.hidden=!(sumW()>=10&&now-(k.d||0)>14*864e5&&now>(k.z||0));
+ e.innerHTML=e.hidden?'':`<div><b>${k.d?'صار لك أسبوعين ما حفظت نسخة':'احفظ تقدمك!'}</b><small>لو ضاع الجوال، ترجع لك نجومك وحيواناتك</small></div><button class="chunk" type="button" data-bk="1">احفظ نسخة</button><button type="button" data-bk="0">بعدين</button>`;
+}
+$('bkrem').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;if(b.dataset.bk==='1'){play('pop');bkSheet()}else{play('tap');const p=prof();p.bk=Object.assign({},p.bk,{z:Date.now()+3*864e5});save();bkRemind()}});
+const _showB=show;show=function(v){_showB(v);if(v==='home')bkRemind()};
+
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-22c',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-22d',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -3714,7 +3819,7 @@ async function freshApp(){
 }
 function checkVer(){
  if(!WEB)return;liveVer().then(v=>{
-  if(!v||v===VER||sessionStorage.getItem('anwar-up')===v||cg.run||sea.run||$('rp'))return;
+  if(!v||v===VER||sessionStorage.getItem('anwar-up')===v||cg.run||sea.run||$('rp')||$('bksh').classList.contains('on'))return;
   sessionStorage.setItem('anwar-up',v);freshApp()}).catch(()=>{});
 }
 $('ever').innerHTML='النسخة <bdi dir="ltr">'+VER+'</bdi>';
@@ -3736,7 +3841,7 @@ function news(){
  gmOpen(`<h2>جديد! جزيرة كاملة لك</h2><span class="newg"></span><p class="gmres">مزرعة وبحر وسوق و٧ ألعاب وحيوانات جديدة</p><button class="btn chunk" type="button" data-isle style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
 }
 $('gmov').addEventListener('click',e=>{if(e.target.closest('[data-isle]')){play('whoosh');gmClose();world('map')}});
-if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200)}
+if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
 }
 </script>
 </body>
