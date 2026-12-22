@@ -1036,6 +1036,7 @@ html,body{background:#fffaf0}
 #v-pet:is(.rm-bath,.rm-bed) .petbtn::before{display:none}
 .robj .blk{position:absolute;inset:0;opacity:0;transform:translateY(16%);transition:.6s var(--ease)}
 .room.nap .ro-bed{z-index:3;pointer-events:none}
+.ro-lamp svg{transition:filter .4s}.room:is(.nap,.night) .ro-lamp svg{filter:brightness(.62) saturate(.45)}.room:is(.nap,.night) .ro-lamp .lgl{opacity:0!important;animation:none!important}
 .room.nap .ro-bed .blk{opacity:1;transform:none}
 .amb .steam{left:80%;bottom:50%}
 .care{background:#fffaf0;border-radius:32px 32px 0 0;margin-top:-26px;position:relative;z-index:4;padding-top:18px;box-shadow:0 -12px 24px -18px rgba(59,20,64,.5)}
@@ -2355,12 +2356,18 @@ const NEED=[['f','الأكل','#ff8a3d'],['w','الماي','#3aa0ff'],['c','ال
 const ITN={f:'أكل',w:'ماي',c:'صابون',p:'لعبة'},ITSRC={f:'من الواجبات',w:'من الصلاة',c:'من مهمة البيت',p:'من لحظة أهل البيت'};
 const TK=['w','f','c','p','p'];
 const RATE={f:4.5,w:5.5,c:3,p:4};
-const isNight=d=>{const h=d.getHours()+d.getMinutes()/60;return h>=20.5||h<6};
+/* bedtime: school nights the pet sleeps by itself 8:30pm to 6am. Thursday and Friday nights are open:
+   it sleeps only when the child turns the lamp off (pet.zz = when), until the lamp is on again or 6am */
+const nightH=d=>{const h=d.getHours()+d.getMinutes()/60;return h>=20.5||h<6};
+const openNight=d=>nightH(d)&&[4,5].includes(new Date(+d-6*36e5).getDay());
+const zzOn=d=>{const pt=S.a&&S.p[S.a]&&S.p[S.a].pet,z=pt&&pt.zz;if(!z||+d<z||!openNight(d))return false;const e=new Date(z);if(e.getHours()>=6)e.setDate(e.getDate()+1);e.setHours(6,0,0,0);return +d<+e};
+const isNight=d=>nightH(d)&&(!openNight(d)||zzOn(d));
+const slp=t=>zzOn(new Date())?'ششش… نايم. شغّل ضوء غرفة النوم':t;
 let petPick='dove',petMsgI=0,petLast=0,petHealed=false;
 function petTick(){
  const pt=prof().pet;if(!pt)return;
  const end=Date.now(),step=6e5;let t=Math.max(pt.at||end,end-7*864e5);
- while(t+step<=end){const m=isNight(new Date(t))?.25:1;for(const k in RATE)pt.s[k]=Math.max(0,pt.s[k]-RATE[k]*m/6);t+=step}
+ while(t+step<=end){const m=nightH(new Date(t))?.25:1;for(const k in RATE)pt.s[k]=Math.max(0,pt.s[k]-RATE[k]*m/6);t+=step}
  pt.at=t;
  const v=Object.values(pt.s);
  if(Math.min(...v)<=10)pt.sick=1;
@@ -2377,7 +2384,7 @@ function petSay(t){const b=$('ptbub');b.textContent=t;b.classList.remove('pop');
 function petMsg(pt){
  const s=pt.s,nm=prof().name;
  if(isBday()&&!petMsg.bd){petMsg.bd=1;return 'كل عام وأنت بخير يا '+nm+'! أحبك'}
- if(isNight(new Date()))return 'نايم… تصبح على خير يا '+nm;
+ if(isNight(new Date()))return slp('نايم… تصبح على خير يا '+nm);
  if(petHealed){petHealed=false;return 'الحمد لله رجعت بخير! شكرًا إنك اهتميت فيني'}
  if(pt.sick)return 'أحس إني تعبان… أبي أكل وماي ونظافة وأرجع بخير';
  if(s.w<30)return 'عطشان! صلاتك تجيب لي ماي';
@@ -2417,7 +2424,7 @@ function petFx(k){
 function petAnim(c,ms){const s=$('petbtn').querySelector('.pet');s.classList.remove(c);void s.getBBox();s.classList.add(c);setTimeout(()=>{s.classList.remove(c)},ms)}
 $('items').addEventListener('click',e=>{
  const b=e.target.closest('.item');if(!b)return;const k=b.dataset.k,pt=prof().pet;petTick();
- if(isNight(new Date())){play('uncheck');petSay('ششش… '+pt.n+' نايم، خلّه يرتاح');return}
+ if(isNight(new Date())){play('uncheck');petSay(slp('ششش… '+pt.n+' نايم، خلّه يرتاح'));return}
  if(!pt.it[k]){play('uncheck');petSay('ما عندك '+ITN[k]+'. '+'تجيبه '+ITSRC[k]);return}
  if(pt.s[k]>=97){play('tap');petSay(k==='f'?'شبعان والحمد لله!':k==='w'?'مو عطشان الحين':k==='c'?'نظيف وريحتي حلوة!':'تعبت من اللعب، خلّنا بعدين');return}
  pt.it[k]--;pt.s[k]=Math.min(100,pt.s[k]+35);petCare(pt);
@@ -2430,7 +2437,7 @@ $('items').addEventListener('click',e=>{
 });
 $('petbtn').addEventListener('click',()=>{
  const pt=prof().pet;if(!pt)return;
- if(isNight(new Date())){petSay('ششش… خلّني أنام');return}
+ if(isNight(new Date())){petSay(slp('ششش… خلّني أنام'));return}
  petAnim('hop',600);tone(660,0,.12,'triangle',.08,990);vib(8);
  const h=document.createElement('i');h.className='heart';h.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#ff4f8f"/></svg>';h.style.left=(40+Math.random()*20)+'%';$('room').appendChild(h);setTimeout(()=>h.remove(),1000);
  if(Date.now()-petLast>2500){petLast=Date.now();pt.s.p=Math.min(100,pt.s.p+1);save()}
@@ -3083,7 +3090,7 @@ const RSAY={w1:'بسم الله الرحمن الرحيم',w2:'يا علي!',w6:
 let roomPlayT=0;
 function roomPlay(slot,quiet){
  const pt=prof().pet,rm=prof().room||{},id=rm[slot];if(!pt||!id||petBusy)return;
- if(isNight(new Date())){if(!quiet)petSay('ششش… '+pt.n+' نايم');return}
+ if(isNight(new Date())){if(!quiet)petSay(slp('ششش… '+pt.n+' نايم'));return}
  const el=slot==='wall'?$('dWall'):slot==='floorL'?$('dFL'):$('dFR');
  const x=slot==='floorL'?70:slot==='floorR'?30:58;petBusy=1;petWalkTo(x,1100);
  setTimeout(()=>{
@@ -3216,8 +3223,8 @@ const _petTick=petTick;
 petTick=function(){
  const pt=prof().pet;if(!pt)return _petTick();
  if(pt.s.e==null)pt.s.e=80;
- let t=pt.at||Date.now();_petTick();const end=pt.at;
- while(t+6e5<=end){pt.s.e=Math.max(0,Math.min(100,pt.s.e+(isNight(new Date(t))?6:-.6)));t+=6e5}
+ let t=pt.at||Date.now();const away=Date.now()-t>=36e5;_petTick();const end=pt.at;
+ while(t+6e5<=end){pt.s.e=Math.max(0,Math.min(100,pt.s.e+(isNight(new Date(t))||(away&&nightH(new Date(t)))?6:-.6)));t+=6e5}
  if(pt.sick&&Object.values(pt.s).every(x=>x>=45)){pt.sick=0;petHealed=true}
  save();
 };
@@ -3231,6 +3238,7 @@ petView=function(q){
  const e=pt.s.e==null?80:pt.s.e;
  $('needs').insertAdjacentHTML('beforeend',`<div class="need nen ${e<25?'low':''}" style="--c:#7b5cff">${ICO.e}<span class="bar" role="progressbar" aria-label="الطاقة" aria-valuenow="${Math.round(e)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(3,e)}%"></i></span></div>`);
  coinChips();roomTabs();
+ if(cur==='pet'&&petRoom==='bed'&&!napOn&&zzOn(new Date())){napOn=true;$('room').classList.add('nap');napT.t=setTimeout(napT,1000);petView(true);rTray()}
 };
 const RTI={home:svgW('0 0 40 40',V('M8 18V35H32V18Z','#ffdf9a',1.500)+V('M3 20L20 5L37 20Z','#e2445c',1.600)+P('M16 35V27C16 21 24 21 24 27V35Z','#8a5230')),kitchen:ICO.f,bath:ICO.c,bed:svgW('0 0 40 40',V('M25 5C12 4 5 14 6 23C8 33 18 38 29 33C20 32 15 26 16 18C16 12 20 7 25 5Z','#ffc93c',1.600)+P(starP(30,15,6,2.700),'#a58bf5')),games:ICO.p};
 function roomTabs(){$('rtabs').innerHTML=PR_ROOMS.map(r=>`<button type="button" data-rm="${r[0]}" aria-pressed="${r[0]===petRoom}">${RTI[r[0]]}${r[1]}</button>`).join('')}
@@ -3241,13 +3249,13 @@ function setRoom(r){
  $('ptmain').classList.toggle('gmode',r==='games');
  roomTabs();rTray();paintRoom();petView(true);
  const pt=prof().pet;if(!pt||isNight(new Date()))return;
- petSay({home:'هلا! هذي غرفتي',kitchen:pt.s.f<60?'جوعان! افتح الثلاجة':'المطبخ ريحته حلوة',bath:pt.s.c<60?'أبي أتسبّح! جيب الصابونة':'نظيف بس أحب الشاور',bed:pt.s.e<60?'أحس بنعاس… طفّي الأباجورة':'مو نعسان الحين',games:'يلا نلعب!'}[r]);
+ petSay({home:'هلا! هذي غرفتي',kitchen:pt.s.f<60?'جوعان! افتح الثلاجة':'المطبخ ريحته حلوة',bath:pt.s.c<60?'أبي أتسبّح! جيب الصابونة':'نظيف بس أحب الشاور',bed:pt.s.e<60?'أحس بنعاس… طفّي الأباجورة':openNight(new Date())?'إذا جا وقت النوم طفّي الأباجورة':'مو نعسان الحين',games:'يلا نلعب!'}[r]);
 }
 function rTray(){
  const pr=prof(),inv=pr.snk||{},t=$('rtray'),cd=coinDay();
  if(petRoom==='kitchen')t.innerHTML=`<p class="lab">سناكات من العملات</p><div class="snk">${Object.keys(SNK).map(k=>{const s=SNK[k],n=inv[k]||0;return `<button class="snki chunk" type="button" data-snk="${k}">${n?`<em>${ar(n)}</em>`:''}${s[3]}<b>${s[0]}</b><small>${n?'أكّله':COIN_I+ar(s[1])}</small></button>`}).join('')}</div><p class="pt-note">العملات تجيك من الألعاب، والنجوم من مهامك اليومية</p>`;
  else if(petRoom==='bath')t.innerHTML=`<p class="pt-note rhint">اضغط الصابونة، بعدين امسح على صديقك بإصبعك</p>`;
- else if(petRoom==='bed')t.innerHTML=`<p class="pt-note rhint">${napOn?'صديقك نايم وطاقته ترجع. اضغط الأباجورة عشان يصحى':'اضغط الأباجورة عشان ينام وترجع طاقته'}</p>`;
+ else if(petRoom==='bed')t.innerHTML=`<p class="pt-note rhint">${isNight(new Date())&&!zzOn(new Date())?'صديقك نايم لين الصبح. تصبح على خير':napOn||zzOn(new Date())?'صديقك نايم وطاقته ترجع. شغّل ضوء الأباجورة عشان يصحى':'طفّي ضوء الأباجورة عشان ينام وترجع طاقته'}</p>`;
  else if(petRoom==='games')t.innerHTML=`<div class="gcap"><b>عملات الألعاب اليوم: ${ar(cd.n)} من ${ar(COINCAP)}</b><span class="bar"><i style="width:${cd.n/COINCAP*100}%"></i></span><small>بعد الحد تقدر تلعب للوناسة بس</small></div>
   <button class="gcard chunk" type="button" data-gm="catch" style="--c:#cfeaff"><i>${SNK.dates[3]}</i><span><b>التقط التمر</b><small>اسحب صديقك بإصبعك والتقط التمر والتفاح، وانتبه من الحصى!</small></span></button>
   <button class="gcard chunk" type="button" data-gm="mem" style="--c:#e3dbff"><i>${svgW('0 0 48 48',V(Rr(5,8,21,29,5),'#8a63f0',1.600,'transform="rotate(-10 15 22)"')+P(starP(15,22,6,3,8),'#ffe49a')+V(Rr(22,12,21,29,5),'#ffc93c',1.600,'transform="rotate(9 32 26)"')+P(starP(32,27,7,3.200),'#fffaf0'))}</i><span><b>طابق البطاقات</b><small>قلّب البطاقات ولاقي كل زوجين</small></span></button>`;
@@ -3257,17 +3265,18 @@ $('rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if
 $('rmobj').addEventListener('click',e=>{
  const b=e.target.closest('[data-ro]');if(!b)return;const pt=prof().pet,a=b.dataset.ro;
  b.classList.remove('act');void b.offsetWidth;b.classList.add('act');play('tap');
- if(a==='lamp'||a==='bed'){if(napOn)napEnd();else napStart();return}
- if(isNight(new Date())||napOn){petSay('ششش… '+pt.n+' نايم');return}
+ if(a==='lamp'||a==='bed'){if(zzOn(new Date()))zzEnd();else if(napOn)napEnd();else napStart();return}
+ if(isNight(new Date())||napOn){petSay(slp('ششش… '+pt.n+' نايم'));return}
  if(a==='fridge'){petSay('شنو ناكل؟ اختر من تحت');$('rtray').scrollIntoView({behavior:'smooth',block:'nearest'})}
  if(a==='bowl')petSay(pt.s.f>90?'شبعان والحمد لله':'حط لي أكل من الأغراض تحت');
  if(a==='soap'){soapOn=true;play('pop');petSay('امسح علي بالصابون!')}
  if(a==='tub')petSay(soapOn?'امسح علي!':'جيب الصابونة أول');
 });
-function napStart(){const pt=prof().pet;if(isNight(new Date())){petSay('نايم أصلًا… تصبح على خير');return}if(pt.s.e>=95){petSay('مو نعسان، طاقتي فل!');return}
+function napStart(){const pt=prof().pet;if(isNight(new Date())){petSay('نايم أصلًا… تصبح على خير');return}if(openNight(new Date())){petTick();pt.zz=Date.now();save()}else if(pt.s.e>=95){petSay('مو نعسان، طاقتي فل!');return}
  napOn=true;$('room').classList.add('nap');play('bell');petView(true);rTray();petSay('تصبح على خير… ززز');napT()}
-function napT(){clearTimeout(napT.t);if(!napOn)return;const pt=prof().pet;if(!pt||cur!=='pet'){napEnd(true);return}pt.s.e=Math.min(100,(pt.s.e||0)+2);save();petView(true);if(pt.s.e>=100){napEnd();petSay('صحيت نشيط! الحمد لله');return}napT.t=setTimeout(napT,1000)}
+function napT(){clearTimeout(napT.t);if(!napOn)return;const pt=prof().pet;if(!pt||cur!=='pet'){napEnd(true);return}pt.s.e=Math.min(100,(pt.s.e||0)+2);save();petView(true);if(pt.s.e>=100){if(!zzOn(new Date())){napEnd();petSay('صحيت نشيط! الحمد لله')}return}napT.t=setTimeout(napT,1000)}
 function napEnd(quiet){napOn=false;clearTimeout(napT.t);$('room').classList.remove('nap');if(!quiet){play('tap');petView(true);rTray()}}
+function zzEnd(){const pt=prof().pet;petTick();delete pt.zz;save();napEnd();petSay('صحيت! يلا نلعب')}
 /* scrub in the bath */
 pb0.addEventListener('pointermove',e=>{
  if(petRoom!=='bath'||!soapOn||!pDown)return;e.stopImmediatePropagation();pMoved=99;clearTimeout(pLong);
@@ -3282,7 +3291,7 @@ $('rtray').addEventListener('click',e=>{
  if(!(pr.snk[k]>0)){if((pr.co||0)<s[1]){play('uncheck');toast('تحتاج '+ar(s[1]-(pr.co||0))+' عملات زيادة، العب لعبة!');return}
   askBuy(s[0],s[1],s[3],()=>{pr.co-=s[1];pr.snk[k]=(pr.snk[k]||0)+1;save();play('coin');toast('اشتريت '+s[0]+'!');coinChips();rTray()});
   $('cfp').innerHTML=`بـ ${ar(s[1])} عملات، ويبقى عندك ${ar((pr.co||0)-s[1])}`;return}
- if(isNight(new Date())||napOn){petSay('ششش… نايم');return}
+ if(isNight(new Date())||napOn){petSay(slp('ششش… نايم'));return}
  if(pt.s.f>=95){play('tap');petSay('شبعان والحمد لله!');return}
  pr.snk[k]--;for(const n in s[2])pt.s[n]=Math.min(100,pt.s[n]+s[2][n]);petCare(pt);save();
  petFx('f');play('plink');setTimeout(()=>{petAnim('eat',1100);play('check')},450);petView(true);rTray();petSay('بسم الله… الحمد لله! '+s[0]+' لذيذ');
@@ -3292,7 +3301,7 @@ function gmReward(n){const pr=prof(),cd=coinDay(),got=Math.max(0,Math.min(n,COIN
 function gmOpen(h){$('gmpan').innerHTML=h;$('gmov').classList.add('on')}
 function gmClose(){$('gmov').classList.remove('on');cancelAnimationFrame(cg.raf);cg.run=0;if(cur==='pet'){petView(true);rTray()}}
 $('gmov').addEventListener('click',e=>{if(e.target.closest('[data-gx]')){play('close');gmClose();return}const g=e.target.closest('[data-gm]');if(g)startGame(g.dataset.gm)});
-const gmOk=()=>{const pt=prof().pet;if(isNight(new Date())){petSay('الحين وقت النوم، نلعب باجر إن شاء الله');return false}if((pt.s.e||0)<15){petSay('تعبان… ودّني غرفة النوم أرتاح أول');return false}return true};
+const gmOk=()=>{const pt=prof().pet;if(isNight(new Date())){petSay(slp('الحين وقت النوم، نلعب باجر إن شاء الله'));return false}if((pt.s.e||0)<15){petSay('تعبان… ودّني غرفة النوم أرتاح أول');return false}return true};
 const petMini=()=>petSVG(prof().pet.k,petDress(prof().pet).acc).replace('class="pet ','class="pet happy ');
 const gmEnd=(t,got)=>`<h2>${t}</h2><div class="gmpet">${petMini()}</div><p class="gmres">${got?COIN_I+' +'+ar(got)+' عملات':'وصلت حد عملات اليوم، بس صديقك انبسط!'}</p>`;
 const cg={};
@@ -3374,7 +3383,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#scene')&&cur==='home'){const sw=document.querySelector('#scene .sway');if(!sw)return;sw.classList.remove('wob');void sw.getBBox();sw.classList.add('wob');play('plink');setTimeout(()=>sw.classList.remove('wob'),900);
   const b2=$('bub');if(b2){b2.classList.remove('pop');void b2.offsetWidth;b2.classList.add('pop')}}
 });
-function homeLife(){butterflies();document.querySelectorAll('.bfly').forEach(b=>b.hidden=isNight(new Date())||MOURN)}
+function homeLife(){butterflies();document.querySelectorAll('.bfly').forEach(b=>b.hidden=nightH(new Date())||MOURN)}
 /* garden: blooms sway and answer a tap */
 $('beds').addEventListener('click',e=>{
  const b=e.target.closest('.bed');if(!b)return;const i=[...b.parentNode.children].indexOf(b);
@@ -3498,7 +3507,7 @@ $('wback').onclick=()=>{play('close');sea.run=0;cancelAnimationFrame(sea.raf);wA
 const paint=(f,w,h)=>{const k=f.name+skyPhase();return paint[k]||(paint[k]=svgURI(w,h,f(skyPhase())).replace(/'/g,'%27').replace(/"/g,"'"))};
 const ripeN=()=>gw().pl.filter(p=>p&&growth(p)>=1).length;
 const canFill=o=>!o.done&&Object.keys(o.w).every(k=>(gw().bag[k]||0)>=o.w[k]);
-const wTip=()=>{const l=lvl();if(wNight())return 'ششش… نايم. باجر نلعب، والمزرعة تكبر وإحنا نايمين';if(ripeN())return 'الزرع جاهز! يلا نحصد';if(orders().some(canFill))return 'عندنا طلب جاهز نسلّمه في السوق!';if(!gw().pl.some(Boolean))return 'تعال نزرع في المزرعة!';if(orders().some(o=>!o.done))return 'أهل السوق يحتاجون مساعدتنا';const n=Object.keys(PETLV).find(k=>PETLV[k]===l+1);return n?'باقي شوي ونتعرّف على صديق جديد!':'وين نروح؟'};
+const wTip=()=>{const l=lvl();if(wNight())return slp('ششش… نايم. باجر نلعب، والمزرعة تكبر وإحنا نايمين');if(ripeN())return 'الزرع جاهز! يلا نحصد';if(orders().some(canFill))return 'عندنا طلب جاهز نسلّمه في السوق!';if(!gw().pl.some(Boolean))return 'تعال نزرع في المزرعة!';if(orders().some(o=>!o.done))return 'أهل السوق يحتاجون مساعدتنا';const n=Object.keys(PETLV).find(k=>PETLV[k]===l+1);return n?'باقي شوي ونتعرّف على صديق جديد!':'وين نروح؟'};
 const WV={
  map(){const g=gw(),r=ripeN(),f=orders().filter(canFill).length,gift=g.gift!==TODAY,b=BADGES.filter(x=>x[3]()>=x[2]&&!(g.bs||{})[x[0]]).length;
   const pin=(at,x,y,n,q=0)=>`<button class="wpin" type="button" data-go2="${at}" style="left:${x}%;top:${y}%">${q?`<em>${ar(q)}</em>`:''}<b>${n}</b></button>`;
@@ -3510,7 +3519,7 @@ const WV={
  market(){const g=gw();return `<div class="wpage"><div class="mkh">${svgW('-60 -58 120 62',tentS(0,0,1,'#fffaf0','#e8467f'))}<p>كل يوم ٣ طلبات من أهل السوق. ازرع وصيد وساعدهم!</p></div>${orders().map((o,i)=>{const f=FOLK[o.n],ok=canFill(o);return `<div class="ordr ${o.done?'fin':''}"><span class="opic">${avatarSVG(f.a,{head:true})}</span><div><b>${f.n}</b><p>${o.done?'جزاك الله خير! ما قصّرت':f.s[o.s]}</p>${o.done?'':`<div class="oneed">${Object.keys(o.w).map(k=>`<span class="${(g.bag[k]||0)>=o.w[k]?'ok':''}">${itemI(k)}${ar(Math.min(g.bag[k]||0,o.w[k]))} من ${ar(o.w[k])}</span>`).join('')}</div>`}</div>${o.done?`<i class="seal">${CK}</i>`:`<button class="chunk oget ${ok?'ok':''}" type="button" data-ord="${i}">${ok?'سلّم':'ناقص'}<small>${COIN_I}${ar(o.c)}</small></button>`}</div>`}).join('')}
   <h2 class="wh">الأدوات</h2><div class="tools">${Object.keys(TOOLS).map(k=>{const t=TOOLS[k],own=g.tl[k];return `<button class="tool chunk ${own?'own':''}" type="button" data-tl="${k}">${toolI(k)}<b>${t[0]}</b><small>${t[2]}</small><em>${own?'عندك':COIN_I+ar(t[1])}</em></button>`}).join('')}</div>
   <button class="btn chunk" type="button" data-wr style="--c:#c42a6c">خزانة ملابس صديقي</button><button class="btn chunk" type="button" data-av style="--c:#7a55e0">ملابس شخصيتي</button></div>`},
- play(){return `<div class="wpage"><div class="mkh pl">${wPet()}<p>${wNight()?'الحين وقت النوم. الألعاب تفتح الصبح':'اختر لعبة! كل لعبة تعطيك عملات وخبرة'}</p></div>${capH()}${gamesH()}</div>`},
+ play(){return `<div class="wpage"><div class="mkh pl">${wPet()}<p>${wNight()?slp('الحين وقت النوم. الألعاب تفتح الصبح'):'اختر لعبة! كل لعبة تعطيك عملات وخبرة'}</p></div>${capH()}${gamesH()}</div>`},
  oasis(){const l=lvl(),me=(prof().pet||{}).k;return `<div class="wpage"><p class="lead">كل ما زاد مستواك جاك صديق جديد. اضغط على أي حيوان تغيّر لونه أو تخليه صديقك.</p><div class="zoo">${Object.keys(PK).map(k=>{const ok=petOpen(k);return `<button class="zo chunk ${ok?'':'no'} ${k===me?'me':''}" type="button" data-zo="${k}">${petSVG(k,{coat:coatOf(k)})}<b>${ok?PK[k][0]:'؟؟؟'}</b><small>${k===me?'صديقك الحين':ok?'':'مستوى '+ar(PETLV[k])}</small></button>`}).join('')}</div></div>`},
  badges(){const g=gw(),l=lvl();g.bs=g.bs||{};BADGES.forEach(b=>{if(b[3]()>=b[2])g.bs[b[0]]=1});save();return `<div class="wpage"><div class="lvcard"><span class="lvb">${ar(l)}</span><div><b>المستوى ${ar(l)}</b><span class="bar"><i style="width:${(g.xp-LVX(l))/(LVX(l+1)-LVX(l))*100}%"></i></span><small>باقي ${ar(LVX(l+1)-g.xp)} نقطة. كل مهمة يومية تعطيك ١٠</small></div></div><div class="bdgs">${BADGES.map(b=>{const v=Math.min(b[3](),b[2]),ok=v>=b[2];return `<div class="bdg ${ok?'ok':''}">${badgeS(b[4],ok)}<b>${b[1]}</b><small>${ok?'مبروك!':ar(v)+' من '+ar(b[2])}</small></div>`}).join('')}</div></div>`}
 };
@@ -3603,7 +3612,7 @@ const GAMES={
 const capH=()=>{const cd=coinDay();return `<div class="gcap"><b>عملات الألعاب اليوم: ${ar(cd.n)} من ${ar(COINCAP)}</b><span class="bar"><i style="width:${cd.n/COINCAP*100}%"></i></span><small>بعد الحد تقدر تلعب للوناسة بس. طلبات السوق ما تنحسب</small></div>`};
 const BESTN={run:v=>ar(v)+' متر',lan:v=>'مستوى '+ar(v),bub:v=>ar(v)+' ث',shd:v=>ar(v)+' من ٨',catch:v=>ar(v)+' نقطة'};
 const gamesH=()=>`<div class="games">${Object.keys(GAMES).map(k=>{const g=GAMES[k],b=gw().best[k];return `<button class="gtile chunk" type="button" data-gm="${k}" style="--c:${g[2]}"><i>${g[3]()}</i><b>${g[0]}</b><small>${g[1]}</small>${b&&BESTN[k]?`<em>أفضل: ${BESTN[k](b)}</em>`:''}</button>`}).join('')}</div>`;
-const wOk=()=>{const p=prof().pet;if(!p){toast('اختر صديقك أول');return false}if(wNight()){play('uncheck');toast('الحين وقت النوم، نلعب باجر إن شاء الله');return false}if((p.s.e||0)<15){play('uncheck');toast(p.n+' تعبان، ودّه غرفة النوم يرتاح');return false}return true};
+const wOk=()=>{const p=prof().pet;if(!p){toast('اختر صديقك أول');return false}if(wNight()){play('uncheck');toast(slp('الحين وقت النوم، نلعب باجر إن شاء الله'));return false}if((p.s.e||0)<15){play('uncheck');toast(p.n+' تعبان، ودّه غرفة النوم يرتاح');return false}return true};
 const exitB='<button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">اطلع</button>';
 const again=k=>`<button class="btn chunk" type="button" data-gm="${k}" style="--c:#1f8a4c">مرة ثانية</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">رجوع</button>`;
 const best=(k,v,low)=>{const b=gw().best;if(!b[k]||(low?v<b[k]:v>b[k])){b[k]=v;return true}return false};
@@ -3715,7 +3724,7 @@ rTray=function(){_rTrayG();
 $('rtray').addEventListener('click',e=>{
  const g=e.target.closest('[data-gm]');if(g){e.stopImmediatePropagation();play('pop');startGame(g.dataset.gm);return}
  const b=e.target.closest('[data-fd]');if(!b)return;const pt=prof().pet,k=b.dataset.fd,g2=gw();
- if(wNight()||napOn){petSay('ششش… نايم');return}if(pt.s.f>=95){play('tap');petSay('شبعان والحمد لله!');return}
+ if(wNight()||napOn){petSay(slp('ششش… نايم'));return}if(pt.s.f>=95){play('tap');petSay('شبعان والحمد لله!');return}
  g2.bag[k]--;pt.s.f=Math.min(100,pt.s.f+14);petCare(pt);save();petFx('f');play('plink');setTimeout(()=>{petAnim('eat',1100);play('check')},450);petView(true);rTray();petSay('بسم الله… '+itemN(k)+' من مزرعتنا، الحمد لله!');
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wAt&&!document.querySelector('.ov.on:not(#world)'))$('wback').click()});
@@ -3809,7 +3818,7 @@ $('bkrem').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if
 const _showB=show;show=function(v){_showB(v);if(v==='home')bkRemind()};
 
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-22e',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-22f',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
