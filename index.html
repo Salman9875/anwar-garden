@@ -3809,7 +3809,7 @@ $('bkrem').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if
 const _showB=show;show=function(v){_showB(v);if(v==='home')bkRemind()};
 
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-22d',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-22e',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
