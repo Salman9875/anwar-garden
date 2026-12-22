@@ -152,6 +152,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
     <div id="wec"></div>
     <h2 class="sec" id="th">مهام اليوم</h2>
     <div class="tasks" id="tasks"></div>
+    <button class="wdoor hdoor chunk" id="hdoor" type="button"></button>
     <div class="wkbox">
       <div class="prog"><h2>نبتة الأسبوع</h2><span id="pnum"></span></div>
       <div class="dbar" id="dbar"></div>
@@ -1219,8 +1220,9 @@ html,body{background:#fffaf0}
 .wmap{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:400/760;background-size:100% 100%}
 .wpin{position:absolute;transform:translate(-50%,-50%);min-height:38px;padding:4px 14px 5px;border-radius:16px;background:#fffaf0;color:var(--ink);box-shadow:inset 0 -3px 0 rgba(59,20,64,.14),0 6px 10px -5px rgba(20,40,60,.6);transition:transform .18s var(--spring);touch-action:manipulation;z-index:2}
 .wpin b{display:block;font:400 17px/1.5 Lalezar,sans-serif;white-space:nowrap}
-.wpin::before{content:"";position:absolute;inset:-96px -14px -6px;border-radius:40px}
-.wpin[data-go2=home]::before{inset:-70px -14px -8px}
+/* the drawing above each label is tappable too; heights stop short of the label above */
+.wpin::before{content:"";position:absolute;inset:calc(-1*min(20vw,100px)) -14px -5px;border-radius:30px}
+.wpin:is([data-go2=sea],[data-go2=market])::before{top:calc(-1*min(13vw,66px))}
 .wpin:active{transform:translate(-50%,-50%) scale(.93)}
 .wpin em,.wdoor em{position:absolute;top:-10px;inset-inline-start:-8px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 6px;border-radius:13px;background:#e2445c;color:#fff;font:800 14px/1 "Baloo Bhaijaan 2",sans-serif;border:2px solid #fffaf0;animation:wbob 1.4s ease-in-out infinite}
 @keyframes wbob{50%{transform:translateY(-4px)}}
@@ -1236,6 +1238,9 @@ html,body{background:#fffaf0}
 .wtip::after{content:"";position:absolute;bottom:-8px;right:32%;border:8px solid transparent;border-top-color:#fffaf0;border-bottom:0}
 /* the way in */
 .wdoor{position:relative;display:flex;align-items:center;width:100%;min-height:88px;margin-bottom:14px;padding:12px 16px;border-radius:24px;text-align:start;background:linear-gradient(to left,rgba(18,86,120,.92) 38%,rgba(18,86,120,.25) 78%,transparent),var(--map) 0 61%/100% auto;color:#fff}
+.hdoor{margin:16px 0 0}
+#sheet .pan{max-height:96dvh;overflow:hidden auto}
+.newg{display:block;width:100%;height:190px;border-radius:22px;margin:4px 0 10px;background:var(--map) 50% 68%/100% auto}
 .wdt{flex:1;display:grid;gap:2px}.wdt b{font:400 23px/1.3 Lalezar,sans-serif}.wdt small{font-size:13.5px;font-weight:700;opacity:.95}
 .wdoor .lvchip{position:absolute;inset-inline-end:12px;bottom:10px;padding:4px 6px;border-radius:14px;background:#fffaf0}
 /* farm */
@@ -1415,6 +1420,8 @@ button.plot:active{transform:scale(.95)}
   <button class="btn chunk" id="esave" type="button">حفظ</button>
   <button class="btn chunk" id="eav" type="button" style="--c:#c42a6c">صمّم شخصيتي</button>
   <button class="btn chunk" id="esum" type="button" style="--c:#3a1f4a">ملخص الأسبوع لبابا</button>
+  <button class="btn chunk" id="eupd" type="button" style="--c:#1f8a4c">حدّث التطبيق</button>
+  <p class="pt-note" id="ever"></p>
   <button class="reset-b" id="ereset" type="button">ابدأ من جديد</button>
 </div></div>
 
@@ -3469,7 +3476,7 @@ function world(at='map'){
  $('wbody').innerHTML=WV[at]();$('wbody').scrollTop=0;wChips();
  if(at==='map'){const h=$('wbody').querySelector('.wmap');$('wbody').scrollTop=h.scrollHeight}
 }
-function worldClose(){sea.run=0;cancelAnimationFrame(sea.raf);$('world').classList.remove('on');$('wbody').innerHTML='';wAt='';if(cur==='pet'){petView(true);rTray()}}
+function worldClose(){sea.run=0;cancelAnimationFrame(sea.raf);$('world').classList.remove('on');$('wbody').innerHTML='';wAt='';if(cur==='pet'){petView(true);rTray()}else if(cur==='home')wDoor()}
 $('wback').onclick=()=>{play('close');sea.run=0;cancelAnimationFrame(sea.raf);wAt==='map'?worldClose():world('map')};
 const paint=(f,w,h)=>{const k=f.name+skyPhase();return paint[k]||(paint[k]=svgURI(w,h,f(skyPhase())).replace(/'/g,'%27').replace(/"/g,"'"))};
 const ripeN=()=>gw().pl.filter(p=>p&&growth(p)>=1).length;
@@ -3548,13 +3555,13 @@ function giveOrder(i){
 function zooCard(k){
  if(!petOpen(k)){play('uncheck');toast('يجي لك في المستوى '+ar(PETLV[k]));return}
  const g=gw(),p=prof(),me=p.pet&&p.pet.k===k,c=g.coat[k]||0;play('pop');
- gmOpen(`<h2>${PK[k][0]}</h2><div class="zpic">${petSVG(k,{coat:coatOf(k)}).replace('class="pet ','class="pet happy ')}</div><p class="lab">لونه</p><div class="coats">${[['الأصلي'],...COATS[k]].map((x,i)=>{const own=!i||g.cown[k+i];return `<button type="button" data-coat="${k}|${i}" aria-pressed="${c===i}">${petSVG(k,{coat:x[1]}).replace('0 0 200 210','30 0 140 136')}<b>${x[0]}</b><small>${own?(c===i?'لابسه':''):COIN_I+ar(COATCOST)}</small></button>`}).join('')}</div>${me?'':`<button class="btn chunk" type="button" data-be="${k}" style="--c:#c42a6c">${p.pet?'خلّه صديقي':'ارجع واختر صديقك أول'}</button>`}<button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">رجوع</button>`);
+ gmOpen(`<h2>${PK[k][0]}</h2><div class="zpic">${petSVG(k,{coat:coatOf(k)}).replace('class="pet ','class="pet happy ')}</div><p class="lab">لونه</p><div class="coats">${[['الأصلي'],...COATS[k]].map((x,i)=>{const own=!i||g.cown[k+i];return `<button type="button" data-coat="${k}|${i}" aria-pressed="${c===i}">${petSVG(k,{coat:x[1]}).replace('0 0 200 210','30 0 140 136')}<b>${x[0]}</b><small>${own?(c===i?'لابسه':''):COIN_I+ar(COATCOST)}</small></button>`}).join('')}</div>${me?'':`<button class="btn chunk" type="button" data-be="${k}" style="--c:#c42a6c">${p.pet?'خلّه صديقي':'روح اختر صديقك'}</button>`}<button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">رجوع</button>`);
 }
 $('gmov').addEventListener('click',e=>{
  const b=e.target.closest('[data-coat]');
  if(b){const [k,i]=b.dataset.coat.split('|'),n=+i,g=gw();const wear=()=>{g.coat[k]=n;save();zooCard(k);if(wAt==='oasis')world('oasis');petHome();tabPetKey='';tabPet()};
   if(!n||g.cown[k+n]){play('check');wear()}else buyCoins('لون '+COATS[k][n-1][0],COATCOST,petSVG(k,{coat:COATS[k][n-1][1]}),()=>{g.cown[k+n]=1;tally('coat');wear()});return}
- const c=e.target.closest('[data-be]');if(c){const p=prof();if(!p.pet){gmClose();worldClose();return}p.pet.k=c.dataset.be;save();play('bloom');gmClose();world('oasis');petHome();toast('صار صديقك '+PK[p.pet.k][0]+'!')}
+ const c=e.target.closest('[data-be]');if(c){const p=prof();if(!p.pet){gmClose();worldClose();show('pet');return}p.pet.k=c.dataset.be;save();play('bloom');gmClose();world('oasis');petHome();toast('صار صديقك '+PK[p.pet.k][0]+'!')}
 });
 /* ---------- badges ---------- */
 const sumW=()=>{let n=0;const w=prof().w||{};for(const k in w)((w[k]||{}).d||[]).forEach(d=>(d||[]).forEach(v=>{n+=v?1:0}));return n};
@@ -3679,8 +3686,10 @@ function seaGo(){
  hud();sea.raf=requestAnimationFrame(step);
 }
 /* ---------- the way in, from the pet's room ---------- */
-function wDoor(){let d=$('wdoor');if(!d){$('needs').insertAdjacentHTML('beforebegin','<button class="wdoor chunk" id="wdoor" type="button"></button>');d=$('wdoor');d.onclick=()=>{play('whoosh');world('map')}}
- const r=ripeN(),f=orders().filter(canFill).length;d.innerHTML=`<span class="wdt"><b>يلا نستكشف الجزيرة!</b><small>${r?'الزرع استوى في المزرعة':f?'طلب جاهز للتسليم في السوق':'مزرعة وبحر وسوق وألعاب'}</small></span><span class="lvchip"></span>${r+f?`<em>${ar(r+f)}</em>`:''}`;d.style.setProperty('--map',paint(worldPaint,400,760));wChips()}
+function wDoor(){if(!$('wdoor')&&prof().pet)$('needs').insertAdjacentHTML('beforebegin','<button class="wdoor chunk" id="wdoor" type="button"></button>');
+ const r=ripeN(),f=orders().filter(canFill).length;document.documentElement.style.setProperty('--map',paint(worldPaint,400,760));
+ [$('wdoor'),$('hdoor')].forEach(d=>{if(!d)return;d.onclick=()=>{play('whoosh');world('map')};d.innerHTML=`<span class="wdt"><b>يلا نستكشف الجزيرة!</b><small>${r?'الزرع استوى في المزرعة':f?'طلب جاهز للتسليم في السوق':'مزرعة وبحر وسوق وألعاب'}</small></span><span class="lvchip"></span>${r+f?`<em>${ar(r+f)}</em>`:''}`});wChips()}
+const _showG=show;show=function(v){_showG(v);if(v==='home')wDoor()};
 const _petViewG=petView;petView=function(q){_petViewG(q);if(prof().pet)wDoor()};
 const _rTrayG=rTray;
 rTray=function(){_rTrayG();
@@ -3694,13 +3703,40 @@ $('rtray').addEventListener('click',e=>{
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wAt&&!document.querySelector('.ov.on:not(#world)'))$('wback').click()});
 $('wco').innerHTML=COIN_I+'<b></b>';
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(reg=>{
- // pull new versions: check when the app comes back to the screen, and reload once a new version takes over
+/* ---------- updates: VER must match version.json ---------- */
+const VER='2026-12-22c',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
+/* drop every stored copy of the app (never the child's progress) and load it again */
+async function freshApp(){
+ try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
+ try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+ location.replace(location.pathname+'?u='+Date.now());
+}
+function checkVer(){
+ if(!WEB)return;liveVer().then(v=>{
+  if(!v||v===VER||sessionStorage.getItem('anwar-up')===v||cg.run||sea.run||$('rp'))return;
+  sessionStorage.setItem('anwar-up',v);freshApp()}).catch(()=>{});
+}
+$('ever').innerHTML='النسخة <bdi dir="ltr">'+VER+'</bdi>';
+$('eupd').onclick=()=>{play('tap');liveVer().then(v=>{if(!v)throw 0;toast('لحظة، نحدّث التطبيق…');setTimeout(freshApp,700)}).catch(()=>toast('ما قدرنا نحدّث. تأكد من النت'))};
+if(/[?]u=/.test(location.search))history.replaceState(null,'',location.pathname);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()});
+checkVer();
+try{if(WEB&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
  const had=!!navigator.serviceWorker.controller;let rl=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
 }).catch(()=>{})}catch(e){}
-if(!S.a||!S.p[S.a])openOnb();else{all();splash(false)}
+/* once after a big update: show what is new */
+const NEWS='island';
+function news(){
+ if(localStorage.getItem('anwar-news')===NEWS)return;
+ if(document.querySelector('.ov.on')){setTimeout(news,600);return}
+ localStorage.setItem('anwar-news',NEWS);
+ gmOpen(`<h2>جديد! جزيرة كاملة لك</h2><span class="newg"></span><p class="gmres">مزرعة وبحر وسوق و٧ ألعاب وحيوانات جديدة</p><button class="btn chunk" type="button" data-isle style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+}
+$('gmov').addEventListener('click',e=>{if(e.target.closest('[data-isle]')){play('whoosh');gmClose();world('map')}});
+if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200)}
 }
 </script>
 </body>
