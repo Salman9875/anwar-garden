@@ -1603,6 +1603,33 @@ button.plot:active{transform:scale(.95)}
 .zysl small{font-weight:800;font-size:14px;color:#14626b}.zysl p{margin:4px 0 8px;font:700 clamp(23px,6.6vw,28px)/2 Amiri,serif;text-wrap:balance}
 .zysl cite{display:block;font-style:normal;font-weight:700;font-size:12.5px;line-height:1.6;color:#54406a}
 #subeds .sec{margin:22px 0 10px;color:#fffaf0;text-align:center}
+/* learn to pray */
+.plr{max-width:520px;margin:0 auto;padding:14px 14px 30px}
+.plc{display:block;width:100%;padding:8px;border-radius:32px;background:var(--b)}.plc>svg{display:block;width:100%;height:auto}
+.plc span{display:flex;align-items:baseline;justify-content:space-between;padding:6px 12px 4px}.plc b{font:400 28px/1.4 Lalezar,sans-serif}.plc small{font-weight:800;font-size:15px;color:#3a4f6a}
+.plg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.plg button{grid-column:span 2;min-height:78px;border-radius:24px;background:var(--c);color:#fff}.plg button:nth-child(n+4){grid-column:span 3}
+.plg b{display:block;font:400 25px/1.3 Lalezar,sans-serif}.plg small{font-weight:800;font-size:14px}
+.plpic svg{display:block;width:100%;height:auto;border-radius:28px}
+.plsrc{margin-top:16px;padding:12px 16px;border-radius:20px;background:#f3ecff;font-weight:700;font-size:14.5px}.plsrc summary{min-height:32px;cursor:pointer;line-height:32px}.plsrc p{margin:6px 0}
+.plsrc a{display:block;padding:9px 0;color:#1765c0;text-decoration:underline}
+.pls{display:flex;flex-direction:column;min-height:100%}.pls h2{margin:12px 0 2px;text-align:center;font-size:31px}
+.plb{height:12px;border-radius:8px;background:#eadff5;overflow:hidden;margin-bottom:10px;flex:none}.plb i{display:block;height:100%;border-radius:8px;background:#1f8a4c;transition:width .3s}
+.plk{display:flex;gap:6px;margin-bottom:10px}.plk button{flex:1;min-height:44px;border-radius:15px;background:#f3ecff;font-weight:800;font-size:14px;color:#54406a}.plk button[aria-pressed=true]{background:#54406a;color:#fff}
+.plp{margin:0 0 10px;text-align:center;font-weight:700;font-size:18.5px;line-height:1.65;text-wrap:balance}
+.pld{margin:0 0 10px;padding:12px 16px;border-radius:24px;background:#fff3c4;text-align:center;font:700 clamp(25px,7.2vw,32px)/1.95 Amiri,serif;text-wrap:balance;list-style:none}
+.pld li+li{border-top:2px dashed #e8c66a;margin-top:6px;padding-top:6px}ol.pld{font-size:clamp(22px,6.3vw,28px)}
+.pln{margin:0 auto 10px;padding:6px 16px;border-radius:16px;background:#e2f4ec;font-weight:800;font-size:15.5px;line-height:1.7;text-align:center;width:fit-content}
+.plx{margin:0 0 10px;padding:12px 14px;border-radius:22px;border:3px dashed #1f8f86;text-align:center}.plx b{font-weight:800;font-size:15px;color:#14626b}.plx p{margin:2px 0;font:700 clamp(22px,6.4vw,27px)/1.9 Amiri,serif}.plx small{display:block;font-weight:700;font-size:14.5px;line-height:1.6}
+.plq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.plq button{min-height:50px;border-radius:18px;background:#fff1da;font-weight:800;font-size:16px}.plq [aria-expanded=true]{background:#ffd86a}
+.qbx{margin-bottom:10px;padding:12px;border-radius:22px;background:#fffdf6;border:3px solid #14626b;text-align:center}.qtx{margin:0;font:700 24px/2.1 Amiri,serif}.qtx .bsm{display:block;color:#14626b}
+.qbx button{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:0 24px;border-radius:18px;background:#1765c0;color:#fff;font:400 20px Lalezar,sans-serif}.qbx button svg{width:22px;height:22px}#pgbody .qbx #surn{margin:6px 0 0;font-weight:700}
+.plnv{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:auto;padding:10px 0 12px;background:linear-gradient(#fffaf000,#fffaf0 22%)}
+.plnv button{min-height:62px;border-radius:22px;background:var(--c);color:#fff;font:400 24px Lalezar,sans-serif}
+.plend{text-align:center}.plend svg{display:block;width:100%;height:auto}.plend p{font-weight:700;font-size:18px}.plend .btn{margin-top:10px}
+.pls{padding-bottom:0}.pls .plpic svg{max-height:35vh;width:auto;max-width:100%;margin:0 auto}
+@media (max-height:680px){.pls h2{margin-top:6px;font-size:27px}.plp{font-size:17px;margin-bottom:6px}.plk{margin-bottom:6px}.plnv button{min-height:54px}}
+.lng .plpic svg{max-height:23vh}
 /*corner>*/
 </style>
 <div class="ov splash sky-bg" id="splash" role="dialog" aria-label="ترحيب"><div class="spin"><div class="spch" id="spch"></div><small id="sgreet"></small><h1 id="sname"></h1><p id="sline"></p></div></div>
@@ -4534,10 +4561,193 @@ $('csbody').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
 Object.assign(CORN,{
  sur:['السور القصيرة','#dff3d8',()=>{const c=suCur();return [suPot(c||1),!c?'كمّلت كل السور!':su().d===TODAY?'راجع سورة '+SUN[c]:'آية اليوم من سورة '+SUN[c]]},()=>{suAt=0;pg('sur')}],
  map:['رحلة الأنوار','#ffeccc',()=>{const o=zyOpen(),n=ZY.findIndex((_,i)=>i<o&&!zyv()[i]);return [svgW('0 0 120 124',GD()),n>=0?'محطة جديدة: '+ZY[n].n:o>=ZY.length?'كل المحطات مفتوحة':'محطاتك: '+ar(o)+' من '+ar(ZY.length)]},()=>pg('map')]});
+
+/* ---------- wudu and prayer pictures: every pose is drawn by its joints ---------- */
+const PRC=()=>{const a=(prof().av||{});return {girl:a.g==='girl',sk:(AVO.sk[a.sk]||AVO.sk[1]),hc:a.hcc||AVO.hc[a.hc]||AVO.hc[0]}};
+const lim=(d,w,c)=>Ln(d,dk(c,.34),w+3.2)+Ln(d,c,w);
+/* open hand, fingers together and pointing up; t: thumb side; b: back of the hand (nails) */
+function hnd(sk,{t=1,b=0,sp=0}={}){
+ const F=[[-10.5,18],[-3.5,23],[3.5,21.5],[10.5,15.500]].map(([x,l],i)=>`M${x} 2L${x+(i-1.5)*sp} ${-l}`),T=`M${-11*t} 17Q${-20*t} 12 ${-22*t} 0`,o=dk(sk,.36);
+ return Ln(F.join(''),o,9.600)+Ln(T,o,10.200)+P(Rr(-15.300,-2,30.600,29,10),sk,`stroke="${o}" stroke-width="2.600"`)+Ln(T,sk,7.200)+P(Rr(-14,-3,28,28,9),sk)+Ln(F.join(''),sk,6.700)+(b?P(F.map((_,i)=>{const x=[-10.5,-3.5,3.5,10.5][i]+(i-1.5)*sp,l=[18,23,21.5,15.500][i];return El(x,-l+.5,2,2.600)}).join(''),lt(sk,.5)):Ln('M-9 8Q0 13 9 6M-9 14Q-4 22 -3 24',dk(sk,.2),1.500));
+}
+const hs=(sk,x,y,r,s,o)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,hnd(sk,o));
+/* heads at radius 27: facing us, and from the side looking left */
+function hdF({girl,sk,hc},{bare=0,shut=0}={}){
+ const o=dk(sk,.3),hj='#e9dcff';
+ return (girl&&!bare?V('M0 -36C-28 -36 -35 -10 -33 10C-32 30 -22 40 0 42C22 40 32 30 33 10C35 -10 28 -36 0 -36Z',hj,1.800):P(El(-26,3,5,7)+El(26,3,5,7),sk,`stroke="${o}" stroke-width="1.600"`)+(girl?V('M-29 -4C-34 30 -30 44 -24 50C-16 46 -18 20 -20 0ZM29 -4C34 30 30 44 24 50C16 46 18 20 20 0Z',hc,1.600):''))
+ +V('M0 -26C-20 -26 -26 -10 -25 4C-24 20 -12 28 0 28C12 28 24 20 25 4C26 -10 20 -26 0 -26Z',sk,1.700)
+ +(girl&&!bare?V('M0 -36C-28 -36 -34 -12 -32 6C-29 -6 -24 -20 0 -20C24 -20 29 -6 32 6C34 -12 28 -36 0 -36Z',hj,1.500):V('M-27 0C-32 -26 -14 -36 2 -34C20 -34 32 -22 27 0C25 -8 21 -13 15 -15C4 -11 -10 -12 -18 -15C-23 -12 -26 -7 -27 0Z',hc,1.700))
+ +(shut?Ln('M-15 3q5 4 10 0M5 3q5 4 10 0','#3a1f2e',2.200):P(El(-10,2,3.500,4.300)+El(10,2,3.500,4.300),'#3a1f2e')+P(El(-9,.5,1.300)+El(11,.5,1.300),'#fff'))
+ +Ln('M-15 -6q5 -3 9 -1M15 -6q-5 -3 -9 -1',dk(hc,.1),2)+P(El(-16,11,4,2.600)+El(16,11,4,2.600),'#ff8f8f','opacity=".5"')+Ln('M-6 14q6 5 12 0','#a2413c',2.200)+Ln('M-1 7q1 2 2.500 0',o,1.500);
+}
+function hdS({girl,sk,hc},{bare=0,shut=0,sj=0}={}){
+ const o=dk(sk,.3),hj='#e9dcff';
+ return V('M-2 -27C-18 -27 -24 -14 -24 -4C-25 0 -30 4 -29 7C-28 9 -25 9 -25 10C-26 13 -25 14 -24 16C-22 25 -14 28 -4 27C14 27 25 14 25 -2C25 -18 14 -27 -2 -27Z',sk,1.700)
+ +(girl&&!bare?V('M-17 -23C-8 -37 26 -36 31 -6C34 14 30 26 20 40C8 40 -4 36 -12 27C-2 26 0 12 -4 -2C-6 -12 -12 -18 -17 -23Z',hj,1.700):V((sj?'M-10 -25C-6 -34 0 -34 8 -33':'M-22 -12C-24 -30 -4 -36 8 -33')+'C26 -30 32 -10 28 6C26 16 20 22 15 23C15 14 14 8 11 4C8 -2 4 -8 2 -13'+(sj?'C0 -18 -4 -22 -10 -25Z':'C-6 -9 -16 -9 -22 -12Z'),hc,1.700)+P(El(10,5,4.500,6),sk,`stroke="${o}" stroke-width="1.500"`)+(girl?V('M20 -8C36 0 34 30 24 44C16 38 14 20 16 6Z',hc,1.600):''))
+ +(shut?Ln('M-18 1q4 3 8 0','#3a1f2e',2.200):P(El(-14.500,0,2.800,4),'#3a1f2e')+P(El(-15,-1.500,1),'#fff'))+Ln('M-20 -8q5 -3 9 0',dk(hc,.1),2)+P(El(-13,11,3.600,2.400),'#ff8f8f','opacity=".5"')+Ln('M-23 16q4 2 7 -1','#a2413c',2);
+}
+const FLP='<pattern id="flp" width="26" height="26" patternUnits="userSpaceOnUse"><g fill="#b79af0"><circle cx="7" cy="5" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="10" cy="8" r="2"/><circle cx="7" cy="11" r="2"/><circle cx="20" cy="18" r="1.700"/><circle cx="17.500" cy="20.500" r="1.700"/><circle cx="22.500" cy="20.500" r="1.700"/><circle cx="20" cy="23" r="1.700"/></g><circle cx="7" cy="8" r="1.500" fill="#ffc93c"/><circle cx="20" cy="20.500" r="1.200" fill="#ffc93c"/></pattern>';
+const cl=(d,f)=>f.girl?V(d,'#e9dcff')+P(d,'url(#flp)'):V(d,'#fffdf8');
+const slc=f=>f.girl?'#e9dcff':'#fffdf8';
+const toeL=(x,y,sk)=>V(`M${x+9} ${y-9}C${x+10} ${y-2} ${x+9} ${y} ${x+6} ${y}H${x-15}C${x-18} ${y-5} ${x-8} ${y-8} ${x-4} ${y-11}Z`,sk,1.500);
+/* the body in each posture; ground line y=222, looking left toward the qibla */
+const POSE={
+ stand:(f,arm='down')=>{const s=slc(f);return toeL(172,222,f.sk)+toeL(158,222,f.sk)
+  +(arm==='qun'?lim('M156 112L130 128L112 98',11,s)+palmUp(f.sk,108,92):'')
+  +cl('M144 98C137 116 138 150 134 212C148 217 172 217 188 212C190 168 188 120 180 98C172 90 152 90 144 98Z',f)+(f.girl?'':Ln('M150 150q-3 30 -4 60M172 150q3 30 4 60','#b9b0a4',1.400,'opacity=".6"'))
+  +G('translate(160 64)',hdS(f))+(f.girl?cl('M176 62C192 78 194 130 192 170C182 176 172 170 168 160C172 130 168 104 158 98C168 92 176 80 176 62Z',f):'')
+  +(arm==='down'?hs(f.sk,158,168,184,.5,{t:-1,b:1})+lim('M164 110Q166 134 159 158',12,s):arm==='qun'?palmUp(f.sk,118,98)+lim('M166 112L142 138L121 104',12,s):'')},
+ ruku:f=>{const s=slc(f);return toeL(202,222,f.sk)+toeL(190,222,f.sk)
+  +cl('M124 118C146 108 184 106 204 112C216 120 218 160 217 212C206 217 186 217 176 212C178 190 180 170 174 154C158 156 138 154 126 148C118 140 116 126 124 118Z',f)
+  +(f.girl?cl('M92 100C110 96 140 104 160 110C160 130 150 160 140 172C126 168 116 156 108 142Z',f):'')
+  +G('translate(98 128) rotate(-62)',hdS(f))+hs(f.sk,186,176,150,.5,{t:-1,b:1,sp:1.500})+lim('M136 134L182 168',12,s)},
+ sujud:f=>{const s=slc(f),x=V('M232 204L256 198C262 204 262 214 258 222H247C249 214 246 212 236 214Z',f.sk,1.500);return x
+  +cl('M136 172C156 156 190 142 212 144C230 148 238 176 246 204C248 212 244 218 238 220H184C178 220 176 214 180 206C184 198 184 194 180 190C168 200 150 206 140 200C130 194 128 180 136 172Z',f)
+  +(f.girl?cl('M88 172C104 160 134 160 158 160C162 180 158 200 150 214C138 212 126 206 120 196Z',f):'')
+  +G('translate(110 186) rotate(-112)',hdS(f,{sj:1}))
+  +V('M114 222C114 215 121 212 130 212H146V222Z',f.sk,1.500)+Ln('M117 219h12',dk(f.sk,.3),1.300)+lim(f.girl?'M146 184Q160 206 146 214':'M144 182L164 200L145 214',12,s)},
+ sit:f=>{const s=slc(f);return V('M196 212L224 210C234 212 236 220 230 222H196Z',f.sk,1.500)
+  +cl('M160 138C152 156 152 176 152 190C138 190 122 196 116 206C112 216 118 221 126 221H206C216 220 218 206 212 194C206 174 204 152 194 138C186 130 168 130 160 138Z',f)+Ln('M128 212Q168 202 206 212',f.girl?'#a98be0':'#b9b0a4',1.500,'opacity=".7"')
+  +G('translate(174 104)',hdS(f))+(f.girl?cl('M190 102C206 118 212 160 210 190C200 196 188 186 184 176C186 156 182 144 172 138C182 132 190 120 190 102Z',f):'')
+  +palmDn(f.sk,150,190,-22)+lim('M178 150Q176 178 153 191',12,s)},
+ front:(f,arm='down')=>{const s=slc(f),B='M134 100C126 128 124 170 120 210C140 218 180 218 200 210C196 170 194 128 186 100C176 92 144 92 134 100Z';
+  const ar1=m=>arm==='up'?lim('M138 110L112 136L117 100',12,s)+hs(f.sk,118,82,2,.56,{t:-1}):hs(f.sk,121,170,184,.52,{t:1,b:1})+lim('M138 110Q124 134 122 160',12,s);
+  return V(Rr(139,208,16,14,6),f.sk,1.500)+V(Rr(165,208,16,14,6),f.sk,1.500)+cl(B,f)+(f.girl?'':Ln('M160 100V150','#b9b0a4',1.500)+P(El(160,112,1.800)+El(160,124,1.800)+El(160,136,1.800),'#b9b0a4'))+ar1()+G('translate(320 0) scale(-1 1)',ar1(1))
+  +(f.girl?cl('M160 96C140 92 130 98 126 112C140 126 180 126 194 112C190 98 180 92 160 96Z',f):'')+G('translate(160 66)',hdF(f))}
+};
+const palmUp=(sk,x,y)=>G(`translate(${x} ${y})`,lim('M4 6L-8 0Q-20 -3 -31 -9',8.5,sk)+lim('M-4 -1Q-10 -8 -17 -11',5.500,sk)+Ln('M-6 1Q-18 -1 -30 -7',lt(sk,.35),2));
+const palmDn=(sk,x,y,q)=>G(`translate(${x} ${y}) rotate(${q})`,lim('M4 -4L-6 0Q-18 -1 -28 3',8.5,sk)+lim('M-4 1Q-9 6 -16 7',5,sk));
+const TURB=x=>V(`M${x-14} 214q14 -4 28 0v7q-14 4 -28 0z`,'#c98f5c',1.500);
+const KAB=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,V('M-18 -16H18V20H-18Z','#2a2433',1.500)+P('M-18 -7H18V-1H-18Z','url(#aGold)')+P('M2 4h9v16h-9z','url(#aGold)'));
+const arw=(d,c='#1765c0')=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arh)"/>`;
+const ARH='<marker id="arh" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="8" refY="11" orient="auto"><path d="M1 1L19 11L1 21Z" fill="#1765c0" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></marker>';
+const lbl=(x,y,t,w)=>{const W=w||t.length*8.4+18;return P(Rr(x-W/2,y-14,W,27,12),'#3a1f4a')+`<text x="${x}" y="${y+5.500}" text-anchor="middle" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="15" fill="#fff">${t}</text>`};
+const nmb=(x,y,n,c='#e2445c')=>P(El(x,y,11),c,'stroke="#fff" stroke-width="2.500"')+`<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="16" fill="#fff">${ar(n)}</text>`;
+const drp=(x,y,s=1)=>G(`translate(${x} ${y}) scale(${s})`,V('M0 -10C6 -2 8 2 8 6A8 8 0 0 1 -8 6C-8 2 -6 -2 0 -10Z','#58b8f5',1.500)+P(El(-3,5,1.800,2.600),'#fff'));
+const WTR='#62ccff';
+/* prayer room: arch, mat and turbah */
+const room=(c,s,tb=1)=>svgW('0 0 320 250',FL0+P(Rr(0,0,320,250,28),mix(c,'#ffffff',.72))+P('M30 226V110C30 60 100 44 160 12C220 44 290 60 290 110V226Z',mix(c,'#ffffff',.86))+Ln('M30 226V110C30 60 100 44 160 12C220 44 290 60 290 110V226',mix(c,'#ffffff',.45),4)+P('M0 214H320V222A28 28 0 0 1 292 250H28A28 28 0 0 1 0 222Z',mix(c,'#fff1da',.62))
+ +V('M44 218H282L296 236H30Z','#c4283a',1.600)+Ln('M54 222H273L282 232H44Z','#ffd25a',2)+P([0,1,2,3,4,5,6,7,8].map(i=>starP(66+i*24,227,4,2,8)).join(''),'#ffe49a')+(tb?TURB(103):'')+s);
+const FL0=`<defs>${FLP}${ARH}</defs>`;
+const seven=G('translate(262 62)',P(Rr(-42,-50,84,104,16),'#fffdf6','stroke="#c98212" stroke-width="2.500"')+P(El(0,-34,9),'#c98f5c')+[[0,-34],[-22,-22],[22,-22],[-11,12],[11,12],[-9,42],[9,42]].map(([x,y],i)=>P(El(x,y,i?6.500:5.500),'#e2445c','stroke="#fff" stroke-width="1.500"')).join('')+Ln('M-22 -14L-13 -8M22 -14L13 -8M0 -26V-8M-13 -8H13M-11 4V-6M11 4V-6M-10 20V34M10 20V34','#b9a8c9',2.500));
+const say=(x,y)=>Ln(`M${x} ${y-9}q-7 9 0 18M${x-9} ${y-15}q-11 15 0 30`,'#1f8f86',3.600);
+const HRT=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,V('M0 14C-22 0 -18 -16 -8 -16C-3 -16 0 -12 0 -9C0 -12 3 -16 8 -16C18 -16 22 0 0 14Z','#e8467f',1.700));
+const PRA={
+ niya:f=>room('#1f8f86',POSE.stand(f)+KAB(66,92,1.200)+arw('M126 96H104')+P(El(154,126,24),'url(#aGlow)')+HRT(152,126,.75)),
+ takbir:f=>room('#c98212',POSE.front(f,'up'),0),
+ read:f=>room('#7a55e0',POSE.front(f)+say(100,72)+G('translate(320 0) scale(-1 1)',say(100,72)),0),
+ ruku:f=>room('#1765c0',POSE.ruku(f)),
+ rise:f=>room('#1f8a4c',POSE.stand(f)+arw('M232 170V104')),
+ sujud:f=>room('#c42a6c',POSE.sujud(f)+seven),
+ sit:f=>room('#1f8f86',POSE.sit(f)),
+ qunut:f=>room('#7a55e0',POSE.stand(f,'qun')),
+ tash:f=>room('#c98212',POSE.sit(f)+say(136,112)),
+ salam:f=>room('#1f8a4c',POSE.sit(f)+say(136,112)+P(starP(70,70,16,8,8)+starP(250,64,12,6,8)+starP(104,46,8,4,8),'#ffc93c'))
+};
+const wsh=(s,c='#35a7d8')=>svgW('0 0 320 250',FL0+P(Rr(0,0,320,250,28),mix(c,'#ffffff',.76))+P([[34,40],[290,30],[26,170],[300,150],[120,20]].map(([x,y])=>El(x,y,9)).join(''),'#fff','opacity=".6"')+s);
+const TAP=(x,y,no)=>G(`translate(${x} ${y})`,V('M-20 -6H10C20 -6 24 2 24 12H12C12 8 10 6 6 6H-20Z','#b8c4d8',1.700)+V(Rr(-8,-20,10,14,3),'#8fa0bb',1.500)+V(Rr(-16,-26,26,8,4),'#e2445c',1.500)+(no?'':drp(18,28,.9)))+(no?Ln(`M${x-24} ${y+26}L${x+28} ${y-30}`,'#fff',10)+Ln(`M${x-24} ${y+26}L${x+28} ${y-30}`,'#e2445c',6):'');
+/* a bent arm from the child's own eyes, upper arm in a rolled sleeve */
+function armW(f){
+ const o=dk(f.sk,.36),A='M262 70L128 160';
+ return Ln('M318 118L262 66',o,43)+Ln(A,o,40)+Ln('M128 160L112 170',o,32)+Ln('M318 118L262 66',f.sk,39.500)+Ln(A,f.sk,36.500)+G('translate(92 184) rotate(-124) scale(1.250)',hnd(f.sk,{t:1,b:1}))+Ln('M128 160L112 170',f.sk,28.500)
+ +Ln('M262 64L128 160',WTR,30,'opacity=".72"')+G('translate(92 184) rotate(-124) scale(1.250)',P(Rr(-13,-4,26,30,9),WTR)+Ln('M-10.500 2V-18M-3.500 2V-23M3.500 2V-21.500M10.500 2V-15.500M-11 17Q-20 12 -22 0',WTR,6),'opacity=".72"')
+ +G('translate(309 110) rotate(43)',V(Rr(-14,-28,26,56,9),slc(f),1.800)+Ln('M-6 -22v44M3 -22v44','#b9b0a4',1.500));
+}
+const miniB=(f,l)=>G(`translate(${l?46:274} 196)`,P(El(0,0,40),'#fffdf6','stroke="#1765c0" stroke-width="3"')+G('translate(-72 -66) scale(.45)',POSE.front(f)+Ln(l?'M182 110Q196 134 198 184':'M138 110Q124 134 122 184','#2f9df0',17,'opacity=".8"')));
+const WUA={
+ niya:f=>wsh(P(Rr(20,214,280,14,7),'#8fc7de')+V('M226 150H306L296 214H236Z','#fffdf8',1.800)+TAP(266,112)+G('translate(-30 0)',POSE.front(f))+HRT(62,92,1.100)),
+ face:f=>wsh(G('translate(160 132) scale(3)',hdF(f,{bare:1,shut:1})+P('M-19 -15C-10 -12 4 -11 15 -15C20 -10 21 -4 21 4C20 19 10 27 0 27C-10 27 -20 19 -21 4C-21 -4 -21 -10 -19 -15Z',WTR,'opacity=".55"'))+arw('M124 108V176')+arw('M196 108V176')+drp(64,96,1.300)+drp(262,112,1.300)+drp(250,170)+lbl(160,72,'منبت الشعر')+lbl(160,226,'آخر الذقن')),
+ armR:f=>wsh(armW(f)+arw('M246 80L150 145')+drp(256,30,1.200)+drp(236,36)+lbl(200,30,'المرفق')+lbl(74,232,'رؤوس الأصابع')+miniB(f,0)),
+ armL:f=>wsh(G('translate(320 0) scale(-1 1)',armW(f))+arw('M74 80L170 145')+drp(64,30,1.200)+drp(84,36)+lbl(122,30,'المرفق')+lbl(246,232,'رؤوس الأصابع')+miniB(f,1)),
+ head:f=>{const c='M-22 -13C-23 -28 -8 -35 4 -34L2 -13C-6 -9 -16 -9 -22 -13Z';return wsh(G('translate(176 150) scale(2.900)',hdS(f,{bare:1})+P(c,WTR,'opacity=".85"'))+Ln('M236 50L300 20',dk(f.sk,.36),34)+Ln('M232 52L300 20',f.sk,30.500)+G('translate(212 58) rotate(-106) scale(1.350)',hnd(f.sk,{t:1,b:1}))+G('translate(298 21) rotate(-25)',V(Rr(-8,-22,30,44,8),slc(f),1.700))+arw('M166 78Q142 78 124 98')+lbl(70,40,'مقدمة الراس')+TAP(44,178,1))},
+ feet:f=>{const o=dk(f.sk,.36),ft=V('M-22 -34C-24 0 -20 40 -18 96H20C22 50 26 10 24 -30C22 -52 -18 -56 -22 -34Z',f.sk,2)+[[-14,-56,8.500,11],[0,-56,6,8.500],[10,-52,5.500,8],[18.500,-45,5,7],[25,-36,4.500,6.500]].map(([x,y,a,b])=>P(El(x,y,a,b),f.sk,`stroke="${o}" stroke-width="2"`)+P(El(x,y-b*.35,a*.5,b*.32),lt(f.sk,.5))).join('')+V('M-22 84H24V120H-22Z',slc(f),1.800)+Ln('M-18 52Q1 60 21 52',o,1.800,'opacity=".6"')+Ln('M-4 -56V50',WTR,21,'opacity=".8"');
+  return wsh(G('translate(214 118)',ft)+G('translate(106 118) scale(-1 1)',ft)+arw('M210 66V150')+arw('M110 66V150')+nmb(214,34,1)+nmb(106,34,2)+lbl(160,62,'الأصابع',70)+lbl(160,170,'الكعب',62)+lbl(278,196,'اليمنى',62)+lbl(42,196,'اليسرى',62))},
+ note:f=>wsh([['الأولى','واجبة',1,'#1f8a4c'],['الثانية','مستحبة',1,'#1765c0'],['الثالثة','لا',0,'#c4283a']].map(([a,b,k,c],i)=>G(`translate(${264-i*104} 84)`,P(Rr(-46,-62,92,132,22),'#fffdf6',`stroke="${c}" stroke-width="3"`)+drp(0,-22,2.300)+(k?'':Ln('M-24 -46L24 6',c,6)+Ln('M24 -46L-24 6',c,6))+`<text y="32" text-anchor="middle" font-family="Lalezar" font-size="21" fill="#3a1f4a">${a}</text><text y="57" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="16" fill="${c}">${b}</text>`)).join('')+V('M66 166H254C260 166 262 170 262 176V232H58V176C58 170 60 166 66 166Z','#ff9fbe',1.800)+Ln('M58 217H262M58 224H262','#fff',3)+lbl(160,194,'نشّف راسك ورجولك قبل المسح'))
+};
+/* ---------- learn to pray: one step a screen. Text approved by Salman 2026-12-23 ---------- */
+/* Rulings: office of al-Sayyid Sadiq al-Shirazi; the source of each step is listed in PRSRC. */
+const DUA2="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ";
+const SBH='سُبْحانَ اللهِ وَالْحَمْدُ للهِ وَلا إِلهَ إِلَّا اللهُ وَاللهُ أَكْبَر';
+const WUS=[
+ {a:'niya',h:'أنوي',p:'أقول بقلبي: أتوضأ قربةً إلى الله تعالى'},
+ {a:'face',h:'أغسل وجهي',p:'من منبت الشعر إلى آخر الذقن، من فوق لتحت',n:'العرض: اللي يوصل له الإبهام والإصبع الوسطى'},
+ {a:'armR',h:'أغسل يدي اليمنى',p:'من المرفق إلى رؤوس الأصابع',n:'دايمًا من فوق لتحت'},
+ {a:'armL',h:'أغسل يدي اليسرى',p:'نفس الطريقة، من المرفق إلى رؤوس الأصابع'},
+ {a:'head',h:'أمسح راسي',p:'أمسح مقدمة الراس بالبلل اللي باقي في كفي',n:'ما آخذ ماي جديد'},
+ {a:'feet',h:'أمسح رجولي',p:'اليمنى أول، وبعدها اليسرى. من أطراف الأصابع إلى الكعب',n:'بنفس البلل اللي في كفي'},
+ {a:'note',h:'لا تنسى',p:'نغسل الوجه واليدين مرة أو مرتين. الثالثة لا'}];
+const PRN=[['الصبح',2,1,'#c98212'],['الظهر',4,0,'#1765c0'],['العصر',4,0,'#1f8f86'],['المغرب',3,1,'#c42a6c'],['العشاء',4,1,'#54406a']];
+const RKN=['','الأولى','الثانية','الثالثة','الرابعة'];
+function prSteps(w){
+ const [nm,N,loud]=PRN[w],g=PRC().girl,L=[{a:'niya',h:'أنوي',p:`أوقف باتجاه القبلة، وأنوي بقلبي: أصلي صلاة ${nm} قربةً إلى الله تعالى`},{a:'takbir',h:'تكبيرة الإحرام',d:'الله أكبر',p:'أرفع كفوفي وأقولها، وتبدأ صلاتي'}];
+ const vo=loud?g?'بصوت مسموع أو خافت. وإذا يسمعك رجل غريب، بصوت خافت':'بصوت مسموع':'بصوت خافت';
+ for(let r=1;r<=N;r++){const A=o=>L.push({r,...o});
+  if(r<3)A({a:'read',h:'أقرأ الحمد وسورة',p:'سورة الحمد، وبعدها سورة كاملة مثل الإخلاص',n:vo,q:1});
+  else A({a:'read',h:'أقول التسبيحات',d:SBH,p:'مرة تكفي، وثلاث مرات أحسن',n:'بصوت خافت'});
+  if(r===2)A({a:'qunut',h:'القنوت',d:DUA2,p:'أرفع كفوفي وأدعي. القنوت مستحب',x:['وعادي تقول','اللَّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّد','']});
+  A({a:'ruku',h:'الركوع',d:'سُبْحانَ رَبِّيَ الْعَظيمِ وَبِحَمْدِهِ',p:'أنحني لين كفوفي توصل ركبي',n:'أو «سُبْحانَ الله» ثلاث مرات'});
+  A({a:'rise',h:'أوقف',p:'أوقف معتدل وأثبت شوي قبل السجود'});
+  A({a:'sujud',h:'السجدة الأولى',d:'سُبْحانَ رَبِّيَ الأَعْلى وَبِحَمْدِهِ',p:'جبهتي على التربة. وسبعة مواضع على الأرض: الجبهة، والكفين، والركبتين، وإبهامي الرجلين',n:'أو «سُبْحانَ الله» ثلاث مرات'});
+  A({a:'sit',h:'أجلس',p:'أجلس وأثبت شوي'});
+  A({a:'sujud',h:'السجدة الثانية',d:'سُبْحانَ رَبِّيَ الأَعْلى وَبِحَمْدِهِ',p:'مثل السجدة الأولى',n:'أو «سُبْحانَ الله» ثلاث مرات'});
+  if(r===2||r===N)A({a:'tash',h:'التشهد',d:'أَشْهَدُ أَنْ لا إِلهَ إِلَّا الله وَحْدَهُ لا شَريكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّد',p:'أجلس ثابت وأقول',x:['معلومة مهمة: شهادة أمير المؤمنين عليه السلام','وَأَنَّ عَلِيّاً نِعْمَ الوَلِيّ','تقدر تزيدها بعد «عبده ورسوله». مو واجبة، وصلاتك صحيحة إذا ما قلتها']});
+  else A({a:'sit',h:'أجلس ثم أقوم',p:`أجلس شوي بدون حركة، وأقوم للركعة ${RKN[r+1]}`});
+  if(r===N)A({a:'salam',h:'التسليم',ds:['السَّلامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكاتُه','السَّلامُ عَلَيْنا وَعَلى عِبادِ اللهِ الصَّالِحين','السَّلامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكاتُه'],p:'أقولها وأنا جالس، وتنتهي صلاتي',x:['وتقدر تزيد بعد السلام على النبي','السَّلامُ عَلَى الأَئِمَّةِ الهادِينَ المَهْدِيِّين','مو واجبة، وصلاتك صحيحة بدونها']});
+  else if(r===2)A({a:'rise',h:'أقوم',p:`أقوم للركعة ${RKN[3]}`});
+ }
+ return L;
+}
+const SHZ='http://www.alshirazi.com/rflo/s_shirazi/montakhab/',ALS='https://alisteftaa.com/subject.php?id=';
+const PRSRC=[['الوضوء',SHZ+'ahkamtahara/alwozoo/wozoo1.htm'],['ترتيب مسح القدمين','http://www.alshirazi.com/rflo/ajowbeh/arshif/alwthoa.htm'],['جفاف الراس والقدمين',ALS+31882],['كيفية الصلاة والقنوت',ALS+25757],['القراءة والتسبيحات',SHZ+'ahkamsalat/qeraeeh.htm'],['الركوع',SHZ+'ahkamsalat/roqoa.htm'],['السجود',SHZ+'ahkamsalat/sojod.htm'],['التشهد',SHZ+'ahkamsalat/tashhod.htm'],['التسليم',SHZ+'ahkamsalat/taslim.htm'],['شهادة أمير المؤمنين عليه السلام',ALS+25618]];
+let plM='',plI=0,plL=[],plQ=0;
+const plv=()=>prof().pl=prof().pl||{};
+const plPic=s=>(plM==='w'?WUA:PRA)[s.a](PRC());
+function plH(){
+ if(plM)return plStep();const v=plv(),f=PRC();
+ return `<div class="plr"><p class="sur-h">خطوة في كل شاشة. ${gx('جهّز سجادتك وتابع','جهّزي سجادتك وتابعي')} معنا</p>
+ <button class="plc chunk" type="button" data-pl="w" style="--b:#d3effb">${WUA.armR(f)}<span><b>الوضوء</b><small>${ar(WUS.length)} خطوات${v.w?'، تعلمناه':''}</small></span></button>
+ <h2 class="wh">أي صلاة نتعلم؟</h2><div class="plg">${PRN.map(([n,c,,b],i)=>`<button class="chunk" type="button" data-pl="${i}" style="--c:${b}"><b>${n}</b><small>${c===2?'ركعتين':ar(c)+' ركعات'}</small></button>`).join('')}</div>
+ <div class="plpic">${PRA.sujud(f)}</div>
+ <details class="plsrc"><summary>المصادر، لبابا وماما</summary><p>على فتاوى السيد صادق الشيرازي، بلغة مبسطة للأطفال.</p>${PRSRC.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</details></div>`;
+}
+const quT=k=>`<p class="qtx">${k===1?'':`<span class="bsm">${QT[1][0]}</span>`}${QT[k].map((_,i)=>`<span>${ayT(k,i+1)} ${AYN(i+1)}</span>`).join(' ')}</p>`;
+function plStep(){
+ const n=plL.length,s=plL[plI],N=plM==='w'?0:PRN[plM][1];
+ if(!s)return `<div class="plr pls"><div class="plend">${plM==='w'?WUA.niya(PRC()):PRA.salam(PRC())}<h2>${plM==='w'?'كملنا الوضوء!':'تقبّل الله صلاتك!'}</h2><p>${plM==='w'?'الحين جاهزين للصلاة':'بعد الصلاة نسبّح تسبيح السيدة الزهراء عليها السلام'}</p>
+ ${plM==='w'?'<button class="btn chunk" type="button" data-pl="" style="--c:#1f8a4c">نتعلم الصلاة</button>':'<button class="btn chunk" type="button" data-pt style="--c:#1f8a4c">تسبيح الزهراء</button>'}<button class="btn chunk" type="button" data-pg0 style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">نعيدها من أول</button></div></div>`;
+ return `<div class="plr pls${s.x?' lng':''}"><div class="plb"><i style="width:${(plI+1)/n*100}%"></i></div>
+ ${N?`<div class="plk">${Array.from({length:N},(_,i)=>`<button type="button" data-pr="${i+1}" aria-pressed="${s.r===i+1}">الركعة ${ar(i+1)}</button>`).join('')}</div>`:''}
+ <div class="plpic">${plPic(s)}</div><h2>${s.h}</h2>${s.p?`<p class="plp">${s.p}</p>`:''}
+ ${s.d?`<blockquote class="pld">${s.d}</blockquote>`:''}${s.ds?`<ol class="pld">${s.ds.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
+ ${s.n?`<p class="pln">${s.n}</p>`:''}
+ ${s.q?`<div class="plq"><button type="button" data-pq="1" aria-expanded="${plQ===1}">سورة الحمد</button><button type="button" data-pq="112" aria-expanded="${plQ===112}">سورة الإخلاص</button></div>${plQ?`<div class="qbx">${quT(plQ)}<button class="chunk" type="button" data-pa="${plQ}">${PLAY_I}اسمعها</button><p id="surn" role="status"></p></div>`:''}`:''}
+ ${s.x?`<div class="plx"><b>${s.x[0]}</b><p>${s.x[1]}</p>${s.x[2]?`<small>${s.x[2]}</small>`:''}</div>`:''}
+ <div class="plnv"><button class="chunk" type="button" data-pn="-1" style="--c:#fff;color:#3a1f4a">السابق</button><button class="chunk" type="button" data-pn="1" style="--c:#1f8a4c">${plI===n-1?'خلصنا':'التالي'}</button></div></div>`;
+}
+function plGo(i){suStop();plQ=0;plI=Math.max(0,i);pg('pray');$('pgbody').scrollTop=0;
+ if(plI>=plL.length){const k=plM==='w'?'w':'s';play('done');if(!plv()[k]){plv()[k]=TODAY;save();starAward('pl-'+k,3,k==='w'?'لأنك تعلمت الوضوء':'لأنك تعلمت الصلاة');addXp(10)}}}
+PGS.pray=['نتعلم الصلاة',plH];
+$('pgbody').addEventListener('click',e=>{
+ if(pgAt!=='pray')return;const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-pl]')){play('whoosh');plM=b.dataset.pl;plL=plM==='w'?WUS:plM?prSteps(+plM):[];if(plM)plGo(0);else{pg('pray');$('pgbody').scrollTop=0}return}
+ if(b=q('[data-pn]')){const i=plI+ +b.dataset.pn;play('tap');
+  /* the extra note must be seen once before moving on */
+  const x=document.querySelector('.plx'),nv=document.querySelector('.plnv');if(i>plI&&x&&!x.dataset.ok){x.dataset.ok=1;if(x.getBoundingClientRect().bottom>nv.getBoundingClientRect().top+14){$('pgbody').scrollTo({top:$('pgbody').scrollHeight,behavior:RM?'auto':'smooth'});return}}
+  if(i<0){plM='';pg('pray');$('pgbody').scrollTop=0}else plGo(i);return}
+ if(b=q('[data-pr]')){play('tap');plGo(plL.findIndex(s=>s.r===+b.dataset.pr));return}
+ if(b=q('[data-pq]')){suStop();const k=+b.dataset.pq;plQ=plQ===k?0:k;pg('pray');return}
+ if(b=q('[data-pa]')){const k=+b.dataset.pa;suPlay([...bsF(k),...QT[k].map((_,i)=>[ayF(k,i+1),0])],ok=>suSay(ok?'':'ما اشتغل الصوت. تأكد من النت'));return}
+ if(q('[data-pg0]')){play('tap');plGo(0);return}
+ if(q('[data-pt]')){pgClose();show('tasbih')}
+});
+/* back goes to the list first, then home */
+const _pgCloseP=pgClose;pgClose=function(){const w=pgAt;_pgCloseP();if(w==='pray'&&!pgAt){suStop();plM='';plI=0;plQ=0}};
+$('pgback').onclick=()=>{play('close');if(pgAt==='pray'&&plM){suStop();plM='';plQ=0;pg('pray');$('pgbody').scrollTop=0}else pgClose()};
+CORN.pray=['نتعلم الصلاة','#d9f1ee',()=>[svgW('0 0 58 62',V('M6 60V26C6 12 20 8 29 2C38 8 52 12 52 26V60Z','#1f8f86',1.700)+P('M12 60V28C12 17 22 13 29 8C36 13 46 17 46 28V60Z','#fff6dc')+P('M12 50H46V60H12Z','#c4283a')+Ln('M15 55H43','#ffd25a',2)+V('M22 44q7 -4 14 0v4q-7 3 -14 0z','#c98f5c',1.300)+P(starP(29,25,8,4,8),'url(#aGold)',goldS)),plv().w&&plv().s?'راجع أي وقت':'الوضوء والصلاة'],()=>{plM='';pg('pray')}];
 if(sessionStorage.getItem('anwar-cal')){sessionStorage.removeItem('anwar-cal');setTimeout(()=>{if(S.a&&S.p[S.a])pg('cal')},400)}
 /*corner-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-23c',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-23d',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -4561,12 +4771,12 @@ try{if(WEB&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
 }).catch(()=>{})}catch(e){}
 /* once after a big update: show what is new */
-const NEWS='sur1';
+const NEWS='pray1';
 function news(){
  if(localStorage.getItem('anwar-news')===NEWS)return;
  if(document.querySelector('.ov.on')){setTimeout(news,600);return}
  localStorage.setItem('anwar-news',NEWS);
- gmOpen(`<h2>جديد في ركنك</h2><span class="newq">${['sur','map'].map(k=>CORN[k][2]()[0]).join('')}</span><p class="gmres">آية كل يوم من السور القصيرة، ورحلة نزور فيها أهل البيت عليهم السلام</p><button class="btn chunk" type="button" data-cornr style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+ gmOpen(`<h2>جديد في ركنك</h2><span class="newq">${['pray','sur','map'].map(k=>CORN[k][2]()[0]).join('')}</span><p class="gmres">نتعلم الوضوء والصلاة خطوة خطوة، ومعها السور القصيرة ورحلة الأنوار</p><button class="btn chunk" type="button" data-cornr style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
 }
 $('gmov').addEventListener('click',e=>{if(e.target.closest('[data-cornr]')){play('whoosh');gmClose();show('home');$('corn').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
