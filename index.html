@@ -389,6 +389,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
     <p class="gd-note" id="gnote"></p>
   </div>
   <div class="beds" id="beds"></div>
+  <div id="subeds"></div>
   <div class="book" id="book"></div>
   <div class="gd-sum"><button class="btn chunk" id="gsum" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ملخص الأسبوع لبابا</button></div>
 </section>
@@ -1560,6 +1561,48 @@ button.plot:active{transform:scale(.95)}
 .dart img{display:block;width:100%;aspect-ratio:6/5;border-radius:4px;background:#fff}
 .room.hasa.hasq .dwall{display:none}
 #v-pet[class*=rm-] .dart{display:none}
+/* short surahs */
+.sur,.zym{max-width:520px;margin:0 auto;padding:14px 14px 34px}
+.sur-h{margin:0 0 14px;padding:12px 16px;border-radius:22px;background:#e2f4ec;font-weight:800;font-size:16.5px;line-height:1.6;text-align:center;text-wrap:balance}
+.sur-c{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px;width:100%;padding:12px;border-radius:28px;background:#fff1da;text-align:start}
+.sur-c svg{display:block;width:104px;height:auto}.sur-c b{display:block;font:400 28px/1.35 Lalezar,sans-serif}.sur-c small{font-weight:800;font-size:14.5px;color:#54406a}
+.sur .wh{display:flex;align-items:baseline;justify-content:space-between}.sur .wh small{font:800 15px "Baloo Bhaijaan 2",sans-serif;color:#54406a}
+.sur-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.sur-g button{display:grid;justify-items:center;border-radius:22px;padding:8px 4px;background:#f3f8e6}.sur-g button.on{background:#ffeaf1}
+.sur-g svg{width:88px;max-width:100%;height:auto}.sur-g b{font:400 19px/1.35 Lalezar,sans-serif}.sur-g small{font-weight:700;font-size:12.5px;color:#54406a}
+.src{margin:18px 0 0;font-size:12.5px;line-height:1.7;color:#54406a;text-align:center}.src a{color:#1765c0;text-decoration:underline}
+.sur-t{display:grid;justify-items:center;padding:14px;border-radius:26px 26px 0 0;color:#fff6d8;background:var(--khatam) 0 0/80px,linear-gradient(120deg,#14626b,#0b3d4d)}
+.sur-t b{font:400 32px/1.3 Lalezar,sans-serif}.sur-t small{font-weight:700;font-size:14px;color:#d5f2ee}
+.mus{padding:18px 14px 20px;border:4px solid #14626b;border-top:0;border-radius:0 0 26px 26px;background:#fffdf6;text-align:center;font:700 27px/2.15 Amiri,serif;color:#2b1636}
+.mus p{margin:0;font:inherit}.mus .bsm{font-size:23px;color:#14626b}
+.mus .old span{cursor:pointer;border-radius:12px;padding:0 3px}
+.an{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 2px;border-radius:50%;border:2px solid #c98212;background:#fff3c4;font:700 15px/1 "Baloo Bhaijaan 2",sans-serif;font-style:normal;color:#5a3a12;vertical-align:middle}
+.mus .nw{margin-top:12px;padding:8px 12px 14px;border-radius:22px;background:#fff3c4}
+.mus .nw em{display:block;font:400 18px/1.6 Lalezar,sans-serif;font-style:normal;color:#8a5207}
+.mus .nw p{font-size:clamp(29px,8.6vw,38px);line-height:2}
+.mus .say{background:#ffe08a;box-shadow:0 0 0 5px #ffe08a;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mus .lk{display:flex;justify-content:center;gap:8px;margin-top:14px}.mus .lk i{width:15px;height:15px;transform:rotate(45deg);border-radius:4px;background:#dcd3e6}
+.sur-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sur-b button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;border-radius:22px;background:var(--c);color:#fff;font:400 22px Lalezar,sans-serif}.sur-b svg{width:26px;height:26px}
+.sur-n{margin:12px 0;min-height:1.6em;text-align:center;font-weight:800;font-size:16px;line-height:1.6}
+.sur .btn{margin-top:10px}.sur .btn:disabled{opacity:.45}
+.suw{display:grid;place-items:center}.suw svg{width:210px;height:210px}
+/* journey of lights */
+.zym ol{list-style:none;margin:0;padding:0;display:grid;gap:26px;position:relative}
+.zym ol:before{content:"";position:absolute;inset:40px auto 40px 50%;border-inline-start:7px dashed #e8b45a}
+.zym li{position:relative;width:84%}.zym li:nth-child(even){margin-inline-start:16%}
+.zym button{position:relative;display:block;width:100%;padding:6px;border-radius:32px;background:var(--b);color:#fff;text-align:center;box-shadow:0 10px 16px -8px rgba(59,20,64,.5)}
+.zym button>svg,.zys svg{display:block;width:100%;height:auto}
+.zym button i{position:absolute;top:27%;left:50%;width:58px;margin-left:-29px}.zym button i svg{width:58px;height:auto}
+.zym span{display:block;padding:6px 6px 8px}.zym b{display:block;font:400 25px/1.35 Lalezar,sans-serif}.zym small{font-weight:800;font-size:14px}
+.zym li:not(.on) button{background:#6b5880}
+.zyb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.zyb button{min-height:48px;padding:8px 16px;border-radius:18px;background:#ffe0e8;color:#8f1a4a;font-weight:800;line-height:1.45}
+.zys{margin-bottom:12px}.zyq{margin:0 0 8px;text-align:center;font-weight:700;font-size:14px;color:#54406a}
+.zysl{margin:0 0 12px;padding:14px;border-radius:24px;background:#e2f4ec;text-align:center}
+.zysl small{font-weight:800;font-size:14px;color:#14626b}.zysl p{margin:4px 0 8px;font:700 clamp(23px,6.6vw,28px)/2 Amiri,serif;text-wrap:balance}
+.zysl cite{display:block;font-style:normal;font-weight:700;font-size:12.5px;line-height:1.6;color:#54406a}
+#subeds .sec{margin:22px 0 10px;color:#fffaf0;text-align:center}
 /*corner>*/
 </style>
 <div class="ov splash sky-bg" id="splash" role="dialog" aria-label="ترحيب"><div class="spin"><div class="spch" id="spch"></div><small id="sgreet"></small><h1 id="sname"></h1><p id="sline"></p></div></div>
@@ -4370,10 +4413,131 @@ $('dcbody').addEventListener('click',e=>{const b=e.target.closest('[data-dc]');i
 Object.assign(CORN,{
  cal:['التقويم الهجري','#e4ddff',()=>{const h=hmd(now),n=nextOcc();return [h?svgW('0 0 58 62',V(Rr(5,8,48,48,10),'#fffaf0',1.800)+P('M5 22V18C5 11 9 8 15 8H43C49 8 53 11 53 18V22Z','#7a55e0')+Ln('M18 4v8M40 4v8','#3a1f4a',3.400)+`<text x="29" y="47" text-anchor="middle" font-family="Lalezar" font-size="24" fill="#3a1f4a">${ar(h[1])}</text>`):'',n?'مناسبة '+inDays(n.i):'']},()=>{calO=0;pg('cal')}],
  draw:['لوحة الرسم','#ffe0ec',()=>[svgW('0 0 58 62',Ln('M14 58L24 12M44 58L34 12M29 40V58',wood,4)+V(Rr(6,12,46,34,4),'#fffaf0',2)+P('M10 42Q18 26 27 36T48 30V42Z','#6fcf5e')+P(El(40,22,5),'#ffc93c')+P(starP(18,22,5,2.300),'#ff7fae')),dList().length?ar(dList().length)+' رسمة في معرضك':'ارسم وعلّقها في الغرفة'],()=>pg('draw')]});
+/* ---------- short surahs: one ayah a day, a finished surah grows its own flower ---------- */
+/* Text: Tanzil Quran Text (Simple), copied verbatim, https://tanzil.net, CC BY 3.0. Never edit the text here. */
+const QT={"1": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "الرَّحْمَٰنِ الرَّحِيمِ", "مَالِكِ يَوْمِ الدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"], "112": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ", "اللَّهُ الصَّمَدُ", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"], "108": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", "فَصَلِّ لِرَبِّكَ وَانْحَرْ", "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ"], "103": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ وَالْعَصْرِ", "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"], "110": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا"], "97": ["بِّسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ", "وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ", "لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ", "تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ", "سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ"], "114": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "مَلِكِ النَّاسِ", "إِلَٰهِ النَّاسِ", "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", "مِنَ الْجِنَّةِ وَالنَّاسِ"], "113": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", "مِن شَرِّ مَا خَلَقَ", "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"], "106": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ لِإِيلَافِ قُرَيْشٍ", "إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ", "فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ", "الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ"], "105": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ", "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ", "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ"], "107": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ", "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ", "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", "فَوَيْلٌ لِّلْمُصَلِّينَ", "الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ", "الَّذِينَ هُمْ يُرَاءُونَ", "وَيَمْنَعُونَ الْمَاعُونَ"], "109": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ يَا أَيُّهَا الْكَافِرُونَ", "لَا أَعْبُدُ مَا تَعْبُدُونَ", "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", "وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ", "وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", "لَكُمْ دِينُكُمْ وَلِيَ دِينِ"]};
+const SUO=[1,112,108,103,110,97,114,113,106,105,107,109];
+const SUN={1:'الفاتحة',112:'الإخلاص',108:'الكوثر',103:'العصر',110:'النصر',97:'القدر',114:'الناس',113:'الفلق',106:'قريش',105:'الفيل',107:'الماعون',109:'الكافرون'};
+const SUC=[['#ffc93c','#ff8a3d'],['#ff8fb4','#e2445c'],['#8adcf0','#2f9fe0'],['#cfc4ff','#7a55e0'],['#b5ec8a','#3fa556'],['#a9b8ff','#3d4fb8'],['#ffd9a0','#e8702a'],['#ffb0e0','#c4379a'],['#8ff0dc','#1f9d98'],['#ffe49a','#c98212'],['#ffc2b0','#d9483a'],['#d8f0ff','#5a8fd6']];
+const su=()=>{const p=prof(),s=p.su=p.su||{};s.a=s.a||{};s.f=s.f||{};return s};
+/* the source joins the basmala to ayah 1; the page shows it on its own line */
+const ayT=(k,n)=>{const t=QT[k][n-1];return k!=1&&n===1?t.split(' ').slice(4).join(' '):t};
+const suN=k=>Math.min(QT[k].length,+su().a[k]||0),suDone=()=>SUO.filter(k=>su().f[k]);
+const suCur=()=>{const s=su();return s.k&&QT[s.k]&&!s.f[s.k]?s.k:SUO.find(k=>suN(k)>0&&!s.f[k])||SUO.find(k=>!s.f[k])||0};
+/* petals in the shape of an eight-pointed star, unlike the weekly flowers */
+function suF(i){
+ const [a,b]=SUC[i],pt=['M0 -20C-22 -40 -20 -78 0 -106C20 -78 22 -40 0 -20Z','M0 -16C-34 -34 -34 -62 -12 -74C-10 -88 -4 -94 0 -106C4 -94 10 -88 12 -74C34 -62 34 -34 0 -16Z','M0 -16C-28 -44 -26 -84 0 -98C26 -84 28 -44 0 -16Z'][i%3];
+ return P(El(0,0,124),'url(#aGlow)','class="glow"')+petalS(pt,8,b,0,1.060)+petalS(pt,8,mix(a,b,.5),22.5,.8)+petalS(pt,8,a,0,.56)+V(starP(0,0,38,28,8),'#ffd25a',1.700)+P(starP(0,0,27,19,8),'#1f8f6a','stroke="#0f5a44" stroke-width="1.300"')+P(starP(0,0,14,7,8),'#fff3c4');
+}
+function suPot(k,big){
+ const i=SUO.indexOf(k),n=suN(k),on=su().f[k],fr=n/QT[k].length;
+ return svgW('-66 -96 132 190',(on?Ln('M0 66C-4 40 4 20 0 -10','#2f9a4d',7)+V('M0 50C16 26 42 28 50 42C38 58 14 60 0 50Z','#6fcf5e',1.600)+V('M0 36C-16 14 -40 18 -48 32C-36 46 -14 46 0 36Z','#4cb35a',1.600)+`<g class="gfl">${G('translate(0 -32) scale(.5)',suF(i))}</g>`
+  :n?Ln(`M0 66C-3 50 3 ${40-fr*30} 0 ${26-fr*40}`,'#2f9a4d',6)+V('M0 52C12 34 34 34 42 46C32 58 12 60 0 52Z','#8fdc7a',1.600)+(fr>.4?V('M0 40C-12 22 -34 24 -42 36C-32 48 -12 48 0 40Z','#6fcf5e',1.600):'')+G(`translate(0 ${22-fr*40}) scale(${.6+fr*.5})`,V('M0 12C-18 4 -16 -20 0 -32C16 -20 18 4 0 12Z',SUC[i][1],1.700)+P('M0 12C-16 8 -16 -4 -14 -8C-6 -4 -4 2 0 4C4 2 6 -4 14 -8C16 -4 16 8 0 12Z','#4cb35a'))
+  :`<g opacity=".2" style="filter:grayscale(.55)">${Ln('M0 66V-10','#2f9a4d',7)}${G('translate(0 -32) scale(.5)',suF(i).replace(/<path[^>]*aGlow[^>]*>/,''))}</g>`)
+  +P('M-58 62C-36 54 36 54 58 62V72H-58Z','#5f3620')+V('M-58 68H58L48 94H-48Z','#2456b8',1.700)+P(starP(0,82,9,4.500,8),'#ffd25a','stroke="#12306b" stroke-width=".8"')+V(Rr(-62,62,124,9,4),'#4f83e0',1.500));
+}
+let suAt=0,suHeard='';
+const AYN=n=>`<i class="an">${ar(n)}</i>`;
+function surH(){
+ if(suAt&&QT[suAt])return suPage(suAt);
+ const c=suCur(),d=suDone().length,wait=su().d===TODAY;
+ return `<div class="sur"><p class="sur-h">${c?wait?'تعلمنا آية اليوم، الحمد لله. آية جديدة باجر':'آية وحدة كل يوم. إذا كمّلت السورة تنبت لها زهرة':'ما شاء الله! كمّلت كل السور'}</p>
+ ${c?`<button class="sur-c chunk" type="button" data-su="${c}">${suPot(c)}<span><small>${wait?'نراجع':'سورة اليوم'}</small><b>سورة ${SUN[c]}</b><small>${ar(suN(c))} من ${ar(QT[c].length)} آيات</small></span></button>`:''}
+ <h2 class="wh">بستان السور <small>${ar(d)} من ${ar(SUO.length)}</small></h2><div class="sur-g">${SUO.map(k=>`<button type="button" data-su="${k}" class="${su().f[k]?'on':''}">${suPot(k)}<b>${SUN[k]}</b><small>${su().f[k]?'كاملة':suN(k)?ar(suN(k))+' من '+ar(QT[k].length):ar(QT[k].length)+' آيات'}</small></button>`).join('')}</div>${suSrc()}</div>`;
+}
+const suSrc=()=>`<p class="src">النص: مشروع <a href="https://tanzil.net" target="_blank" rel="noopener">تنزيل</a> (Tanzil.net). التلاوة: الشيخ محمود خليل الحصري، من موقع <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>. الصوت يحتاج نت.</p>`;
+function suPage(k){
+ const T=QT[k],n=suN(k),done=!!su().f[k],wait=!done&&su().d===TODAY,nw=!done&&!wait?n+1:0,hk=k+'-'+nw;
+ return `<div class="sur"><div class="sur-t"><b>سورة ${SUN[k]}</b><small>${done?'كاملة، ما شاء الله':ar(n)+' من '+ar(T.length)+' آيات'}</small></div>
+ <div class="mus">${k===1?'':`<p class="bsm">${QT[1][0]}</p>`}${n?`<p class="old">${T.slice(0,n).map((t,i)=>`<span data-ay="${i+1}" role="button" tabindex="0">${ayT(k,i+1)} ${AYN(i+1)}</span>`).join(' ')}</p>`:''}
+ ${nw?`<div class="nw"><em>آية اليوم</em><p data-ay="${nw}">${ayT(k,nw)} ${AYN(nw)}</p></div>`:''}
+ ${done?'':`<div class="lk" aria-label="آيات باقية">${T.slice(nw||n).map(()=>'<i></i>').join('')}</div>`}</div>
+ ${nw?`<div class="sur-b"><button class="chunk" type="button" data-sp="1" style="--c:#1765c0">${PLAY_I}اسمع</button><button class="chunk" type="button" data-sp="3" style="--c:#7a3fd0">${REP_I}ردّد معي</button></div>
+ <p class="sur-n" id="surn" role="status">${suHeard===hk?'ردّدتها؟ سمّعها لأحد من أهلك':'اسمع الآية أول'}</p><button class="btn chunk" type="button" id="suok" style="--c:#1f8a4c" ${suHeard===hk?'':'disabled'}>حفظتها</button>`
+ :`<p class="sur-n" id="surn" role="status">${done?'اضغط على أي آية تسمعها':'آية جديدة باجر إن شاء الله'}</p>`}
+ ${n?`<button class="btn chunk" type="button" data-sp="all" style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">اسمع اللي حفظته كله</button>`:''}
+ <button class="btn chunk" type="button" data-su="0" style="--c:#54406a">بستان السور</button>${suSrc()}</div>`;
+}
+const PLAY_I='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z" fill="currentColor"/></svg>',REP_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4.500L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.500L4 15M4 20v-5h5"/></svg>';
+/* recitation streams from EveryAyah; a mirror of the same files is the spare */
+const AUH=['https://everyayah.com/data/Husary_64kbps/','https://huggingface.co/datasets/maqra-project/mahmoud-al-husary-murattal-64kbps/resolve/main/'];
+let suA=null,suRun=0,suT=0;
+const ayF=(k,n)=>String(k).padStart(3,'0')+String(n).padStart(3,'0');
+function suStop(){suRun++;clearTimeout(suT);if(suA){suA.onended=suA.onerror=null;suA.pause()}document.querySelectorAll('.mus .say').forEach(e=>e.classList.remove('say'))}
+const suSay=t=>{const e=$('surn');if(e)e.textContent=t};
+/* q: [file, ayah to light, pause for the child to repeat] */
+function suPlay(q,end){
+ suStop();const me=suRun;suA=suA||new Audio();let i=0;
+ const next=()=>{if(me!==suRun)return;document.querySelectorAll('.mus .say').forEach(e=>e.classList.remove('say'));if(i>=q.length){end&&end(1);return}
+  const [f,n,rp]=q[i++];let h=0;const el=document.querySelector(`.mus [data-ay="${n}"]`);if(el)el.classList.add('say');suSay(rp?'اسمع…':'نسمع…');
+  const go=()=>{suA.src=AUH[h]+f+'.mp3';const p=suA.play();if(p)p.catch(e=>{if(me===suRun&&e&&e.name==='NotAllowedError'){suStop();suSay('اضغط اسمع مرة ثانية')}})};
+  suA.onended=()=>{if(me!==suRun)return;if(rp){suSay('الحين دورك، ردّدها!');suT=setTimeout(next,Math.max(2500,(suA.duration||3)*1200))}else next()};
+  suA.onerror=()=>{if(me!==suRun)return;if(++h<AUH.length)go();else{suStop();end&&end(0)}};go()};
+ next();
+}
+const bsF=k=>k===1?[]:[['001001',0]];
+function suTap(b){
+ const k=suAt,n=suN(k),nw=n+1,m=b.dataset.sp;
+ if(m==='all'){suPlay([...bsF(k),...Array.from({length:n},(_,i)=>[ayF(k,i+1),i+1])],ok=>suSay(ok?'تقبّل الله':'ما اشتغل الصوت. تأكد من النت'));return}
+ const one=[ayF(k,nw),nw,m==='3'];
+ suPlay([...(nw===1?bsF(k):[]),...Array.from({length:+m},()=>one)],ok=>{suHeard=k+'-'+nw;const o=$('suok');if(o)o.disabled=false;suSay(ok?'ردّدتها؟ سمّعها لأحد من أهلك':'ما اشتغل الصوت، تأكد من النت. اقرأها مع بابا أو ماما')});
+}
+function suLearn(){
+ const s=su(),k=suAt,n=suN(k)+1;if(s.f[k]||s.d===TODAY||suHeard!==k+'-'+n||n>QT[k].length)return;
+ suStop();s.a[k]=n;s.d=TODAY;s.k=k;const fin=n===QT[k].length;if(fin)s.f[k]=TODAY;save();play('done');addXp(fin?15:5);starAward('su-'+k+'-'+n,fin?4:1,fin?'لأنك كمّلت سورة '+SUN[k]:'على آية اليوم');pg('sur');
+ if(fin)setTimeout(()=>csheet('نبتت زهرة سورة '+SUN[k]+'!',`<div class="suw">${svgW('-128 -128 256 256',suF(SUO.indexOf(k)))}</div><p class="cs-say">${gx('ما شاء الله عليك! حفظت','ما شاء الله عليكِ! حفظتِ')} السورة كاملة. زهرتها صارت في بستان السور وفي الحديقة</p><button class="btn chunk" type="button" data-sb style="--c:#c42a6c">قول لبابا</button>`),500);
+}
+PGS.sur=['السور القصيرة',surH];
+$('pgbody').addEventListener('click',e=>{
+ if(pgAt!=='sur')return;const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-su]')){suStop();play('tap');suAt=+b.dataset.su;$('pgbody').scrollTop=0;pg('sur');$('pgbody').scrollTop=0;return}
+ if(b=q('[data-sp]')){suTap(b);return}
+ if(q('#suok')){suLearn();return}
+ if(b=q('[data-ay]')){const n=+b.dataset.ay,k=suAt,nw=n>suN(k);suPlay([[ayF(k,n),n]],ok=>{if(nw){suHeard=k+'-'+n;$('suok').disabled=false}suSay(ok?nw?'ردّدتها؟ سمّعها لأحد من أهلك':'اضغط على أي آية تسمعها':'ما اشتغل الصوت. تأكد من النت')})}
+});
+$('csbody').addEventListener('click',e=>{if(e.target.closest('[data-sb]')){const k=suDone().sort((a,b)=>su().f[a]<su().f[b]?1:-1)[0];tellBaba(gx('بابا، حفظت سورة ','بابا، حفظت سورة ')+SUN[suAt||k]+' كاملة 🌸')}});
+const _pgCloseS=pgClose;pgClose=function(){const w=pgAt;_pgCloseS();if(w==='sur'&&!pgAt){suStop();suAt=0}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suStop()});
+const _gardenS=garden;garden=function(){_gardenS();const d=suDone();$('subeds').innerHTML=d.length?`<h2 class="sec">زهور السور</h2><div class="beds">${d.map(k=>`<div class="bed">${suPot(k)}<b>${SUN[k]}</b></div>`).join('')}</div>`:''};
+
+/* ---------- the journey of lights: a stop opens with every full week ---------- */
+/* Salams: opening words from the ziyarat in "al-Mazar" of al-Shaykh al-Mufid (d. 413 AH); vowel marks added. */
+const MZ=c=>'المزار للشيخ المفيد، '+c;
+const GD=(o={})=>dome('#1f8fa0',{mins:1,...o});
+const ZY=[
+ {n:'المدينة المنورة',c:'#1f8f6a',b:['prophet','hassan','sajjad','baqir','sadiq'],t:'النبي '+SAW+' في المسجد النبوي، وأربعة من الأئمة عليهم السلام في البقيع. وفي المدينة أيضًا السيدة فاطمة الزهراء عليها السلام، واختلفت الروايات في مكان قبرها.',
+  s:[['للنبي '+SAW,'السَّلامُ عَلَيْكَ يا رَسُولَ اللهِ، السَّلامُ عَلَيْكَ يا حَبِيبَ اللهِ، السَّلامُ عَلَيْكَ يا صَفْوَةَ اللهِ','مروي عن الإمام الرضا عليه السلام، '+MZ('باب مختصر شرح زيارة سيدنا رسول الله')],['لأئمة البقيع عليهم السلام','السَّلامُ عَلَيْكُمْ أَئِمَّةَ الهُدى، السَّلامُ عَلَيْكُمْ أَهْلَ البِرِّ وَالتَّقْوى',MZ('زيارة أخرى لهم مختصرة')]],d:()=>G('translate(52 30) scale(1.300)',dome('#1f8f6a',{mins:1,gold:0}))},
+ {n:'النجف الأشرف',c:'#c98212',b:['ali'],t:'هنا مرقد أمير المؤمنين الإمام علي بن أبي طالب عليه السلام.',s:[['لأمير المؤمنين عليه السلام','السَّلامُ عَلَيْكَ يا أَمِيرَ المُؤْمِنِينَ وَرَحْمَةُ اللهِ وَبَرَكاتُهُ، السَّلامُ عَلَيْكَ يا وَلِيَّ اللهِ',MZ('باب شرح الزيارة')]],d:()=>G('translate(52 30) scale(1.300)',GD())},
+ {n:'كربلاء المقدسة',c:'#c4283a',b:['hussain','abbas','akbar'],t:'هنا مرقد الإمام الحسين عليه السلام ومعه ابنه علي الأكبر والشهداء، وقريب منه مرقد أخيه أبي الفضل العباس عليهم السلام.',
+  s:[['للإمام الحسين عليه السلام','السَّلامُ عَلَيْكَ وَعَلَى الأَرْواحِ الَّتي حَلَّتْ بِفِنائِكَ وَأَناخَتْ بِرَحْلِكَ',MZ('باب زيارة الحسين بن علي')],['لأبي الفضل العباس عليه السلام','السَّلامُ عَلَيْكَ أَيُّهَا العَبْدُ الصّالِحُ المُطيعُ للهِ وَلِرَسُولِهِ وَلِأَمِيرِ المُؤْمِنينَ',MZ('باب زيارة العباس بن علي')]],d:()=>G('translate(8 54) scale(1.100)',GD({flag:'#e2283f'}))+G('translate(184 54) scale(1.100)',GD({flag:'#1f8a4c'}))},
+ {n:'الكاظمية المقدسة',c:'#1765c0',b:['kadhim','jawad'],t:'هنا مرقد الإمام موسى الكاظم وحفيده الإمام محمد الجواد عليهما السلام، تحت قبتين ذهبيتين.',s:[['للإمام الكاظم عليه السلام','السَّلامُ عَلَيْكَ يا وَلِيَّ اللهِ، السَّلامُ عَلَيْكَ يا حُجَّةَ اللهِ، السَّلامُ عَلَيْكَ يا نُورَ اللهِ في ظُلُماتِ الأَرْضِ',MZ('باب مختصر زيارتهما')]],d:()=>G('translate(33 30) scale(1.300)',G('translate(-4 0)',dome('#1f8fa0'))+G('translate(80 0)',dome('#1f8fa0')))+[18,302].map(x=>G(`translate(${x} 30) scale(1.300)`,V(Rr(-5,30,10,90,1),'#fff3dc',1.300)+V('M-6 30C-7 18 0 16 0 8C0 16 7 18 6 30Z','#ffc93c',1.200))).join('')},
+ {n:'سامراء المقدسة',c:'#7a55e0',b:['hadi','askari'],t:'هنا مرقد الإمام علي الهادي وابنه الإمام الحسن العسكري عليهما السلام.',s:[['للإمامين العسكريين عليهما السلام','السَّلامُ عَلَيْكُما يا وَلِيَّيِ اللهِ، السَّلامُ عَلَيْكُما يا حُجَّتَيِ اللهِ، السَّلامُ عَلَيْكُما يا نُورَيِ اللهِ في ظُلُماتِ الأَرْضِ',MZ('باب مختصر زيارتهما')]],d:()=>G('translate(210 86) scale(.8)',dome('#2f9fe0',{gold:0}))+G('translate(40 30) scale(1.300)',GD())},
+ {n:'مشهد المقدسة',c:'#1f8f86',b:['rida'],t:'هنا مرقد الإمام علي بن موسى الرضا عليه السلام.',s:[['للإمام الرضا عليه السلام','السَّلامُ عَلَيْكَ يا وَلِيَّ اللهِ، السَّلامُ عَلَيْكَ يا حُجَّةَ اللهِ، السَّلامُ عَلَيْكَ يا نُورَ اللهِ في ظُلُماتِ الأَرْضِ، السَّلامُ عَلَيْكَ يا عَمُودَ الدِّينِ',MZ('باب مختصر زيارته')]],d:()=>G('translate(212 80) scale(.85)',dome('#2ab5a8',{gold:0}))+G('translate(40 30) scale(1.300)',GD())}];
+const zyOpen=()=>Math.min(ZY.length,blooms(prof()).length),zyv=()=>prof().zy=prof().zy||{};
+const zyScene=(z,lk)=>svgW('0 0 320 200',`<clipPath id="zc${ZY.indexOf(z)}${lk?'l':''}"><rect width="320" height="200" rx="26"/></clipPath><g clip-path="url(#zc${ZY.indexOf(z)}${lk?'l':''})">`+P('M0 0H320V200H0Z',lk?'#cfc6dc':'#8fd8f0')+P('M0 84H320V200H0Z',lk?'#ddd6e6':'#d6f2ea')+(lk?'':P(El(262,42,60),'url(#aGlow)')+P(El(262,42,17),'#ffe07a')+P(cloudP(66,40,26,12,7,.6),'#fff','opacity=".9"'))+P('M0 176C80 164 240 164 320 176V200H0Z',lk?'#b9aec9':'#f0d49a')+(lk?'':palmS(22,188,.62)+palmS(300,190,.55,-1))+`<g ${lk?'opacity=".45" style="filter:grayscale(1)"':''}>${z.d()}</g>`+P('M0 186H320V200H0Z',lk?'#a89bbb':z.c)+[...Array(11)].map((_,i)=>P(starP(10+i*30,193,5,2.400,8),lk?'#cfc6dc':'#ffe49a')).join('')+'</g>');
+const LOCK=svgW('0 0 40 44',V('M10 20V13C10 0 30 0 30 13V20','none',0)+Ln('M11 20V13C11 1 29 1 29 13V20','#6b5880',4.500)+V(Rr(5,19,30,22,6),'#ffc93c',1.700)+P(El(20,28,3.500)+Rr(18.500,29,3,7,1),'#7a4a12'));
+function mapH(){
+ const o=zyOpen(),v=zyv(),all=ZY.every((_,i)=>v[i]);
+ return `<div class="zym"><p class="sur-h">${all?'كمّلنا الرحلة، تقبّل الله! زوروهم أي وقت':o?'كل أسبوع كامل من المهام يفتح محطة جديدة':'كمّل مهام أسبوع كامل، وتنفتح أول محطة'}</p><ol>${ZY.map((z,i)=>{const on=i<o;return `<li class="${on?'on':''}${i===o?' nx':''}"><button type="button" ${on?`data-zy="${i}"`:'data-zl'} style="--b:${on?z.c:'#8b7fa3'}">${zyScene(z,!on)}${on?'':`<i>${LOCK}</i>`}<span><b>${z.n}</b><small>${on?v[i]?'زرناها':'محطة جديدة!':i===o?'تنفتح مع أسبوعك الكامل الجاي':'الأسبوع الكامل رقم '+ar(i+1)}</small></span></button></li>`}).join('')}</ol></div>`;
+}
+function zySheet(i){
+ const z=ZY[i],v=zyv();csheet(z.n,`<div class="zys">${zyScene(z)}</div><p class="cs-say">${z.t}</p><p class="zyq">اضغط على الاسم تعرف قصته</p><div class="zyb">${z.b.map(k=>`<button type="button" data-zb="${k}">${BIO[k].n}</button>`).join('')}</div>${z.s.map(([w,t,s])=>`<blockquote class="zysl"><small>سلام ${w}</small><p>${t}</p><cite>${s}</cite></blockquote>`).join('')}<button class="btn chunk" type="button" data-zs="${i}" style="--c:#1f8a4c">${v[i]?'سلّمت مرة ثانية':'سلّمت عليهم'}</button>`);
+}
+function zyBio(k,i){const b=BIO[k],sh=/السيدة/.test(b.n);csheet(ZY[i].n,`<section class="bio"><h3>${b.n}</h3><div class="bio-l">${b.l.map(x=>`<span>${x}</span>`).join('')}</div><p class="bio-t">${sh?'من هي؟':'من هو؟'}</p><p>${b.a}</p><p class="bio-t">قصة قصيرة</p><p>${b.s}</p></section><button class="btn chunk" type="button" data-zr="${i}" style="--c:#1f8f86">رجوع للمحطة</button>`)}
+let zyI=0;
+PGS.map=['رحلة الأنوار',mapH];
+$('pgbody').addEventListener('click',e=>{if(pgAt!=='map')return;const b=e.target.closest('[data-zy]');if(b){play('whoosh');zyI=+b.dataset.zy;zySheet(zyI)}else if(e.target.closest('[data-zl]')){play('tap');toast('هالمحطة تنفتح بأسبوع كامل من المهام')}});
+$('csbody').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-zb]')){play('pop');zyBio(b.dataset.zb,zyI)}
+ else if(b=q('[data-zr]')){play('tap');zySheet(+b.dataset.zr)}
+ else if(b=q('[data-zs]')){const i=+b.dataset.zs,f=!zyv()[i];if(f){zyv()[i]=TODAY;save();starAward('zy-'+i,2,'على زيارتك');addXp(5)}play('done');toast('تقبّل الله زيارتك');csClose();if(pgAt==='map')pg('map')}});
+Object.assign(CORN,{
+ sur:['السور القصيرة','#dff3d8',()=>{const c=suCur();return [suPot(c||1),!c?'كمّلت كل السور!':su().d===TODAY?'راجع سورة '+SUN[c]:'آية اليوم من سورة '+SUN[c]]},()=>{suAt=0;pg('sur')}],
+ map:['رحلة الأنوار','#ffeccc',()=>{const o=zyOpen(),n=ZY.findIndex((_,i)=>i<o&&!zyv()[i]);return [svgW('0 0 120 124',GD()),n>=0?'محطة جديدة: '+ZY[n].n:o>=ZY.length?'كل المحطات مفتوحة':'محطاتك: '+ar(o)+' من '+ar(ZY.length)]},()=>pg('map')]});
 if(sessionStorage.getItem('anwar-cal')){sessionStorage.removeItem('anwar-cal');setTimeout(()=>{if(S.a&&S.p[S.a])pg('cal')},400)}
 /*corner-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-23b',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-23c',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -4397,12 +4561,12 @@ try{if(WEB&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
 }).catch(()=>{})}catch(e){}
 /* once after a big update: show what is new */
-const NEWS='corner2';
+const NEWS='sur1';
 function news(){
  if(localStorage.getItem('anwar-news')===NEWS)return;
  if(document.querySelector('.ov.on')){setTimeout(news,600);return}
  localStorage.setItem('anwar-news',NEWS);
- gmOpen(`<h2>جديد في ركنك</h2><span class="newq">${['draw','cal'].map(k=>CORN[k][2]()[0]).join('')}${LANT}</span><p class="gmres">لوحة رسم وتلوين، تقويم هجري، وتسبيح بعد كل صلاة</p><button class="btn chunk" type="button" data-cornr style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+ gmOpen(`<h2>جديد في ركنك</h2><span class="newq">${['sur','map'].map(k=>CORN[k][2]()[0]).join('')}</span><p class="gmres">آية كل يوم من السور القصيرة، ورحلة نزور فيها أهل البيت عليهم السلام</p><button class="btn chunk" type="button" data-cornr style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
 }
 $('gmov').addEventListener('click',e=>{if(e.target.closest('[data-cornr]')){play('whoosh');gmClose();show('home');$('corn').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
