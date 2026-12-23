@@ -1646,6 +1646,94 @@ button.plot:active{transform:scale(.95)}
 .newp{display:flex;justify-content:center;gap:4px}.newp button{border:0;background:none;padding:0;width:31%;cursor:pointer}.newp svg{width:100%;height:auto;display:block}
 .scr{list-style:none;padding:0;margin:0;font-size:15px;text-align:start}.scr li{padding:7px 0;border-top:1px solid #eadcc4}.scr a{color:#7a3fd0}
 /*rwd>*/
+/*<wx*/
+/* weather layers: one behind the scene, one in front. Only transform and opacity move, so phones stay smooth */
+.wxl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wxl i{position:absolute;display:block}
+#wxb{inset:-30px 0 auto;aspect-ratio:400/540}
+#v-home .hero{isolation:isolate}
+#wxf{z-index:1}#v-home .hero :is(.top,.pray){z-index:2}
+.plot>b.pls{min-height:0}
+.wxl .dim{inset:0;background:linear-gradient(rgba(62,84,128,.5),rgba(62,84,128,.26) 45%,rgba(62,84,128,.12))}
+.wxl .dim.lt{opacity:.45}
+.wxl .rn{inset:-190px -22% -40px;background:var(--rain) 0 0/150px 170px;animation:rnf .62s linear infinite;opacity:.8}
+.wxl .rn.b{background-size:105px 119px;animation:rnb .56s linear infinite;opacity:.45}
+@keyframes rnf{from{transform:rotate(9deg) translateY(0)}to{transform:rotate(9deg) translateY(170px)}}
+@keyframes rnb{from{transform:rotate(9deg) translateY(0)}to{transform:rotate(9deg) translateY(119px)}}
+.wxl .rp{width:26px;height:9px;margin:-4px 0 0 -13px;border:2px solid rgba(255,255,255,.9);border-radius:50%;opacity:0;animation:rpl 1.5s ease-out infinite}
+@keyframes rpl{0%{transform:scale(.15);opacity:0}15%{opacity:.85}100%{transform:scale(1);opacity:0}}
+.wxl .cl{aspect-ratio:130/60;background:var(--gcloud) center/contain no-repeat;animation:cld 40s ease-in-out infinite alternate}
+.wxl .bow{background:var(--bow) center/contain no-repeat;aspect-ratio:2;-webkit-mask:linear-gradient(#000 55%,transparent 98%);mask:linear-gradient(#000 55%,transparent 98%);opacity:0;animation:bowin 2.4s .3s ease-out forwards}
+@keyframes bowin{to{opacity:.8}}
+.wxl .lf{width:18px;height:18px;left:-8%;background:var(--leaf) center/contain no-repeat;animation:lff 5s linear infinite}
+.wxl .lf.pt{width:12px;height:12px;background-image:var(--petal)}
+.wxl .lf.slow{animation-duration:15s}
+@keyframes lff{0%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(130px,26px,0) rotate(210deg)}50%{transform:translate3d(270px,-12px,0) rotate(380deg)}75%{transform:translate3d(420px,40px,0) rotate(600deg)}100%{transform:translate3d(620px,18px,0) rotate(820deg)}}
+.wxl .gs{width:46%;aspect-ratio:160/40;left:-50%;background:var(--gust) center/contain no-repeat;animation:gst 4.6s ease-in infinite;opacity:0}
+@keyframes gst{0%{transform:translateX(0);opacity:0}20%{opacity:.75}55%,100%{transform:translateX(330%);opacity:0}}
+.wxl .st{width:13px;height:13px;margin:-6px;background:var(--star) center/contain no-repeat;animation:stw 3.4s ease-in-out infinite}
+@keyframes stw{0%,100%{transform:scale(.35);opacity:.25}50%{transform:scale(1);opacity:1}}
+.wxl .sht{width:86px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:sht 13s linear infinite}
+@keyframes sht{0%,91%{transform:rotate(24deg) translateX(0);opacity:0}92%{opacity:1}96%,100%{transform:rotate(24deg) translateX(230px);opacity:0}}
+.wxl .flk{width:84px;height:40px;left:-26%;background:var(--flock) center/contain no-repeat;animation:flk 34s linear infinite}
+@keyframes flk{0%{transform:translate3d(0,14px,0)}55%,100%{transform:translate3d(640px,-26px,0)}}
+.wxl .mst{left:-30%;width:160%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),transparent);animation:cld 26s ease-in-out infinite alternate}
+.wxl .dt{width:11px;height:15px;border-radius:50%/45% 45% 55% 55%;background:radial-gradient(circle at 35% 30%,#d98a4a,#8a4418);opacity:0;animation:dtf 9s cubic-bezier(.5,0,1,.6) infinite}
+@keyframes dtf{0%,70%{transform:translateY(0);opacity:0}72%{opacity:1}80%{transform:translateY(var(--h,150px));opacity:1}83%{transform:translateY(calc(var(--h,150px) - 12px))}86%,95%{transform:translateY(var(--h,150px));opacity:1}100%{transform:translateY(var(--h,150px));opacity:0}}
+.wxl .sky{left:0;right:0;top:0;overflow:hidden}
+.wxl .ssun{width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff0b8 30%,#ff9d4f 72%);box-shadow:0 0 34px 18px rgba(255,190,90,.55);transform:translate(-50%,-50%)}
+.wxl .glt{width:20%;height:44%;background:repeating-linear-gradient(rgba(255,214,130,.85) 0 3px,transparent 3px 11px);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);transform:translateX(-50%);animation:glt 2.4s ease-in-out infinite alternate}
+@keyframes glt{from{opacity:.55;transform:translateX(-50%) scaleX(.8)}to{opacity:.95;transform:translateX(-50%) scaleX(1.15)}}
+/* palms that move */
+.wplm{position:absolute;aspect-ratio:170/240;transform:scaleX(var(--f,1));pointer-events:none}
+.wplm::before{content:"";position:absolute;inset:0;background:var(--palm) center/contain no-repeat;transform-origin:47% 97%;animation:plm 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.wrld:is([data-sky=night],[data-sky=mourn]) .wplm{filter:brightness(.5) saturate(.75) hue-rotate(14deg)}
+.wxp{position:absolute;inset:0 0 auto;aspect-ratio:400/700;pointer-events:none}
+.wfarm>:not(.wxl,.wxp){position:relative}
+:root[data-wx=wind] :is(.hpalm,.wplm::before){animation:plw 2.1s ease-in-out infinite}
+:root[data-wx=wind] .sway{animation-duration:2.6s}
+:root[data-wx=wind] .hcl{animation-duration:16s}
+:root[data-wx=rain] :is(.hpalm,.wplm::before){animation-duration:4s}
+@keyframes plw{0%,100%{transform:rotate(1.2deg)}35%{transform:rotate(6.5deg)}60%{transform:rotate(3deg)}80%{transform:rotate(7deg)}}
+/* umbrella */
+.umb{position:absolute;left:50%;bottom:58%;width:96%;margin-left:-48%;pointer-events:none;transform-origin:50% 90%;animation:umb 3s ease-in-out infinite}
+.umb svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes umb{50%{transform:rotate(4deg)}}
+.wpt .umb{bottom:62%}
+/* ---------- a pet that knows you ---------- */
+.petbtn,.phbtn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.petbtn svg{pointer-events:none}
+.peth.run .pb,.petbtn.run .pb{animation:runb .22s linear infinite}
+@keyframes runb{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg) translateY(-9%)}}
+.peth .phbtn{transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 100%}
+.peth.near{z-index:4}.peth.near .phbtn{transform:scale(1.42)}
+.phb{z-index:3}.peth.near .phb{bottom:148%}.peth.near:has(.umb) .phb{bottom:172%}.hero:has(.peth.near) .bub{opacity:0}
+.phbtn .pet,.wpt .pet{position:relative}
+.petbtn.near{transform:scale(1.14);transform-origin:50% 100%}
+.petbtn{transition-property:left,transform}
+.petbtn.carry{transform:translate(var(--cx,0),var(--cy,0)) rotate(var(--ct,0deg)) scale(1.06);transition:none!important;z-index:6!important;cursor:grabbing}
+.petbtn.carry::before{transform:translateY(calc(var(--cy,0px)*-1)) scale(.68);opacity:.5}
+.petbtn.carry .pb{animation:dngl .42s ease-in-out infinite}
+@keyframes dngl{0%,100%{transform:rotate(-4deg) scaleY(1.05)}50%{transform:rotate(4deg) scaleY(1.09)}}
+.petbtn.carry .wg1{animation:wg .18s linear infinite}.petbtn.carry .wg2{animation:wgr .18s linear infinite}
+.pet:is(.pur,.poke,.dizzy,.five,.yum) .ey{display:none}.pet:is(.pur,.poke,.dizzy,.five,.yum) .eh{display:inline}
+.pet.pur .hdw{animation:purr 1.5s ease-in-out}
+@keyframes purr{25%{transform:rotate(-9deg) translateY(3px)}60%{transform:rotate(8deg) translateY(3px)}}
+.pet.poke .pb{animation:poke .55s ease-out}
+@keyframes poke{20%{transform:scale(1.12,.86)}45%{transform:scale(.93,1.08)}70%{transform:scale(1.04,.97)}}
+.pet.five .pb{animation:five .8s ease-out}
+@keyframes five{25%{transform:rotate(-10deg) translateY(-9%)}45%{transform:rotate(-13deg) translateY(-12%)}55%{transform:rotate(-7deg) translateY(-9%)}}
+.pet.dizzy .hdw{animation:dizz 1.7s ease-in-out}
+@keyframes dizz{15%{transform:rotate(12deg)}35%{transform:rotate(-11deg)}55%{transform:rotate(8deg)}75%{transform:rotate(-6deg)}}
+.pet.yum .pb{animation:yum 1.5s ease-in-out}
+@keyframes yum{12%,36%,60%{transform:translateY(-13%) scale(.97,1.05)}24%,48%,72%{transform:translateY(0) scale(1.07,.93)}84%{transform:translateY(-5%)}}
+.snki .fvh{position:absolute;top:-7px;inset-inline-end:-5px;width:26px;height:26px}
+.fvn{display:flex;align-items:center;gap:8px;margin:12px 0 10px;padding:9px 12px;border-radius:16px;background:#fff0f5;font-weight:800;font-size:14px;line-height:1.5}
+.fvn svg{flex:none;width:28px;height:28px}
+.nwx{display:block!important}.nwx>span{position:relative;display:block;width:190px;height:210px;margin:0 auto;padding:62px 24px 0;border-radius:26px;overflow:hidden;background:linear-gradient(#7fa9d6,#bfe0ea 60%,#8fd87a 60.5%)}
+.nwx .rn{position:absolute;inset:-190px -22% -40px;background:var(--rain) 0 0/150px 170px;animation:rnf .62s linear infinite}.nwx .pet{position:relative;width:100%}.nwx .umb{left:50%;width:150px;margin-left:-75px;bottom:92px}.nwx>span{padding-top:78px}.nwx .pet{width:86%;margin:0 7%}
+@media (prefers-reduced-motion:reduce){.nwx .rn{display:none}.wxl :is(.rn,.lf,.gs,.sht,.flk,.dt,.rp){display:none}.wxl *,.wplm::before,.umb,.petbtn .pet *{animation:none!important}.wxl .bow{opacity:.8}}
+/*wx>*/
 </style>
 <div class="ov splash sky-bg" id="splash" role="dialog" aria-label="ترحيب"><div class="spin"><div class="spch" id="spch"></div><small id="sgreet"></small><h1 id="sname"></h1><p id="sline"></p></div></div>
 
@@ -2331,7 +2419,7 @@ const toolI=k=>svgW(k==='shoes'?'-6 0 54 50':'0 0 48 50',TOOLART[k]());
 /* ---------- the map ---------- */
 const boatS=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,Ln('M0 0V-54','#7a4a26',4)+V('M3 -54C26 -40 30 -20 28 -8H3Z','#fffaf0',1.700)+V('M-3 -46C-18 -34 -22 -20 -20 -8H-3Z','#e2445c',1.600)+V('M-40 -4C-20 2 20 2 44 -8C40 14 28 20 0 20C-26 20 -36 12 -40 -4Z','#b9713a',2)+Ln('M-34 6Q0 14 36 4','#ffd86a',2.400));
 const tentS=(x,y,s,a,b)=>G(`translate(${x} ${y}) scale(${s})`,V('M-44 0V-34H44V0Z','#f5dcae',1.800)+P('M-34 0V-26H34V0Z','#8a5230')+V('M-34 -4H34V-14H-34Z','#d99a4e',1.500)+[[-24,'#ef4138'],[-10,'#ffc93c'],[4,'#5bbf4c'],[18,'#ff8a2c']].map(([q,c])=>V(cloudP(q+3,-16,6,4,5),c,1)).join('')+[0,1,2,3,4,5].map(i=>V(`M${-52+i*17.300} -30L${-44+i*14.700} -54H${-29.300+i*14.700}L${-34.700+i*17.300} -30Q${-43.300+i*17.300} -20 ${-52+i*17.300} -30Z`,i%2?a:b,1.400)).join(''));
-function worldPaint(ph){
+function worldPaint(ph,bare){
  const s=SKY[ph],t=TINT[ph],nt=ph==='night'||ph==='mourn',rnd=(i,m)=>((i*7919+13)%997)/997*m;
  const path='M200 700C200 640 120 640 112 580C104 520 230 530 268 480C306 424 214 398 150 372C86 344 96 280 160 262C230 242 300 250 300 196';
  return `<defs>${lin('w1',['#5fd3e6','#1f9fc6'])}${lin('w2',['#9be07c','#57b965'])}${lin('sk',s)}${t?`<filter id="tn" color-interpolation-filters="sRGB"><feColorMatrix values="${t}"/></filter>`:''}</defs>
@@ -2342,7 +2430,7 @@ function worldPaint(ph){
  ${P('M66 192C110 142 244 134 318 158C374 180 362 246 348 312C372 380 364 462 336 518C364 598 362 682 312 714C268 732 124 732 86 714C36 684 40 616 62 562C34 488 40 420 64 360C40 304 40 232 66 192Z','url(#w2)')}
  ${P('M420 308C340 306 300 328 258 326C232 342 254 366 286 364C324 362 360 376 420 372Z','url(#w1)','stroke="#ffe6a8" stroke-width="5"')}
  ${Ln(path,'#c98f4e',24)}${Ln(path,'#f7dca4',18)}${Ln(path,'#fff3d2',3,'stroke-dasharray="2 14" opacity=".9"')}
- ${[[60,300,.4],[366,196,.42],[336,560,.5],[62,640,.5],[224,176,.4],[352,440,.4],[366,650,.42]].map(q=>palmS(...q)).join('')}
+ ${bare?'':PLMW.map(q=>palmS(...q)).join('')}
  ${[[96,430,'#ff7fae'],[126,440,'#ffd84d'],[230,590,'#fff'],[250,610,'#ff7fae'],[300,380,'#ffd84d'],[200,330,'#fff'],[84,250,'#ff7fae'],[290,680,'#fff'],[150,690,'#ffd84d']].map(([x,y,c])=>mini(x,y,c,.9)).join('')}
  ${houseS(200,684,1.350,nt)}
  ${G('translate(102 526) scale(1.350)',P('M-52 26L-30 -18H40L56 26Z','#96633a','stroke="#5f3620" stroke-width="2" stroke-linejoin="round"')+Ln('M-40 14H50M-34 0H46','#6b3f22',3)+[[-26,-4],[-6,-4],[14,-4],[34,-4],[-32,18],[-10,18],[14,18],[38,18]].map(([x,y],i)=>G(`translate(${x-10} ${y-16}) scale(.42)`,CROPART[['carrot','tomato','corn','pumpkin'][i%4]]())).join(''))}
@@ -2354,10 +2442,11 @@ function worldPaint(ph){
 }
 /* resting eyes, for animals that are part of a painted picture */
 const petEyes=k=>{const g=PGEO[k];return P(El(100-g.ex,g.ey,g.er*.8)+El(100+g.ex,g.ey,g.er*.8),'#2b1636')+P(El(97-g.ex,g.ey-3,3)+El(97+g.ex,g.ey-3,3),'#fff')+Ln(`M90 ${g.my}q10 9 20 0`,'#3a1a3c',3.600)};
+function worldPaintB(ph){return worldPaint(ph,1)}
 function farmPaint(ph){
  const t=TINT[ph],nt=ph==='night'||ph==='mourn';
  return `<defs>${lin('sk',SKY[ph])}${lin('f1',['#b7ea8f','#6cc65a'])}${t?`<filter id="tn" color-interpolation-filters="sRGB"><feColorMatrix values="${t}"/></filter>`:''}</defs><rect width="400" height="700" fill="url(#sk)"/>${nt?P('M66 44A26 26 0 1 0 82 84A21 21 0 1 1 66 44Z','#fff3c9'):P(El(62,70,64),'url(#aGlow)')+P(El(62,70,24),'#ffe05c')+cloudS(190,64,.5,.9)}
- <g ${t?'filter="url(#tn)"':''}><path d="M0 176C80 140 160 150 220 162C290 142 350 146 400 158V700H0Z" fill="#8fd6a0"/>${palmS(30,196,.6)}${palmS(372,190,.66,-1)}${palmS(340,186,.42)}
+ <g ${t?'filter="url(#tn)"':''}><path d="M0 176C80 140 160 150 220 162C290 142 350 146 400 158V700H0Z" fill="#8fd6a0"/>
  ${G('translate(250 196)',V('M-46 0V-46H46V0Z','#d9553f',2)+V('M-58 -42L-36 -74H36L58 -42Z','#8a3a30',2)+P('M-16 0V-30H16V0Z','#fff3d8','stroke="#8a3a30" stroke-width="2"')+Ln('M-16 0L16 -30M16 0L-16 -30','#8a3a30',2)+P(starP(0,-56,9,4.500,8),'#ffd86a'))}
  <path d="M0 200C100 186 300 186 400 200V700H0Z" fill="url(#f1)"/>
  ${Ln('M-5 214H405M-5 226H405','#fffaf0',5)}${Array.from({length:11},(_,i)=>V(Rr(4+i*39,204,9,34,3),'#fffaf0',1.400)).join('')}
@@ -2434,7 +2523,7 @@ const SFX={
 };
 /*<snd-js*/
 /* ---------- recorded sounds (all free licensed, see SOUND-CREDITS.md). The tones above stay as a spare until the files are in ---------- */
-const FXI={"wood1":[0,1253,0.11],"wood2":[1253,1880,0.2],"wood3":[3133,2089,0.2],"thud":[5222,1880,0.19],"close":[7102,1880,0.17],"click":[8982,1671,0.16],"bead1":[10653,1462,0.13],"bead2":[12115,1253,0.09],"bead3":[13368,1462,0.14],"drop1":[14830,3552,0.38],"drop2":[18382,1462,0.12],"drop3":[19844,3552,0.39],"plop":[23396,1462,0.13],"pop":[24858,1462,0.12],"mpop":[26320,2298,0.22],"bell":[28618,10657,1.28],"tri":[39275,14837,1.8],"hb":[54112,8359,0.99],"coin1":[62471,3134,0.33],"coin2":[65605,3970,0.45],"coins":[69575,2716,0.29],"purse":[72291,9613,1.15],"swish1":[81904,3343,0.36],"swish2":[85247,2089,0.2],"page1":[87336,3343,0.36],"page2":[90679,5642,0.64],"stick":[96321,3761,0.41],"card":[100082,2089,0.2],"spring":[102171,4806,0.56],"dig1":[106977,4597,0.52],"dig2":[111574,4388,0.49],"pull":[115962,2507,0.26],"leaf":[118469,1671,0.15],"step1":[120140,1462,0.13],"step2":[121602,1253,0.11],"pour":[122855,13165,1.6],"splash1":[136020,4806,0.56],"splash2":[140826,4597,0.53],"bub":[145423,4597,0.53],"bub2":[150020,4388,0.49],"door":[154408,5015,0.57],"latch":[159423,1462,0.14],"boxopen":[160885,2716,0.3],"creak":[163601,4597,0.53],"rattle":[168198,2925,0.31],"eat1":[171123,4179,0.47],"eat2":[175302,2716,0.29],"cloth":[178018,3761,0.41]},PVI={"cat1":[0,7680,1.05],"cat2":[7680,5851,0.78],"cat3":[13531,7680,1.05],"cat4":[21211,7314,1.0],"horse1":[28525,14080,1.97],"horse2":[42605,6582,0.9],"lamb1":[49187,9142,1.25],"lamb2":[58329,3840,0.5],"dove1":[62169,14262,1.97],"dove2":[76431,12251,1.7],"lion1":[88682,14445,2.0],"lion2":[103127,11520,1.6],"bear1":[114647,7680,1.05],"bear2":[122327,6034,0.8],"fox1":[128361,6582,0.88],"fox2":[134943,6400,0.85],"hog1":[141343,8045,1.1],"falcon1":[149388,9508,1.3],"falcon2":[158896,8045,1.1],"cute1":[166941,3474,0.45],"cute2":[170415,4388,0.56],"cute3":[174803,2925,0.37]},AMBI={"sea":16.8,"birds":18.8,"night":10.5};
+const FXI={"wood1":[0,1253,0.11],"wood2":[1253,1880,0.2],"wood3":[3133,2089,0.2],"thud":[5222,1880,0.19],"close":[7102,1880,0.17],"click":[8982,1671,0.16],"bead1":[10653,1462,0.13],"bead2":[12115,1253,0.09],"bead3":[13368,1462,0.14],"drop1":[14830,3552,0.38],"drop2":[18382,1462,0.12],"drop3":[19844,3552,0.39],"plop":[23396,1462,0.13],"pop":[24858,1462,0.12],"mpop":[26320,2298,0.22],"bell":[28618,10657,1.28],"tri":[39275,14837,1.8],"hb":[54112,8359,0.99],"coin1":[62471,3134,0.33],"coin2":[65605,3970,0.45],"coins":[69575,2716,0.29],"purse":[72291,9613,1.15],"swish1":[81904,3343,0.36],"swish2":[85247,2089,0.2],"page1":[87336,3343,0.36],"page2":[90679,5642,0.64],"stick":[96321,3761,0.41],"card":[100082,2089,0.2],"spring":[102171,4806,0.56],"dig1":[106977,4597,0.52],"dig2":[111574,4388,0.49],"pull":[115962,2507,0.26],"leaf":[118469,1671,0.15],"step1":[120140,1462,0.13],"step2":[121602,1253,0.11],"pour":[122855,13165,1.6],"splash1":[136020,4806,0.56],"splash2":[140826,4597,0.53],"bub":[145423,4597,0.53],"bub2":[150020,4388,0.49],"door":[154408,5015,0.57],"latch":[159423,1462,0.14],"boxopen":[160885,2716,0.3],"creak":[163601,4597,0.53],"rattle":[168198,2925,0.31],"eat1":[171123,4179,0.47],"eat2":[175302,2716,0.29],"cloth":[178018,3761,0.41]},PVI={"cat1":[0,7680,1.05],"cat2":[7680,5851,0.78],"cat3":[13531,7680,1.05],"cat4":[21211,7314,1.0],"horse1":[28525,14080,1.97],"horse2":[42605,6582,0.9],"lamb1":[49187,9142,1.25],"lamb2":[58329,3840,0.5],"dove1":[62169,14262,1.97],"dove2":[76431,12251,1.7],"lion1":[88682,14445,2.0],"lion2":[103127,11520,1.6],"bear1":[114647,7680,1.05],"bear2":[122327,6034,0.8],"fox1":[128361,6582,0.88],"fox2":[134943,6400,0.85],"hog1":[141343,8045,1.1],"falcon1":[149388,9508,1.3],"falcon2":[158896,8045,1.1],"cute1":[166941,3474,0.45],"cute2":[170415,4388,0.56],"cute3":[174803,2925,0.37]},AMBI={"sea":16.8,"birds":18.8,"night":10.5,"rain":10,"wind":6.6};
 const SBK={fx:{i:FXI},pv:{i:PVI}},SBUF={};let SOUT=null;
 function sout(c){if(!SOUT){const k=c.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=4;SOUT=c.createGain();SOUT.gain.value=.9;SOUT.connect(k).connect(c.destination)}return SOUT}
 const sdec=(c,b)=>new Promise((ok,no)=>{const p=c.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(no)});
@@ -2516,18 +2605,20 @@ let amb={k:'',s:null,g:null,b:{}};
 function ambWant(){
  if(!sndOn()||document.hidden||!S.a||!S.p[S.a]||suPlaying()||document.querySelector('#vpsh.on,#pg.on,#splash.on'))return '';
  const n=isNightSky(),w=$('world').classList.contains('on')?wAt:'';
- if(w)return w==='sea'?'sea':w==='map'?(n?'night':'shore'):n?'night':w==='badges'?'':w==='market'?'birds:.5':'birds';
- if(cur==='garden')return n?'night:.6':'birds:.7';
- if(cur==='pet'&&petRoom==='home')return n?'night:.35':'birds:.3';
+ const k=wx().k,rain=(b,v)=>k==='rain'?[...b.split('+').filter(x=>/^sea/.test(x)),'rain:'+v].join('+'):k==='wind'&&v>.3?[b,'wind:'+v*.8].filter(Boolean).join('+'):b;
+ if(w)return w==='badges'?'':rain(w==='sea'?'sea':w==='map'?(n?'night':'sea:.35+birds:.6'):n?'night':w==='market'?'birds:.5':'birds',.8);
+ if(cur==='garden')return rain(n?'night:.6':'birds:.7',.6);
+ if(cur==='home')return rain('',.45);
+ if(cur==='pet'&&petRoom==='home')return rain(n?'night:.35':'birds:.3',.25);
  return ''}
 const suPlaying=()=>{try{return !!(suA&&!suA.paused)}catch(e){return false}};
 const isNightSky=()=>{try{const p=skyPhase();if(p!=='mourn')return p==='night'}catch(e){}const h=new Date().getHours();return h>=19||h<5};
-const AMV={sea:.9,birds:.75,night:.45};
+const AMV={sea:.9,birds:.75,night:.45,rain:.8,wind:.7};
 async function ambSet(w){
  if(w===amb.k)return;amb.k=w;const c=ctx0();if(!c)return;
  if(amb.g){const g=amb.g,t=c.currentTime,ss=amb.s;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.1);setTimeout(()=>ss.forEach(s=>{try{s.stop()}catch(e){}g.disconnect()}),1300);amb.g=amb.s=null}
  if(!w)return;const g=c.createGain(),ss=[];
- for(const p of (w==='shore'?['sea:.35','birds:.6']:[w])){
+ for(const p of w.split('+')){
   const [n,m]=p.split(':');let b=amb.b[n];
   if(!b){try{const r=await fetch('snd/'+n+'.mp3');if(!r.ok)throw 0;b=await sdec(c,await r.arrayBuffer())}catch(e){continue}amb.b[n]=b}
   if(amb.k!==w)return;
@@ -2765,7 +2856,7 @@ function petMsg(pt){
  if(s.f<30)return 'جوعان! واجباتك تجيب لي أكل';
  if(s.c<30)return 'أبي أتسبّح! مهمة البيت تجيب صابون';
  if(s.p<30)return 'طفشان… لحظة أهل البيت تجيب لي لعبة';
- const H=['أحبك يا '+nm+'!','يومك حلو؟','شكرًا إنك تهتم فيني','خلّصت مهامك؟ شاطر!','هلا والله!'];
+ const H=['أحبك يا '+nm+'!','يومك حلو؟','شكرًا إنك تهتم فيني','خلّصت مهامك؟ شاطر!','هلا والله!',favOn(pt)?'أحب ال'+foodN(FAV[pt.k])+' أكثر شي!':'تعرف أكلي المفضل؟ اللغز في المطبخ'];
  return H[petMsgI++%H.length];
 }
 function petView(quiet){
@@ -3265,14 +3356,19 @@ setInterval(()=>{if(cur!=='pet'||!S.a||!S.p[S.a]||!prof().pet||petBusy||isNight(
 function petHearts(n){for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('i');h.className='heart';h.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#ff4f8f"/></svg>';h.style.left=(petX-8+Math.random()*16)+'%';$('room').appendChild(h);setTimeout(()=>h.remove(),1000)},i*140)}
 function petNotes(){for(let i=0;i<5;i++)setTimeout(()=>{const h=document.createElement('i');h.className='heart note';h.textContent=['♪','♫'][i%2];h.style.left=(petX-10+Math.random()*20)+'%';$('room').appendChild(h);setTimeout(()=>h.remove(),1000)},i*160)}
 const pb0=$('petbtn');
-pb0.addEventListener('pointerdown',e=>{pDown={x:e.clientX,y:e.clientY};pMoved=0;strokeD=0;clearTimeout(pLong);pLong=setTimeout(()=>{if(pMoved<12&&!isNight(new Date())){pDown=null;petBusy=1;petAnim('tickle',900);pv('d');vib([20,40,20,40,20]);petSay('هههه! خلاص خلاص، تغدغدني!');setTimeout(()=>petBusy=0,1000)}},650)});
-pb0.addEventListener('pointermove',e=>{if(!pDown)return;const d=Math.hypot(e.clientX-pDown.x,e.clientY-pDown.y);pMoved=Math.max(pMoved,d);strokeD+=d;pDown={x:e.clientX,y:e.clientY};
- if(strokeD>140&&Date.now()-strokeT>1400&&!isNight(new Date())){strokeT=Date.now();strokeD=0;clearTimeout(pLong);pv('p');vib([12,60,12,60,12,60,12]);petHearts(3);const s=$('petbtn').querySelector('.pet');s.classList.add('happy');setTimeout(()=>petView(true),1200);petSay('ممم… حيل حلو المسح!');const pt=prof().pet;if(pt&&Date.now()-petLast>4000){petLast=Date.now();pt.s.p=Math.min(100,pt.s.p+1);save()}}});
-['pointerup','pointercancel','pointerleave'].forEach(t=>pb0.addEventListener(t,()=>{clearTimeout(pLong);pDown=null}));
+pb0.addEventListener('pointerdown',e=>{pDown={x:e.clientX,y:e.clientY,id:e.pointerId};pMoved=0;strokeD=0;clearTimeout(pLong);pLong=setTimeout(liftPet,420)});
+pb0.addEventListener('pointermove',e=>{if(carry){carryTo(e.clientX,e.clientY);return}if(!pDown)return;const d=Math.hypot(e.clientX-pDown.x,e.clientY-pDown.y);pMoved=Math.max(pMoved,d);strokeD+=d;pDown={x:e.clientX,y:e.clientY,id:e.pointerId};if(pMoved>=12)clearTimeout(pLong);
+ if(strokeD>140&&Date.now()-strokeT>1400&&!petAsleep()){strokeT=Date.now();strokeD=0;petJoy();
+  if(petZone(e.clientY)==='head'){pv('p');vib([12,60,12,60,12,60,12]);petHearts(3);petAnim('pur',1500);petSay(pickOf(['ممم… حيل حلو المسح!','كمّل، كمّل… راسي يحب المسح']))}
+  else{pv('d');vib([20,40,20,40,20]);petAnim('tickle',900);petSay(pickOf(['هههه! خلاص خلاص، تغدغدني!','هههه! بطني! لاااا']))}}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>pb0.addEventListener(t,()=>{if(carry&&t==='pointerleave')return;clearTimeout(pLong);pDown=null;dropPet()}));
 pb0.addEventListener('click',e=>{
  if(pMoved>14){e.stopImmediatePropagation();return}
- const t=Date.now();if(t-pLast<320&&!isNight(new Date())){e.stopImmediatePropagation();pLast=0;petBusy=1;petAnim('dance',1400);pv('d');play('walk');petNotes();petSay('شوف رقصتي!');setTimeout(()=>petBusy=0,1500);return}
- pLast=t;
+ if(petAsleep())return;
+ const t=Date.now();if(t-pLast<320){e.stopImmediatePropagation();pLast=0;petBusy=1;petAnim('dance',1400);pv('d');play('walk');petNotes();petSay('شوف رقصتي!');setTimeout(()=>petBusy=0,1500);return}
+ pLast=t;const pt=prof().pet,z=pt&&e.clientY?petZone(e.clientY):'head';
+ if(z!=='head'&&!pt.sick&&Math.min(pt.s.f,pt.s.w,pt.s.c,pt.s.p)>=30){e.stopImmediatePropagation();petJoy();vib(10);
+  if(z==='belly'){petAnim('poke',550);pv('h');petSay(pickOf(['هههه! هذا بطني!','بووو! بطني منفوخ','لا تدغدغ بطني!']))}else{petAnim('five',800);play('slap');pv('h');petHearts(1);petSay(pickOf(['كفّك! تششش!','عطني كفّك يا بطل!']))}}
 },true);
 function petBall(){
  const r=$('room'),b=document.createElement('div');b.className='ballfx';b.innerHTML=decoSVG('f4');const to=petX>50?22:78;
@@ -3281,6 +3377,7 @@ function petBall(){
 }
 /* ---------- the pet visits the home screen ---------- */
 let homeX=70,homeDir=-1;
+let homeRun=0;
 function petHome(){
  const e=$('peth'),pr=prof(),pt=pr&&pr.pet;
  if(!pt){e.hidden=true;return}
@@ -3289,7 +3386,7 @@ function petHome(){
  const s=e.querySelector('.pet');s.setAttribute('class','pet pk-'+pt.k+' '+(isNight(new Date())?'sleep':MOURN?'':'happy'));
  e.style.setProperty('--hx',homeX+'%');
 }
-setInterval(()=>{const e=$('peth');if(cur!=='home'||!e||e.hidden||document.hidden||isNight(new Date()))return;if(Math.random()<.6){const nx=58+Math.random()*26;homeDir=nx<homeX?-1:1;homeX=nx;e.style.setProperty('--hx',homeX+'%');e.style.setProperty('--hf',homeDir<0?-1:1);e.classList.add('walking');setTimeout(()=>e.classList.remove('walking'),2200)}},5000);
+setInterval(()=>{const e=$('peth');if(cur!=='home'||!e||e.hidden||homeRun||document.hidden||isNight(new Date()))return;if(Math.random()<.6){const nx=58+Math.random()*26;homeDir=nx<homeX?-1:1;homeX=nx;e.style.setProperty('--hx',homeX+'%');e.style.setProperty('--hf',homeDir<0?-1:1);e.classList.add('walking');setTimeout(()=>e.classList.remove('walking'),2200)}},5000);
 $('peth').addEventListener('click',e=>{
  if(!e.target.closest('.phbtn'))return;const pt=prof().pet,s=$('peth').querySelector('.pet');
  if(isNight(new Date())){$('phb').textContent='ششش… نايم';pv('z')}else{s.classList.remove('hop');void s.getBBox();s.classList.add('hop');setTimeout(()=>s.classList.remove('hop'),600);pv('h');vib(8);
@@ -3668,7 +3765,7 @@ $('rtray').addEventListener('click',e=>{
  if(isNight(new Date())||napOn){petSay(slp('ششش… نايم'));return}
  if(pt.s.f>=95){play('tap');petSay('شبعان والحمد لله!');return}
  pr.snk[k]--;for(const n in s[2])pt.s[n]=Math.min(100,pt.s[n]+s[2][n]);petCare(pt);save();
- petFx('f');play('pop');setTimeout(()=>{petAnim('eat',1100);play('munch');setTimeout(()=>pv('h'),900)},450);petView(true);rTray();petSay('بسم الله… الحمد لله! '+s[0]+' لذيذ');
+ petFx('f');play('pop');setTimeout(()=>{petAnim('eat',1100);play('munch');setTimeout(()=>pv('h'),900)},450);petView(true);rTray();petSay('بسم الله… الحمد لله! '+s[0]+' لذيذ');fed('s:'+k);
 });
 /* mini-games */
 function gmReward(n){const pr=prof(),cd=coinDay(),got=Math.max(0,Math.min(n,COINCAP-cd.n));cd.n+=got;pr.co=(pr.co||0)+got;const pt=pr.pet;pt.s.p=Math.min(100,pt.s.p+12);pt.s.e=Math.max(0,(pt.s.e||0)-8);save();coinChips();return got}
@@ -3885,7 +3982,7 @@ const wTip=()=>{const l=lvl();if(wNight())return slp('ششش… نايم. باج
 const WV={
  map(){const g=gw(),r=ripeN(),f=orders().filter(canFill).length,gift=g.gift!==TODAY,b=BADGES.filter(x=>x[3]()>=x[2]&&!(g.bs||{})[x[0]]).length;
   const pin=(at,x,y,n,q=0)=>`<button class="wpin" type="button" data-go2="${at}" style="left:${x}%;top:${y}%">${q?`<em>${ar(q)}</em>`:''}<b>${n}</b></button>`;
-  return `<div class="wmap" style="background-image:${paint(worldPaint,400,760)}">${pin('badges',37.5,33.500,'أوسمتي',b)}${pin('oasis',77,37,'واحة الحيوانات')}${pin('sea',84,50.500,'البحر')}${pin('play',29,50.500,'ساحة الألعاب')}${pin('market',73,65,'السوق',f)}${pin('farm',26,76.500,'المزرعة',r)}${pin('home',49,92.500,'البيت')}
+  return `<div class="wmap" style="background-image:${paint(worldPaintB,400,760)}">${pin('badges',37.5,33.500,'أوسمتي',b)}${pin('oasis',77,37,'واحة الحيوانات')}${pin('sea',84,50.500,'البحر')}${pin('play',29,50.500,'ساحة الألعاب')}${pin('market',73,65,'السوق',f)}${pin('farm',26,76.500,'المزرعة',r)}${pin('home',49,92.500,'البيت')}
   ${gift?`<button class="wgift" type="button" data-gift aria-label="صندوق هدية اليوم">${chestS()}</button>`:''}<div class="wme"><span class="wtip">${wTip()}</span><span class="wav">${wAv()}</span><span class="wpt">${wPet()}</span></div></div>`},
  farm(){return `<div class="wfarm" style="background-image:${paint(farmPaint,400,700)}"><div class="folk"><span>${avatarSVG(FOLK[0].a)}</span><p id="ftip">${farmTip()}</p><i class="fpet">${wPet()}</i></div><div class="plots" id="plots">${plotsH()}</div></div><div class="wtray"><p class="lab">اختر البذور، بعدين اضغط على حوض فاضي</p><div class="seeds" id="seeds">${seedsH()}</div><p class="lab">سلتي</p><div class="bagr" id="bagr">${bagH()}</div></div>`},
  sea(){const g=gw(),n=Object.keys(FISH).filter(k=>g.fs[k]).length;return `<div class="wsea" id="wsea" style="background-image:${paint(seaPaint,400,600).replace(/svg(%20| )/,'svg$1preserveAspectRatio=%22none%22$1')}"><div class="boat">${svgW('0 0 200 80',V('M8 22C50 34 150 34 192 16C186 56 160 72 100 72C44 72 18 60 8 22Z','#b9713a',2.400)+Ln('M16 38Q100 60 186 34','#ffd86a',4))}<span class="bav">${wAv()}</span><span class="bpt">${wPet()}</span></div><div class="shud" id="shud" hidden><span id="ssc"></span><span id="stm"></span></div><button class="btn chunk sgo" id="sgo" type="button" style="--c:#e2445c">ابدأ الصيد</button></div>
@@ -3921,7 +4018,7 @@ function buyTool(k){const g=gw(),t=TOOLS[k];if(g.tl[k]){play('tick');toast(t[2])
 let seedSel='carrot';
 const growth=p=>p.w?Math.min(1,(Date.now()-p.w)/((CROPS[p.k][1]*6e4)*(p.f||1))):0;
 const leftT=p=>{const m=Math.ceil(CROPS[p.k][1]*(p.f||1)*(1-growth(p)));return m>=60?ar(Math.floor(m/60))+' س'+(m%60?' '+ar(m%60)+' د':''):ar(m)+' د'};
-const farmTip=()=>{const g=gw();if(g.pl.some(p=>p&&growth(p)>=1))return 'ما شاء الله! الزرع استوى، احصده';if(g.pl.some(p=>p&&!p.w))return 'الزرع عطشان، اضغط عليه واسقه';if(g.pl.some(Boolean))return 'خلّه يكبر على راحته وارجع له بعدين. ما يخرب أبد';return 'هلا بالمزارع الصغير! اختر بذور وازرعها'};
+const farmTip=()=>{const g=gw();if(g.pl.some(p=>p&&growth(p)>=1))return 'ما شاء الله! الزرع استوى، احصده';if(wxIs('rain'))return 'مطر خير! ازرع، والمطر يسقي عنك';if(g.pl.some(p=>p&&!p.w))return 'الزرع عطشان، اضغط عليه واسقه';if(g.pl.some(Boolean))return 'خلّه يكبر على راحته وارجع له بعدين. ما يخرب أبد';return 'هلا بالمزارع الصغير! اختر بذور وازرعها'};
 const plotsH=()=>{const g=gw(),n=plotsN(lvl());return Array.from({length:9},(_,i)=>{if(i>=n){const l=[1,2,3,4,5,6,7,8,9,10].find(x=>plotsN(x)>i);return `<div class="plot lk">${plotSVG('',0,0)}<b>مستوى ${ar(l)}</b></div>`}const p=g.pl[i],r=p?growth(p):0;return `<button class="plot ${p&&r>=1?'ripe':''}" type="button" data-plot="${i}" aria-label="${p?CROPS[p.k][0]:'حوض فاضي'}">${plotSVG(p&&p.k,r,p&&p.w)}${p?(!p.w?`<i class="need1">${ICO.w}</i>`:r<1?`<b>${leftT(p)}</b>`:''):'<b class="pls">+</b>'}</button>`}).join('')};
 const seedsH=()=>Object.keys(CROPS).map(k=>{const c=CROPS[k],ok=lvl()>=c[4],m=c[1];return `<button class="seed ${ok?'':'lk'}" type="button" data-seed="${k}" aria-pressed="${seedSel===k}">${cropI(k)}<b>${c[0]}</b><small>${ok?(c[2]?COIN_I+ar(c[2]):'مجانًا'):'مستوى '+ar(c[4])}</small><small>${m>=60?ar(m/60)+' س':ar(m)+' د'}</small></button>`}).join('');
 const bagH=()=>{const b=gw().bag,k=Object.keys(b).filter(x=>b[x]>0);return k.length?k.map(x=>`<span>${itemI(x)}<b>${ar(b[x])}</b></span>`).join(''):'<p class="pt-note">فاضية. احصد أو صيد وتتعبى</p>'};
@@ -4098,7 +4195,7 @@ $('rtray').addEventListener('click',e=>{
  const g=e.target.closest('[data-gm]');if(g){e.stopImmediatePropagation();play('pop');startGame(g.dataset.gm);return}
  const b=e.target.closest('[data-fd]');if(!b)return;const pt=prof().pet,k=b.dataset.fd,g2=gw();
  if(wNight()||napOn){petSay(slp('ششش… نايم'));return}if(pt.s.f>=95){play('tap');petSay('شبعان والحمد لله!');return}
- g2.bag[k]--;pt.s.f=Math.min(100,pt.s.f+14);petCare(pt);save();petFx('f');play('pop');setTimeout(()=>{petAnim('eat',1100);play('munch');setTimeout(()=>pv('h'),900)},450);petView(true);rTray();petSay('بسم الله… '+itemN(k)+' من مزرعتنا، الحمد لله!');
+ g2.bag[k]--;pt.s.f=Math.min(100,pt.s.f+14);petCare(pt);save();petFx('f');play('pop');setTimeout(()=>{petAnim('eat',1100);play('munch');setTimeout(()=>pv('h'),900)},450);petView(true);rTray();petSay('بسم الله… '+itemN(k)+' من مزرعتنا، الحمد لله!');fed('f:'+k);
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wAt&&!document.querySelector('.ov.on:not(#world)'))$('wback').click()});
 $('wco').innerHTML=COIN_I+'<b></b>';
@@ -4921,7 +5018,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-23e',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-23f',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -4945,17 +5042,171 @@ try{if(WEB&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
 }).catch(()=>{})}catch(e){}
 /* keep every recording on the phone, so they play without internet */
-try{if(WEB&&'serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{for(const f of ['fx.bin','pv.bin','sea.mp3','birds.mp3','night.mp3'])if(!await caches.match('snd/'+f))await fetch('snd/'+f).then(r=>r.arrayBuffer()).catch(()=>{})},4000))}catch(e){}
+try{if(WEB&&'serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{for(const f of ['fx.bin','pv.bin','sea.mp3','birds.mp3','night.mp3','rain.mp3','wind.mp3'])if(!await caches.match('snd/'+f))await fetch('snd/'+f).then(r=>r.arrayBuffer()).catch(()=>{})},4000))}catch(e){}
+/*<wx-js*/
+/* ---------- weather of the garden. Worked out from the date alone: every phone sees the same sky, and it works offline ---------- */
+const WXP=['winter','winter','spring','spring','summer','summer','summer','summer','summer','autumn','autumn','winter'];
+/* chance of a rainy day, chance of a windy day */
+const WXC={winter:[.4,.2],spring:[.32,.22],summer:[.08,.24],autumn:[.26,.28]};
+/* rainy days have four showers: [earliest start, latest start, longest] in hours */
+const WXR=[[6.8,7.6,1.4],[11.3,12.3,1.5],[15.3,16.2,1.9],[19,19.7,1.3]];
+const wxHash=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return (h>>>0)/4294967296};
+let wxTry=null;/* tests set this to force a weather */
+function wx(){
+ const d=new Date(),s=WXP[d.getMonth()];if(MOURN)return {k:'clear',s};if(wxTry)return {k:wxTry,s};
+ const day=dkey(d),r=wxHash('sky414-'+day),[a,b]=WXC[s],h=nowH();
+ if(r>=a)return {k:r<a+b?'wind':'clear',s};
+ for(let i=0;i<4;i++){const [x,y,m]=WXR[i],q=x+wxHash(day+'s'+i)*(y-x),z=q+m*(.75+wxHash(day+'e'+i)*.25);
+  if(h>=q&&h<z)return {k:'rain',s};if(h>=z&&h<z+.8&&/day|gold/.test(skyPhase()))return {k:'bow',s}}
+ return {k:'cloud',s};
+}
+const wxIs=k=>wx().k===k;
+{const sp=(n,v)=>root.style.setProperty('--'+n,v);
+ sp('rain',svgURI(150,170,Ln('M14 6v17M52 40v22M96 14v15M128 66v20M30 96v18M76 88v24M112 128v16M10 138v20M58 140v12M140 20v12','#fff',2.200,'opacity=".9"')+Ln('M15 6v17M53 40v22M97 14v15M129 66v20M31 96v18M77 88v24M113 128v16M11 138v20','#5f9fe0',1,'opacity=".7"')));
+ sp('gcloud',svgURI(130,60,`<g style="filter:brightness(.8) saturate(.8)">${cloudS(66,38,.95)}</g>`));
+ sp('bow',svgURI(400,200,['#ff5f6d','#ff9d3c','#ffe04a','#5fce63','#3fa9ee','#8b6cf0'].map((c,i)=>`<path d="M${14+i*9} 200a${186-i*9} ${186-i*9} 0 0 1 ${372-i*18} 0" fill="none" stroke="${c}" stroke-width="9.500" opacity=".8"/>`).join('')));
+ sp('leaf',svgURI(24,24,V('M3 21C2 9 10 2 22 2C22 14 15 22 3 21Z','#7cc653',1.300)+Ln('M4 20L17 7','#3d7f35',1.300)));
+ sp('petal',svgURI(24,24,V('M12 2C22 8 22 18 12 22C2 18 2 8 12 2Z','#ffb0cf',1.300)));
+ sp('gust',svgURI(160,40,Ln('M4 14H112C130 14 130 2 120 3C114 4 115 10 119 10M24 24H142C158 24 156 38 147 36C142 35 143 30 147 30M2 33H78','#fff',2.600,'opacity=".9"')));
+ sp('star',svgURI(24,24,P(starP(12,12,11,2.400,4),'#fffbe0')));
+ sp('flock',svgURI(168,80,Ln([[84,14],[62,26],[106,26],[40,38],[128,38],[18,50],[150,50]].map(([x,y])=>`M${x-9} ${y-3}q5 -5 9 2q4 -7 9 -2`).join(''),'#3a4a6e',2.600)));}
+const UMB=svgW('0 0 120 118',Ln('M60 22V104C60 116 76 116 76 105','#7a4a26',5)+V('M6 62C8 26 32 8 60 8C88 8 112 26 114 62C105 53 94 53 87 62C79 52 68 52 60 62C52 52 41 52 33 62C26 53 15 53 6 62Z','#ff6fa0',2.400)+P('M33 62C34 34 46 14 60 8C74 14 86 34 87 62C79 52 68 52 60 62C52 52 41 52 33 62Z','#fff3d6','opacity=".92"')+Ln('M60 8V3','#7a4a26',5));
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+/* sky = how much of the picture is sky (percent) */
+function wxBack(sky){
+ const {k,s}=wx(),ph=skyPhase(),nt=ph==='night',day=ph==='day'||ph==='gold';if(ph==='mourn')return '';
+ return `<i class="sky" style="height:${sky}%">${nt&&k!=='rain'&&k!=='cloud'?many(12,i=>`<i class="st" style="left:${4+(i*29)%93}%;top:${6+(i*37)%82}%;animation-delay:${-i*.7}s;animation-duration:${2.6+i%4*.7}s"></i>`)+'<i class="sht" style="left:12%;top:14%"></i><i class="sht" style="left:46%;top:6%;animation-delay:-6.500s;animation-duration:19s"></i>':''}${k==='rain'||k==='cloud'?many(3,i=>`<i class="cl" style="width:${[46,38,52][i]}%;top:${[8,30,20][i]}%;left:${[-6,26,56][i]}%;animation-delay:${-i*9}s;${nt?'opacity:.3':''}"></i>`):''}${day&&k!=='rain'&&(s==='winter'||s==='autumn')?'<i class="flk" style="top:16%;animation-delay:-3s"></i>':''}</i>${k==='bow'&&day?`<i class="bow" style="width:88%;left:9%;bottom:${100-sky}%"></i>`:''}`;
+}
+function wxFront(home){
+ const {k,s}=wx(),ph=skyPhase(),h=nowH();if(ph==='mourn')return '';
+ if(k==='rain')return `<i class="dim"></i><i class="rn"></i><i class="rn b"></i>${many(9,i=>`<i class="rp" style="left:${6+(i*41)%90}%;top:${(home?76:34)+(i*17)%(home?20:62)}%;animation-delay:${-i*.37}s"></i>`)}`;
+ if(k==='wind')return many(6,i=>`<i class="lf" style="top:${12+(i*31)%70}%;animation-delay:${-i*.83}s;animation-duration:${4+i%3}s"></i>`)+many(3,i=>`<i class="gs" style="top:${14+i*24}%;animation-delay:${-i*1.6}s"></i>`);
+ return (k==='cloud'?'<i class="dim lt"></i>':'')
+  +(s==='spring'?many(5,i=>`<i class="lf pt slow" style="top:${10+(i*29)%66}%;animation-delay:${-i*3.1}s"></i>`):s==='autumn'?many(3,i=>`<i class="lf slow" style="top:${16+i*22}%;animation-delay:${-i*5}s"></i>`):'')
+  +(s==='winter'&&h>5.5&&h<9?'<i class="mst" style="top:52%"></i><i class="mst" style="top:62%;animation-delay:-11s"></i>':'')
+  +(s==='summer'&&home&&ph!=='night'?'<i class="dt" style="left:9%;top:39%;--h:170px"></i><i class="dt" style="left:14%;top:39%;--h:178px;animation-delay:-4s"></i>':'');
+}
+/* the sun goes down over the sea at the real maghrib */
+function seaSun(){
+ if(skyPhase()!=='gold'||wxIs('rain'))return '';let m=17.6;try{m=prToday().maghrib}catch(e){}
+ const q=Math.max(0,Math.min(1,1-(m-nowH())/1.1));return `<i class="sky" style="height:22%"><i class="ssun" style="left:34%;top:${30+q*72}%"></i></i><i class="glt" style="left:34%;top:23%"></i>`;
+}
+const PLMW=[[60,300,.4],[366,196,.42],[336,560,.5],[62,640,.5],[224,176,.4],[352,440,.4],[366,650,.42]],PLMF=[[30,196,.6],[372,190,.66,-1],[340,186,.42]];
+const palmsH=(L,H)=>L.map(([x,y,s,f=1],i)=>`<i class="wplm" style="left:${((x-(f>0?80:90)*s)/4).toFixed(2)}%;top:${((y-232*s)/H*100).toFixed(2)}%;width:${(170*s/4).toFixed(2)}%;--f:${f};--dl:${-i*1.3}s"></i>`).join('');
+let wxKey='';
+function wxHome(){
+ const key=JSON.stringify(wx())+skyPhase()+(nowH()<9);root.dataset.wx=wx().k;
+ if(key!==wxKey){wxKey=key;
+  let b=$('wxb'),f=$('wxf');if(!b){$('hbg').insertAdjacentHTML('afterend','<div class="wxl" id="wxb" aria-hidden="true"></div>');$('scene').insertAdjacentHTML('afterend','<div class="wxl" id="wxf" aria-hidden="true"></div>');b=$('wxb');f=$('wxf')}
+  b.innerHTML=wxBack(58);f.innerHTML=wxFront(1);if(wAt)wxWorld()}
+ const e=$('peth');if(e){const u=e.querySelector('.umb'),on=wxIs('rain')&&!e.hidden&&!isNight(new Date());if(on&&!u)e.querySelector('.phbtn').insertAdjacentHTML('afterbegin',`<span class="umb">${UMB}</span>`);else if(!on&&u)u.remove()}
+}
+function wxWorld(){
+ const w=$('wbody');w.querySelectorAll('.wxl,.wxp,.wpt .umb').forEach(x=>x.remove());
+ const box=w.querySelector('.wmap,.wfarm,.wsea');if(!box)return;const at=wAt,sky={map:15,farm:24,sea:22}[at];
+ box.insertAdjacentHTML('afterbegin',(at==='map'?palmsH(PLMW,760):at==='farm'?`<div class="wxp">${palmsH(PLMF,700)}</div>`:'')+`<div class="wxl" aria-hidden="true">${wxBack(sky)}${at==='sea'?seaSun():''}${wxFront(0)}</div>`);
+ if(wxIs('rain')&&!wNight()){const p=w.querySelector('.wpt');if(p)p.insertAdjacentHTML('afterbegin',`<span class="umb">${UMB}</span>`)}
+ if(at==='farm'||at==='map')setTimeout(wxWater,900);
+}
+/* rain waters every dry bed by itself */
+function wxWater(){
+ const p=S.a&&S.p[S.a];if(!p||!p.g||!wxIs('rain'))return;const g=p.g;let n=0;
+ (g.pl||[]).forEach(q=>{if(q&&!q.w){q.w=Date.now();if(g.tl.can)q.f=.75;n++}});if(!n)return;save();
+ if(wAt==='farm'){document.querySelectorAll('#plots .plot').forEach(b=>{if(b.querySelector('.need1'))b.classList.add('wtr')});play('pour');toast('المطر سقى زرعك، الحمد لله!');setTimeout(farmDraw,900)}
+}
+const _worldX=world;world=function(at){_worldX(at);wxWorld()};
+const _plotTapX=plotTap;plotTap=function(i,b){const e=!gw().pl[i];_plotTapX(i,b);if(e&&wxIs('rain'))setTimeout(wxWater,1300)};
+const _petHomeX=petHome;petHome=function(){_petHomeX();wxHome()};
+setInterval(()=>{if(document.hidden||!S.a||!S.p[S.a])return;wxHome();wxWater()},30000);
+/* ---------- the pet runs to the child ---------- */
+let seenT=0,roomT=0;
+const pickOf=L=>L[Math.floor(Math.random()*L.length)];
+function helloLine(gap){
+ const p=prof(),pt=p.pet,n=p.name,h=new Date().getHours(),k=wx().k;
+ if(pt.sick||Math.min(pt.s.f,pt.s.w)<25)return pt.s.w<pt.s.f?'جيت! أنا عطشان مرة':'جيت! أنا جوعان مرة';
+ if(gap>20*36e5)return pickOf(['وينك يا '+n+'؟ اشتقت لك!','وأخيرًا جيت! اشتقت لك']);
+ if(k==='rain')return 'مطر يا '+n+'! شفت مظلتي؟';if(k==='bow')return 'شوف قوس الألوان فوق!';if(k==='wind')return 'هوا قوي اليوم! ووووش';
+ if(pt.lf&&pt.lf[1]!==TODAY&&Math.random()<.5&&foodN(pt.lf[0]))return 'لسا أتذكر ال'+foodN(pt.lf[0])+' اللي عطيتني!';
+ return pickOf(h<11?['صباح الخير يا '+n+'!','صباح النور يا '+n+'!']:['هلا يا '+n+'! كنت أنتظرك','جيت! جيت! هلا '+n]);
+}
+function petGreet(){
+ const e=$('peth'),p=S.a&&S.p[S.a],pt=p&&p.pet;if(!pt||MOURN||cur!=='home'||e.hidden||document.hidden||isNight(new Date())||document.querySelector('.ov.on'))return;
+ const gap=Date.now()-(pt.ls||Date.now());pt.ls=Date.now();save();const line=helloLine(gap),b=$('phb');
+ const say=()=>{b.textContent=line;b.classList.add('on');clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove('on'),3400)};
+ if(RM){say();return}
+ homeRun=1;e.style.transition='none';e.style.setProperty('--hx','114%');e.style.setProperty('--hf',-1);void e.offsetWidth;
+ e.style.transition='left 1.25s cubic-bezier(.3,.1,.4,1)';e.classList.add('run');e.style.setProperty('--hx','56%');play('walk');
+ setTimeout(()=>{e.classList.remove('run');e.classList.add('near');homeX=56;const s=e.querySelector('.pet');s.classList.add('joy');pv('d');vib([15,40,15]);say();homeHearts(5);setTimeout(()=>s.classList.remove('joy'),1500)},1250);
+ setTimeout(()=>{e.classList.remove('near');e.style.transition='';homeX=72;e.style.setProperty('--hx','72%');e.style.setProperty('--hf',1);e.classList.add('walking');setTimeout(()=>{e.classList.remove('walking');homeRun=0},2200)},4700);
+}
+function homeHearts(n){const e=$('peth');for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('i');h.className='heart';h.innerHTML=HEART;h.style.cssText=`left:${10+Math.random()*70}%;bottom:90%`;e.appendChild(h);setTimeout(()=>h.remove(),1000)},i*130)}
+const greetSoon=ms=>setTimeout(()=>{if($('splash').classList.contains('on')||document.querySelector('.ov.on')){greetSoon.n=(greetSoon.n||0)+1;if(greetSoon.n<40)greetSoon(700)}else petGreet()},ms);
+let awayT=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){awayT=Date.now();return}if(S.a&&S.p[S.a]&&Date.now()-awayT>3e5){greetSoon.n=0;roomT=0;wxHome();greetSoon(500)}});
+const _showX=show;show=function(v){_showX(v);if(v==='pet')roomRun()};
+function roomRun(){
+ const pt=S.a&&S.p[S.a]&&prof().pet,pb=$('petbtn');if(!pt||RM||MOURN||petBusy||napOn||isNight(new Date())||Date.now()-roomT<6e5)return;roomT=Date.now();
+ petBusy=1;pb.style.transitionDuration='0ms';pb.style.setProperty('--px','-30%');pb.style.setProperty('--flip',1);void pb.offsetWidth;petX=0;
+ petWalkTo(50,1000);pb.classList.add('run');play('walk');
+ setTimeout(()=>{pb.classList.remove('run');pb.style.transitionDuration='350ms';pb.classList.add('near');petAnim('joy',1300);pv('d');petHearts(4)},1000);
+ setTimeout(()=>{pb.classList.remove('near');petBusy=0},2700);
+}
+/* ---------- favourite food: each animal has one, the child finds it out and the pet never forgets ---------- */
+const FAV={cat:'s:fish',dove:'f:corn',lamb:'f:cucumber',rabbit:'f:carrot',gazelle:'s:apple',camel:'s:dates',bear:'f:strawberry',duck:'f:shrimp',turtle:'f:tomato',fox:'f:strawberry',panda:'f:cucumber',hedgehog:'s:apple',horse:'f:carrot',falcon:'f:safi',lion:'f:hamour'};
+const HINT={'s:fish':'من البحر، وتلقاه في المطبخ','s:apple':'أحمر ويقرمش','s:dates':'حلو ومن النخلة','f:corn':'أصفر وكله حبوب','f:cucumber':'أخضر وطويل ويقرمش','f:carrot':'برتقالي ويكبر تحت الأرض','f:strawberry':'حمرا وصغيرة وحلوة','f:tomato':'حمرا ومدوّرة من المزرعة','f:shrimp':'صغير ومقوّس من البحر','f:safi':'سمكة أول حرف منها ص','f:hamour':'سمكة أول حرف منها هـ'};
+const foodN=k=>{const [a,b]=(k||'').split(':');return a==='s'?(SNK[b]||[])[0]:a==='f'&&(CROPS[b]||FISH[b])?itemN(b):''},foodI=k=>k[0]==='s'?SNK[k.slice(2)][3]:itemI(k.slice(2));
+const HEART='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z" fill="#ff4f8f" stroke="#fff" stroke-width="1.600"/></svg>';
+const favOn=pt=>!!(pt&&pt.fd&&pt.fd[pt.k]);
+function fed(k){
+ const pt=prof().pet;pt.lf=[k,TODAY];const f=FAV[pt.k]===k,first=f&&!favOn(pt);if(first){pt.fd=pt.fd||{};pt.fd[pt.k]=1}if(f)pt.s.p=Math.min(100,pt.s.p+10);save();
+ if(!f)return;const nm=foodN(k);
+ setTimeout(()=>{petBusy=1;petAnim('yum',1500);petHearts(7);pv('d');vib([20,50,20,50,30]);petSay(first?'الله! هذا أكلي المفضل! كيف عرفت؟':'يمممم! '+nm+'! تذكرت إني أحبه؟');setTimeout(()=>petBusy=0,1600);if(first){if(!MOURN)play('done');toast('اكتشفت أكل '+pt.n+' المفضل: '+nm+'!');rTray()}},1750);
+}
+const _rTrayX=rTray;rTray=function(){_rTrayX();
+ if(petRoom!=='kitchen')return;const pt=prof().pet,f=pt&&FAV[pt.k];if(!f)return;const t=$('rtray');
+ if(favOn(pt)){const b=t.querySelector(f[0]==='s'?`[data-snk="${f.slice(2)}"]`:`[data-fd="${f.slice(2)}"]`);if(b)b.insertAdjacentHTML('beforeend',`<i class="fvh">${HEART}</i>`)}
+ t.insertAdjacentHTML('afterbegin',`<p class="fvn">${favOn(pt)?foodI(f):HEART}<span>${favOn(pt)?'أكل '+pt.n+' المفضل: '+foodN(f):'لغز: وش أكل '+pt.n+' المفضل؟ '+HINT[f]}</span></p>`)};
+/* ---------- pat, tickle, carry ---------- */
+let carry=null;
+const petZone=y=>{const r=pb0.getBoundingClientRect(),q=(1-(y-r.top)/r.height)/(STG[petDress(prof().pet).st][1]||1);return q>.46?'head':q>.15?'belly':'paw'};
+const petJoy=()=>{const pt=prof().pet;if(pt&&Date.now()-petLast>2500){petLast=Date.now();pt.s.p=Math.min(100,pt.s.p+1);save()}};
+const petAsleep=()=>isNight(new Date())||napOn;
+const FLY={dove:1,duck:1,falcon:1};
+function liftPet(){
+ if(pMoved>=12||!pDown||petAsleep()||soapOn||(petBusy&&!carry))return;const r=$('room').getBoundingClientRect(),b=pb0.getBoundingClientRect();
+ carry={x:pDown.x,y:pDown.y,w:r.width,l:r.left-b.left-b.width*.3,r:r.right-b.right+b.width*.3,t:r.top-b.top-b.height*.12,cx:0,cy:-26,lx:pDown.x,dir:0,turn:0};pMoved=99;petBusy=1;try{pb0.setPointerCapture(pDown.id)}catch(e){}
+ pb0.classList.remove('walking');pb0.style.setProperty('--cx','0px');pb0.style.setProperty('--cy','-26px');pb0.style.setProperty('--ct','0deg');pb0.classList.add('carry');vib(18);play('pop');pv('h');petSay(pickOf(['ويييي! شلتني!','أنا فوق! امسكني زين','أشوف الغرفة كلها من فوق!']));
+}
+function carryTo(x,y){
+ const c=carry,d=x-c.lx;c.cx=Math.max(c.l,Math.min(c.r,x-c.x));c.cy=Math.max(c.t,Math.min(0,y-c.y-26));
+ if(Math.abs(d)>7){const s=Math.sign(d);if(c.dir&&s!==c.dir)c.turn++;c.dir=s;c.lx=x}
+ pb0.style.setProperty('--cx',c.cx+'px');pb0.style.setProperty('--cy',c.cy+'px');pb0.style.setProperty('--ct',Math.max(-14,Math.min(14,d*1.4))+'deg');
+}
+function dropPet(){
+ const c=carry;carry=null;if(!c)return;const pt=prof().pet,h=-c.cy,fly=FLY[pt.k],x=Math.max(28,Math.min(72,petX+c.cx/c.w*100)),rest=(petX-x)/100*c.w+c.cx;
+ pb0.classList.remove('carry');pb0.style.transitionDuration='0ms';petX=x;pb0.style.setProperty('--px',x+'%');
+ const ms=RM?1:fly?500+h*4:180+h*1.6,T=(y,k='')=>`translate(${k?0:rest}px,${y}px)${k}`;
+ const fall=pb0.animate(fly?[{transform:T(-h)},{transform:`translate(${rest+14}px,${-h*.66}px) rotate(7deg)`},{transform:`translate(${rest*.4-12}px,${-h*.33}px) rotate(-7deg)`},{transform:T(0,' rotate(0deg)')}]:[{transform:T(-h),easing:'cubic-bezier(.5,0,1,.6)'},{transform:T(0,' scale(1)')}],{duration:ms});
+ if(fly)petAnim('joy',ms);
+ fall.onfinish=()=>{if(!RM&&!fly&&h>40)pb0.animate([{transform:'none'},{transform:'scale(1.12,.84)'},{transform:'translateY(-14px) scale(.96,1.05)'},{transform:'none'}],{duration:420,easing:'ease-out'});
+  const dz=c.turn>5;play(dz?'boing':fly?'whoosh':'tap');vib(12);petJoy();
+  if(dz){petAnim('dizzy',1700);pv('g');petSay('دخت… الدنيا تدور فيني!')}else if(fly){pv('h');petHearts(2);petSay('طرت! شفت جناحي؟')}else if(h<60){petAnim('pur',1300);pv('p');petHearts(2);petSay('حطيتني بشويش، شكرًا!')}else{petAnim('hop',600);pv('d');petSay(pickOf(['نزلت بالسلامة! مرة ثانية!','هههه! كأني أطير!']))}
+  setTimeout(()=>petBusy=0,dz?1700:900)};
+}
+pb0.addEventListener('touchmove',e=>{if(carry&&e.cancelable)e.preventDefault()},{passive:false});
+pb0.addEventListener('contextmenu',e=>e.preventDefault());
+/*wx-js>*/
 /* once after a big update: show what is new */
-const NEWS='snd1';
+const NEWS='sky1';
 function news(){
  if(MOURN||localStorage.getItem('anwar-news')===NEWS)return;
  if(document.querySelector('.ov.on')){setTimeout(news,600);return}
- localStorage.setItem('anwar-news',NEWS);
- gmOpen(`<h2>التطبيق صار له صوت!</h2><div class="newp">${['cat','horse','lion'].map(k=>`<button type="button" data-npv="${k}" aria-label="صوت ${PK[k][0]}">${petSVG(k)}</button>`).join('')}</div><p class="gmres">اضغط على الحيوانات واسمعها! ومعها صوت البحر والعصافير، وصندوق هدية ينتظرك في الجزيرة</p><button class="btn chunk" type="button" data-nisl style="--c:#1f8a4c">يلا الجزيرة</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+ localStorage.setItem('anwar-news',NEWS);const k=(prof().pet||{}).k||'cat';
+ gmOpen(`<h2>الجو تغيّر في الحديقة!</h2><div class="newp nwx"><span><i class="rn"></i><span class="umb">${UMB}</span>${petSVG(k).replace('class="pet ','class="pet happy ')}</span></div><p class="gmres">يوم يجي مطر ويسقي زرعك، ويوم هوا، وبالليل نجوم تلمع. وصديقك صار يركض لك! اضغط عليه وخلّك ماسك عشان تشيله، وامسح راسه، ودغدغ بطنه</p><button class="btn chunk" type="button" data-nrm style="--c:#c42a6c">يلا لصديقي</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
 }
+$('gmov').addEventListener('click',e=>{if(e.target.closest('[data-nrm]')){play('door');gmClose();show('pet')}});
 $('gmov').addEventListener('click',e=>{const b=e.target.closest('[data-npv]');if(b){pv('h',b.dataset.npv);vib(8);const q=b.querySelector('.pet');q.classList.remove('hop');void q.getBBox();q.classList.add('hop');return}if(e.target.closest('[data-nisl]')){play('door');gmClose();world('map')}});
-if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
+if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);greetSoon(3300);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
 }
 </script>
 </body>

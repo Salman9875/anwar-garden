@@ -15,5 +15,5 @@ The edited fox and falcon clips stay under the same CC BY-SA licence as their or
 ## Public domain and CC0
 
 - Horse (Wiehern.ogg), dove (Dove_cooing.ogg), lion (Lion_raring-sound1TamilNadu178.ogg), hedgehog (Hedgehog_O.ogg), sheep (Sheep_bleat.ogg): Wikimedia Commons
-- Cat, sheep, sea, birds, crickets, water drops and pouring water: single CC0 clips from Freesound, taken from ESC-50 (https://github.com/karolpiczak/ESC-50, licence listed per clip there)
+- Cat, sheep, sea, birds, crickets, rain, wind, water drops and pouring water: single CC0 clips from Freesound, taken from ESC-50 (https://github.com/karolpiczak/ESC-50, licence listed per clip there)
 - Everything else (wood, coins, pages, digging, bells, doors, cat meows, small creature voices): CC0 packs by Kenney and others, collected in https://github.com/Robj1925/free-sfx-library
