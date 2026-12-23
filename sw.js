@@ -1,4 +1,4 @@
-const C='anwar-2026-12-23g';
+const C='anwar-2026-12-23h';
 // the recordings live in their own store, so an update to the app doesn't download them again. Bump SC when a sound file changes
 const SC='anwar-snd-1';
 const FILES=['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fonts/amiri-arabic-700-normal.woff2', 'fonts/amiri-latin-700-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-500-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-600-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-700-normal.woff2', 'fonts/baloo-bhaijaan-2-arabic-800-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-500-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-600-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-700-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-800-normal.woff2', 'fonts/lalezar-arabic-400-normal.woff2', 'fonts/lalezar-latin-400-normal.woff2'];
