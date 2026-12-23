@@ -153,6 +153,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
     <h2 class="sec" id="th">مهام اليوم</h2>
     <div class="tasks" id="tasks"></div>
     <button class="wdoor hdoor chunk" id="hdoor" type="button"></button>
+    <section class="cor"><h2 class="sec">ركنك اليوم</h2><div class="corg" id="corn"></div></section>
     <div class="bkrem" id="bkrem" hidden></div>
     <div class="wkbox">
       <div class="prog"><h2>نبتة الأسبوع</h2><span id="pnum"></span></div>
@@ -1405,6 +1406,99 @@ button.plot:active{transform:scale(.95)}
 .wrld[data-at=map][data-sky=night]{background:#1155b6}.wrld[data-at=map][data-sky=mourn]{background:#194785}.wrld[data-at=map][data-sky=gold]{background:#348c9a}.wrld[data-at=map][data-sky=dawn]{background:#2989D5}
 .wrld[data-at=farm]:is([data-sky=night],[data-sky=mourn]){background:#2f6068}
 @media (max-height:700px){.lvup .lvb{width:80px;height:80px;font-size:36px}.lvu span{width:80px}.lvu svg{width:52px;height:52px}}
+/*<corner*/
+/* ================= THE CORNER: names of light, jar, feelings, water and movement ================= */
+.cor{margin-top:22px}
+.corg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.cort{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:8px;min-height:88px;padding:10px;border-radius:24px;text-align:start;background:var(--b,#fff1da)}
+.cort svg{display:block;width:58px;height:62px;overflow:visible}
+.cort b{display:block;font:400 18px/1.25 Lalezar,sans-serif}
+.cort small{display:block;margin-top:2px;font-weight:700;font-size:12.5px;line-height:1.35;color:#54406a}
+/* jar */
+.deedc.jar{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:center}
+.jar .dc-jar{grid-row:1/3;padding:0}
+.dc-jar svg,.jtop svg{display:block;width:100%;height:auto;overflow:visible}
+.jar .dc-s{margin-top:4px}
+.jl{transform-box:fill-box;transform-origin:center}
+.jl.new{animation:jdrop .8s cubic-bezier(.4,0,.6,1)}
+@keyframes jdrop{0%{transform:translateY(-120px) scale(1.5)}70%{transform:translateY(4px) scale(.95)}85%{transform:translateY(-5px)}}
+.jtop{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 12px}
+.jtop b{display:block;font:400 21px/1.35 Lalezar,sans-serif}
+.jtop small{display:block;font-weight:700;font-size:13.5px;line-height:1.5;color:#54406a}
+.jadd{display:flex;gap:8px;margin:0 0 8px}
+.jadd input{flex:1;min-height:50px;padding:8px 12px;font-size:17px;text-align:start}
+.jadd button{flex:none;min-width:76px;border-radius:18px;background:#c42a6c;color:#fff;font:400 19px Lalezar,sans-serif}
+.jsec{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:14px;padding:10px 14px;border-radius:20px;background:#2b2350;color:#fff;text-align:start}
+.jsec svg{flex:none;width:34px;height:34px}
+.jsec b{display:block;font-weight:800;font-size:15.5px}.jsec small{display:block;font-weight:600;font-size:12.5px;color:#d9d0f5}
+.jmine{display:grid;gap:6px;margin:0 0 12px}
+.jmine p{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:4px 14px 4px 4px;border-radius:16px;background:#fff1da;font-weight:700;overflow-wrap:anywhere}
+.jmine button{flex:none;width:44px;height:44px;border-radius:14px;font:800 22px/1 "Baloo Bhaijaan 2";color:#a81f58}
+.jshelf{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding-bottom:6px;border-bottom:5px solid #b9713a;border-radius:0 0 4px 4px}
+.jshelf svg{width:34px;height:auto}
+/* sheet shared by feelings, water, movement and the plaques */
+.cs-p{display:grid;justify-items:center;margin:2px 0 8px}
+.cs-p svg{height:170px;width:auto;overflow:visible}
+.cs-say{margin:0 0 14px;padding:12px 16px;border-radius:22px;background:#fff1da;font-weight:800;font-size:17px;line-height:1.6;text-align:center;text-wrap:balance}
+.fcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fc{display:grid;justify-items:center;gap:4px;padding:12px 4px 10px;border-radius:24px;background:var(--b);font-weight:800;font-size:15px}
+.fc svg{width:64px;height:64px}
+.fc:first-child:nth-last-child(7)~.fc:last-child{grid-column:2}
+.fwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;padding:12px 8px;border-radius:22px;background:#f3ecff;text-align:center;font-weight:700;font-size:11.5px}
+.fwk svg,.fwk i{display:block;width:34px;height:34px;margin:0 auto 4px}
+.fwk i{border-radius:50%;border:2px dashed #b9a8d8}
+#csbody .btn{margin-top:10px}
+.brth{display:grid;place-items:center;height:250px}
+.brth i{grid-area:1/1;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff,#bfeaf0 45%,#57bccb);transform:scale(.8);transition:transform 4s ease-in-out}
+.brth i.in{transform:scale(1.8)}
+.brth b{grid-area:1/1;z-index:1;font:400 24px Lalezar,sans-serif}
+.cups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.cups svg{width:100%;height:auto}
+.mring{position:relative;display:grid;place-items:center;margin:0 auto 10px;width:230px;height:230px}
+.mring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.mring>svg .r{transition:stroke-dashoffset 1s linear}
+.mring .mv svg{height:158px;width:auto;overflow:visible}
+.mv{transform-origin:50% 92%}
+.mv.up{animation:mvu 1.6s ease-in-out infinite}@keyframes mvu{50%{transform:scale(.9,1.16)}}
+.mv.side{animation:mvs 1.8s ease-in-out infinite}@keyframes mvs{25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}
+.mv.jump{animation:mvj .8s cubic-bezier(.3,0,.6,1) infinite}@keyframes mvj{0%,100%{transform:scale(1.06,.92)}50%{transform:translateY(-34px) scale(.97,1.05)}}
+.mv.bal{animation:mvb 2.4s ease-in-out infinite}@keyframes mvb{0%,100%{transform:rotate(7deg)}50%{transform:rotate(10deg)}}
+.mv.spin{animation:mvt 1.8s ease-in-out infinite}@keyframes mvt{50%{transform:scaleX(-1)}}
+.mstep{text-align:center;font:400 25px/1.35 Lalezar,sans-serif;margin:0}
+.mdots{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}.mdots i{width:12px;height:12px;border-radius:50%;background:#e2d3f0}.mdots i.on{background:#1f8f86}
+/* wall of lights */
+.pgv.on{display:flex;flex-direction:column}
+.pgv{background:#fffaf0;overflow:hidden;overscroll-behavior:contain}
+#pgbody{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
+.hall{min-height:100%;padding:18px 14px 34px;background:linear-gradient(rgba(10,58,66,.1),rgba(10,58,66,.45)),var(--khatam) 0 0/80px,#16606a}
+.hall>*{max-width:492px;margin-inline:auto}
+.hall .hh{color:#fff6d8;text-align:center;font-weight:700;line-height:1.7;margin:0 auto 14px;text-wrap:balance}
+.hgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.hq{display:grid;justify-items:center;gap:6px;border-radius:26px;padding:4px}
+.hq svg{display:block;width:100%;max-width:190px;height:auto;filter:drop-shadow(0 8px 7px rgba(0,20,30,.4));overflow:visible}
+.hq.no .plq{opacity:.62;filter:saturate(.55)}
+.hq em{font-style:normal;display:flex;align-items:center;gap:4px;padding:4px 14px;border-radius:14px;background:#fffaf0;color:var(--ink);font-weight:800;font-size:14px}
+.hq em .sti{width:18px;height:18px;filter:none}
+.hq.on em{background:#ffd86a}
+.hq.wide{grid-column:1/-1}.hq.wide svg{max-width:330px}
+.qbig{display:grid;place-items:center;padding:16px;border-radius:26px;background:var(--khatam) 0 0/80px,#16606a}
+.qbig svg{width:min(100%,290px);height:auto;filter:drop-shadow(0 10px 9px rgba(0,20,30,.4));overflow:visible}
+/* plaque in the pet's room */
+.dqpl{position:absolute;top:21%;left:4%;width:28%;max-width:118px;z-index:0;cursor:pointer;padding:0}
+.dqpl svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 4px rgba(59,20,64,.28))}
+.dqpl:empty{display:none}
+.room.hasq .dwall{left:36%;width:18%;top:16%}
+#v-pet[class*=rm-] .dqpl{display:none}
+.dqpl.glow{animation:qgl 1.6s ease-out}@keyframes qgl{30%{filter:brightness(1.18) drop-shadow(0 0 16px #ffdf7a)}}
+.dcg.dc-name{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dc-name .dci svg.plqs{height:86px;overflow:visible}
+.dc-trim .dci svg{height:56px}
+.tlt{animation:tl2 1.8s ease-in-out infinite}.tlt:nth-child(2n){animation-delay:-.9s}@keyframes tl2{50%{opacity:.35}}
+:root.mourn .tlt{animation:none}
+@media (prefers-reduced-motion:reduce){.jl.new,.mv,.tlt,.dqpl.glow{animation:none!important}.brth i{transition:none}}
+@media (max-width:350px){.cort{grid-template-columns:46px minmax(0,1fr)}.cort svg{width:46px}.cort b{font-size:16px}}
+.newq{display:flex;justify-content:center;gap:2px;margin:6px 0}.newq svg{width:33%;max-width:120px;height:auto}
+/*corner>*/
 </style>
 <div class="ov splash sky-bg" id="splash" role="dialog" aria-label="ترحيب"><div class="spin"><div class="spch" id="spch"></div><small id="sgreet"></small><h1 id="sname"></h1><p id="sline"></p></div></div>
 
@@ -1428,6 +1522,12 @@ button.plot:active{transform:scale(.95)}
 <div class="ov wrld" id="world" role="dialog" aria-label="الجزيرة">
 <header class="wbar"><button class="wback" id="wback" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><h1 id="wttl"></h1><span class="lvchip" role="img"></span><span class="stchip cochip" id="wco"></span></header>
 <main id="wbody"></main></div>
+<!--<corner-h>-->
+<div class="ov pgv" id="pg" role="dialog" aria-label="جدار الأنوار">
+<header class="wbar"><button class="wback" id="pgback" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><h1 id="pgttl"></h1><span class="stchip" id="pgst"></span></header>
+<main id="pgbody"></main></div>
+<div class="ov sheet" id="cssh" role="dialog" aria-labelledby="csh"><div class="pan sumpan"><div class="grab"></div><h2 id="csh"></h2><div id="csbody"></div><button class="btn chunk" id="csclose" type="button" style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">رجوع</button></div></div>
+<!--corner-h>-->
 <div class="ov sheet" id="sheet" role="dialog" aria-label="ملفّي"><div class="pan">
   <div class="grab"></div><h2>ملفّي</h2>
   <input id="ename" maxlength="16" autocomplete="off" aria-label="اسمك" class="ein">
@@ -3817,8 +3917,252 @@ function bkRemind(){
 $('bkrem').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;if(b.dataset.bk==='1'){play('pop');bkSheet()}else{play('tap');const p=prof();p.bk=Object.assign({},p.bk,{z:Date.now()+3*864e5});save();bkRemind()}});
 const _showB=show;show=function(v){_showB(v);if(v==='home')bkRemind()};
 
+/*<corner-js*/
+/* ================= THE CORNER: names of light, good-deed jar, feelings, water and movement ================= */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const gx=(m,f)=>((prof().av||{}).g==='girl'?f:m);
+/* ---------- plaques with the names of the fourteen (peace be upon them): each has its own shape ----------
+   They hang on the wall only. The pet never touches, knocks or plays with them. */
+const QSH={
+ shamsa:()=>cloudP(0,0,63,63,14,.56),khatam:()=>starP(0,0,76,61,8),rose:()=>cloudP(0,0,54,54,8,.62,Math.PI/8),
+ toranj:()=>'M0 -78C14 -60 46 -56 54 -34C74 -20 74 20 54 34C46 56 14 60 0 78C-14 60 -46 56 -54 34C-74 20 -74 -20 -54 -34C-46 -56 -14 -60 0 -78Z',
+ banner:()=>'M-58 -60H58V46L0 76L-58 46Z',book:()=>'M0 -50C-22 -64 -54 -64 -76 -54V46C-54 36 -22 38 0 54C22 38 54 36 76 46V-54C54 -64 22 -64 0 -50Z',
+ mihrab:()=>'M-58 74V-10C-58 -44 -16 -50 0 -78C16 -50 58 -44 58 -10V74Z',scroll:()=>'M-62 -54H62V54H-62Z',
+ twin:()=>'M-72 66V6C-80 -28 -46 -36 -38 -66C-32 -44 -12 -40 0 -26C12 -40 32 -44 38 -66C46 -36 80 -28 72 6V66Z',
+ dome:()=>'M-62 68V20C-80 -20 -26 -42 0 -78C26 -42 80 -20 62 20V68Z',quatre:()=>cloudP(0,0,56,56,4,.6,Math.PI/4),
+ gem:()=>'M-44 -62H44L78 0L44 62H-44L-78 0Z',shield:()=>'M0 -74C20 -60 44 -58 64 -62C70 -8 50 48 0 78C-50 48 -70 -8 -64 -62C-44 -58 -20 -60 0 -74Z',
+ sun:()=>starP(0,0,80,67,16)};
+/* id, bio, shape, field, second colour, line above, name, lines below */
+const AS='عليه السلام',NQ=[
+ ['q1','prophet','shamsa','#157a56','#ffe49a','النبي','محمد',['صلى الله عليه وآله']],
+ ['q2','ali','khatam','#0f6a5e','#ffd86a','أمير المؤمنين','علي',[AS]],
+ ['q3','fatima','rose','#c9417c','#ffe3ee','السيدة','فاطمة',['الزهراء','عليها السلام']],
+ ['q4','hassan','toranj','#2c8a45','#fff0b0','الإمام الحسن','المجتبى',[AS]],
+ ['q5','hussain','banner','#a81f33','#ffd86a','الإمام','الحسين',[AS]],
+ ['q6','sajjad','book','#4a3aa0','#ffe9b8','الإمام علي','السجّاد',[AS]],
+ ['q7','baqir','mihrab','#b4531c','#ffe9b8','الإمام محمد','الباقر',[AS]],
+ ['q8','sadiq','scroll','#8a2f6a','#ffe3c2','الإمام جعفر','الصادق',[AS]],
+ ['q9','kadhim','twin','#1c5f8f','#ffe49a','الإمام موسى','الكاظم',[AS]],
+ ['q10','rida','dome','#1f8f98','#ffe49a','الإمام علي','الرضا',[AS]],
+ ['q11','jawad','quatre','#4b57c4','#ffe9b8','الإمام محمد','الجواد',[AS]],
+ ['q12','hadi','gem','#a3402f','#ffe49a','الإمام علي','الهادي',[AS]],
+ ['q13','askari','shield','#23607a','#cfeef5','الإمام الحسن','العسكري',[AS]],
+ ['q14','mahdi','sun','#1f2f6e','#ffe49a','الإمام','المهدي',['عجّل الله تعالى','فرجه الشريف']]];
+const qT=(t,y,s,c,x='')=>`<text x="0" y="${y}" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="${s}" fill="${c}" ${x}>${t}</text>`;
+/* small ornaments that belong to each shape, drawn outside the writing */
+const QOR={
+ shamsa:c=>Array.from({length:14},(_,i)=>G(`rotate(${i*360/14}) translate(0 -58)`,P('M0 -6L4 0L0 6L-4 0Z',c))).join(''),
+ khatam:c=>Array.from({length:8},(_,i)=>G(`rotate(${i*45}) translate(0 -61)`,P(starP(0,0,5,2.300,4),c))).join(''),
+ rose:c=>Array.from({length:8},(_,i)=>G(`rotate(${i*45+22.5}) translate(0 -57)`,roseS(0,0,6,'#fff1f5'))).join(''),
+ toranj:c=>[0,180].map(r=>G(`rotate(${r}) translate(0 -58)`,P('M0 -9C7 -4 7 4 0 8C-7 4 -7 -4 0 -9Z',c))).join('')+[-1,1].map(s=>G(`translate(${s*57} 0)`,P(starP(0,0,6,2.800,8),c))).join(''),
+ banner:c=>Ln('M-68 -66H68','#8f5427',7)+P(El(-70,-66,6)+El(70,-66,6),'url(#aGold)',goldS)+[-46,-28,-10,10,28,46].map(x=>Ln(`M${x} ${60-Math.abs(x)*.52+8}v9`,'#ffc93c',3)).join('')+P(starP(0,56,7,3.200,8),c),
+ book:c=>Ln('M0 -48V-37M0 40V50',c,2.200)+P(starP(-62,-44,5,2.300,8)+starP(62,-44,5,2.300,8),c),
+ mihrab:c=>G('translate(0 -52)',lanternS('#e2445c',1).replace(/^/,'<g transform="scale(.26) translate(-35 -10)">')+'</g>')+Ln('M-46 66V-2M46 66V-2',c,2),
+ scroll:c=>[-62,54].map(y=>V(Rr(-74,y-3,148,13,6),'#d99a2a',1.800)+P(El(-74,y+3.500,6)+El(74,y+3.500,6),'url(#aGold)',goldS)).join(''),
+ twin:c=>[-38,38].map(x=>Ln(`M${x} -66v-9`,'#b8720c',2.600)+P(El(x,-77,3),'url(#aGold)')).join('')+P([-54,-36,-18,0,18,36,54].map(x=>starP(x,56,4,1.900,4)).join(''),c),
+ dome:c=>Ln('M0 -78v-8','#b8720c',2.800)+P(El(0,-88,3.400),'url(#aGold)')+P([-48,-32,-16,0,16,32,48].map(x=>El(x,58,3.200,4.500)).join(''),c),
+ quatre:c=>[0,90,180,270].map(r=>G(`rotate(${r}) translate(0 -58)`,P(starP(0,0,7,3.300,8),c))).join(''),
+ gem:c=>[-1,1].map(s=>G(`translate(${s*62} 0)`,P('M0 -9L6 0L0 9L-6 0Z',c))).join('')+P([-24,-8,8,24].map(x=>starP(x,-52,3.600,1.700,4)+starP(x,52,3.600,1.700,4)).join(''),c),
+ shield:c=>P(starP(0,58,6,2.800,8),c)+Ln('M-50 -48Q-54 0 -28 38M50 -48Q54 0 28 38',c,1.600),
+ sun:c=>Array.from({length:16},(_,i)=>G(`rotate(${i*22.5+11.25}) translate(0 -58)`,P(El(0,0,2.200),c))).join('')};
+const TRIM={
+ '':()=>'',
+ t1:()=>Array.from({length:16},(_,i)=>{const a=i/16*6.283;return G(`translate(${(88*Math.cos(a)).toFixed(1)} ${(88*Math.sin(a)).toFixed(1)})`,P('M-9 0Q0 -9 9 0Q0 9 -9 0Z','#4cb35a',`transform="rotate(${i*22.5+60})"`)+roseS(0,0,7.500,['#ff8fb4','#fff1f5','#ffc93c'][i%3]))}).join(''),
+ t2:()=>P(El(0,0,87),'none','stroke="#6b4226" stroke-width="2"')+Array.from({length:14},(_,i)=>{const a=i/14*6.283,c=['#ffd23f','#ff7fae','#6cc8f5','#8fe06a'][i%4];return `<g class="tlt">${P(El(87*Math.cos(a),87*Math.sin(a),10),'url(#aGlow)')}${P(El(87*Math.cos(a),87*Math.sin(a),4.600),c)}</g>`}).join(''),
+ t3:()=>Array.from({length:12},(_,i)=>{const a=i/12*6.283;return i%3?P(starP(88*Math.cos(a),88*Math.sin(a),i%3===1?7:5,i%3===1?3.200:2.300),'url(#aGold)',goldS):G(`translate(${(88*Math.cos(a)).toFixed(1)} ${(88*Math.sin(a)).toFixed(1)})`,P('M4 -9C-6 -10 -11 -2 -8 5C-5 11 3 11 7 7C0 7 -4 2 -3 -3C-2 -6 1 -8 4 -9Z','url(#aGold)',goldS))}).join(''),
+ t4:()=>[1,-1].map(s=>`<g transform="scale(${s} 1)">${Ln('M4 90C54 86 88 48 84 -10','#2c7a3e',2.600)}${[10,24,38,52,66,80].map((d,i)=>{const a=(90-d*1.150)*Math.PI/180;return G(`translate(${(88*Math.cos(a)).toFixed(1)} ${(88*Math.sin(a)).toFixed(1)}) rotate(${-d*1.150})`,P('M0 0Q-9 -7 -17 0Q-9 6 0 0Z','#5bbf5c')+P('M0 0Q9 -7 17 0Q9 6 0 0Z','#3f9d4c'))}).join('')}</g>`).join('')+P(starP(0,90,9,4.200,8),'url(#aGold)',goldS)};
+function plqS(q,trim=''){
+ const [id,,sh,c,c2,top,nm,hon]=q,d=QSH[sh](),two=hon.length>1,big=nm.length>6?34:nm.length>4?39:nm.length>3?42:46,dy=sh==='banner'?-9:sh==='book'?-2:sh==='shield'?-8:sh==='dome'||sh==='mihrab'||sh==='twin'?10:0;
+ return `<svg class="plq plqs" viewBox="-100 -100 200 200" role="img" aria-label="${top} ${nm} ${hon.join(' ')}">${(TRIM[trim]||TRIM[''])()}${sh==='banner'||sh==='scroll'?'':P(d,'#7a4a10','transform="translate(0 3)" opacity=".35"')}${P(d,'url(#aGold)','stroke="#9a5a0c" stroke-width="2.200" stroke-linejoin="round"')}<g transform="scale(.915)">${V(d,c,1.600)}</g>${P(d,'none',`transform="scale(.83)" stroke="${c2}" stroke-width="1.400" opacity=".75"`)}${QOR[sh](c2)}
+ ${G(`translate(0 ${dy})`,qT(top,id==='q14'?-30:two?-24:id==='q2'?-29:-21,12.500,c2)+qT(nm,id==='q14'?3:two?8:id==='q2'?9:14,big,'#fffdf2')+hon.map((h,i)=>qT(h,(id==='q14'?28:two?25:id==='q2'?40:33)+i*14,two&&i===0&&id==='q3'?15:11.500,c2)).join(''))}</svg>`;
+}
+/* the gift for collecting all fourteen: every name on one panel */
+function allS(){
+ const L=[['محمد','صلى الله عليه وآله'],...NQ.slice(1).map(q=>[q[6],''])],pos=[[150,40]];
+ [[1,2,3,4],[5,6,7,8,9],[10,11,12,13]].forEach((r,k)=>r.forEach((i,j)=>{const n=r.length;pos[i]=[150-(j-(n-1)/2)*(n===5?53:58),84+k*40]}));
+ return `<svg class="plq plqs" viewBox="0 0 300 208" role="img" aria-label="أسماء المعصومين الأربعة عشر عليهم السلام">${P('M8 204V70C8 26 116 26 150 4C184 26 292 26 292 70V204Z','url(#aGold)','stroke="#9a5a0c" stroke-width="2.200"')}${V('M16 197V72C16 35 118 34 150 14C182 34 284 35 284 72V197Z','#14525e',1.600)}
+ ${L.map(([n,h],i)=>{const [x,y]=pos[i],c=NQ[i][3];return `<g transform="translate(${x} ${y})">${i?P(cloudP(0,0,22,15,10,.6),c,'stroke="#ffd86a" stroke-width="1.500"'):P(cloudP(0,0,30,17,12,.6),c,'stroke="#ffd86a" stroke-width="1.800"')}${qT(n,i?5:6,n.length>5?13:i?15:19,'#fffdf2')}</g>`}).join('')}${qT('صلوات الله وسلامه عليهم أجمعين',193,12.500,'#ffe49a','transform="translate(150 0)"')}</svg>`;
+}
+SLOTN.name='لوحات المعصومين عليهم السلام';SLOTN.trim='زينة اللوحة';
+NQ.forEach(q=>{DECOART[q[0]]=()=>plqS(q);DECOR.push({id:q[0],slot:'name',n:(q[5]+' '+q[6]+(q[0]==='q3'?' الزهراء':'')),price:6})});
+DECOART.q15=allS;DECOR.push({id:'q15',slot:'name',n:'المعصومون الأربعة عشر',price:0,gift:1});
+[['t1','إكليل ورد'],['t2','حبل أنوار'],['t3','نجوم وأهلّة'],['t4','أغصان خضراء']].forEach(([k,n])=>{DECOART[k]=()=>`<svg viewBox="-104 -104 208 208">${TRIM[k]()}</svg>`;DECOR.push({id:k,slot:'trim',n,price:5})});
+/* more things for the floor */
+DECOART.l7=()=>svgW('0 0 90 120',P(El(45,114,30,5),'#3b1440','opacity=".15"')+Ln('M45 40C36 30 54 24 45 12C39 5 48 2 46 -4','#b7aecb',3.500,'opacity=".6"')+V('M45 40C58 44 66 54 66 66H24C24 54 32 44 45 40Z','#ffc93c',1.800)+P([34,45,56].map(x=>starP(x,57,4,1.900,4)).join(''),'#8a4f08')+V('M18 66H72C72 84 60 92 45 92C30 92 18 84 18 66Z','#1f8f86',2)+P('M22 72H68L67 78H23Z','#ffe49a')+V('M38 91H52L58 108H32Z','#ffc93c',1.700)+V(Rr(24,106,42,8,4),'#d99a2a',1.600));
+DECOART.f7=()=>svgW('-4 -4 128 130',P(El(60,120,56,5),'#3b1440','opacity=".15"')+dome('#1f8fa0',{mins:1}));
+DECOART.f8=()=>svgW('0 0 110 120',P(El(55,114,40,5),'#3b1440','opacity=".15"')+[[32,46],[55,32],[78,46]].map(([x,y])=>Ln(`M55 88Q${x} 70 ${x} ${y}`,'#2f9a4d',4)+roseS(x,y,14,x===55?'#fff1f5':'#ff8fb4')).join('')+V('M28 78H82L74 110C68 115 42 115 36 110Z','#2f9fe0',2)+P(starP(55,95,10,4.800,8),'#fffaf0'));
+DECOR.push({id:'l7',slot:'floorL',n:'مبخرة',price:6},{id:'f7',slot:'floorR',n:'مجسّم قبة ذهبية',price:9},{id:'f8',slot:'floorR',n:'مزهرية ورد',price:5});
+RSAY.l7='الله! ريحة البخور حلوة';RSAY.f7='قبة ذهبية تلمع!';RSAY.f8='ريحة الورد تجنن!';
+$('dWall').insertAdjacentHTML('beforebegin','<button class="dqpl" id="dName" type="button" aria-label="اللوحة"></button>');
+const _roomDecoC=roomDeco;
+roomDeco=function(){_roomDecoC();const rm=prof().room||{},q=NQ.find(x=>x[0]===rm.name),k=(rm.name||'')+(rm.trim||''),e=$('dName');if(e.dataset.k!==k){e.dataset.k=k;e.innerHTML=q?plqS(q,rm.trim):rm.name==='q15'?allS():''}$('room').classList.toggle('hasq',!!rm.name)};
+$('dName').onclick=()=>{const rm=prof().room||{};if(!rm.name)return;const e=$('dName');e.classList.remove('glow');void e.offsetWidth;e.classList.add('glow');play('bell');vib(8);if(prof().pet&&!isNight(new Date()))petSay('اللهم صلِّ على محمد وآل محمد');setTimeout(()=>plqOpen(rm.name),900)};
+/* framed holy names stay still when tapped */
+const _roomPlayC=roomPlay;
+roomPlay=function(sl,quiet){const id=(prof().room||{})[sl];if(sl==='wall'&&['w1','w2','w6'].includes(id)){if(!quiet&&!isNight(new Date())){play('bell');petSay(RSAY[id])}return}_roomPlayC(sl,quiet)};
+const qOwn=id=>!!(prof().own||{})[id],qCount=()=>NQ.filter(q=>qOwn(q[0])).length;
+function qGift(){const pr=prof();if(qCount()<14||qOwn('q15'))return;pr.own.q15=1;save();setTimeout(()=>{if(pgAt==='hall')pg('hall');play('done');toast('جمعت اللوحات كلها! جاتك اللوحة الكبيرة هدية')},900)}
+function qBuy(d,then){
+ const pr=prof();pr.own=pr.own||{};pr.room=pr.room||{};
+ if((pr.st||0)<d.price){play('uncheck');toast('تحتاج '+ar(d.price-(pr.st||0))+' نجوم زيادة، خلّص مهامك');return}
+ askBuy('لوحة '+d.n,d.price,decoSVG(d.id),()=>{pr.st-=d.price;pr.own[d.id]=1;pr.room.name=d.id;save();play('buy');toast('صارت اللوحة عندك!');starChips();roomDeco();qGift();then&&then()});
+}
+/* the decor sheet: plaques get bigger cards, and the gift panel shows only once it is earned */
+const _decoSheetC=decoSheet;
+decoSheet=function(){_decoSheetC();const b=$('dcbody'),q=b.querySelector('[data-dc=q1]');if(!q)return;const g=q.parentNode;g.classList.add('dc-name');b.querySelector('[data-dc=t1]').parentNode.classList.add('dc-trim');if(!qOwn('q15'))b.querySelector('[data-dc=q15]').remove()};
+$('dcbody').addEventListener('click',e=>{const b=e.target.closest('[data-dc]');if(!b)return;const d=DECOR.find(x=>x.id===b.dataset.dc);
+ if(d.slot==='name'&&d.price&&!qOwn(d.id)){e.stopImmediatePropagation();qBuy(d,decoSheet)}
+ else if(d.slot==='trim'&&!(prof().room||{}).name){e.stopImmediatePropagation();play('uncheck');toast('علّق لوحة أول، بعدين زيّنها')}},true);
+/* ---------- full page ---------- */
+let pgAt='';
+const PGS={hall:['جدار الأنوار',hallH]};
+function pg(k){pgAt=k;$('pgttl').textContent=PGS[k][0];$('pg').setAttribute('aria-label',PGS[k][0]);$('pgst').innerHTML=STAR_I+'<b></b>';starChips();const b=$('pgbody'),t=$('pg').classList.contains('on')?b.scrollTop:0;b.innerHTML=PGS[k][1]();$('pg').classList.add('on');b.scrollTop=t}
+function pgClose(){pgAt='';$('pg').classList.remove('on');$('pgbody').innerHTML='';if(cur==='pet')petView(true);if(cur==='home')corner()}
+$('pgback').onclick=()=>{play('close');pgClose()};
+function hallH(){
+ const n=qCount(),rm=prof().room||{};
+ const card=(id,s,w)=>{const own=qOwn(id),on=own&&rm.name===id;return `<button class="hq${own?'':' no'}${on?' on':''}${w?' wide':''}" type="button" data-q="${id}">${s}<em>${on?'معلّقة في الغرفة':own?'عندك':w?'هدية لما تجمع الـ'+ar(14):STAR_I+ar(6)}</em></button>`};
+ return `<div class="hall"><p class="hh">أسماء المعصومين الأربعة عشر عليهم السلام. اضغط على أي لوحة وتعرّف على صاحبها.<br>عندك ${ar(n)} من ${ar(14)}</p><div class="hgr">${NQ.map(q=>card(q[0],plqS(q,rm.name===q[0]?rm.trim:''))).join('')}${card('q15',allS(),1)}</div></div>`;
+}
+$('pgbody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;play('pop');plqOpen(b.dataset.q)});
+function plqOpen(id){
+ const q=NQ.find(x=>x[0]===id),own=qOwn(id),rm=prof().room||{},on=rm.name===id;
+ const btn=own?`<button class="btn chunk" type="button" data-qh="${id}" style="--c:${on?'#54406a':'#1f8a4c'}">${on?'نزّلها من الجدار':'علّقها في غرفة '+esc(prof().pet?prof().pet.n:'صديقي')}</button>`:q?`<button class="btn chunk" type="button" data-qb="${id}" style="--c:#1f8a4c">خذ اللوحة بـ ${ar(6)} نجوم</button>`:'';
+ if(!q){csheet('المعصومون الأربعة عشر',`<div class="qbig">${allS()}</div>${own?'':`<p class="cs-say" style="margin-top:12px">اجمع اللوحات الـ${ar(14)} وتجيك هذي هدية. عندك ${ar(qCount())}</p>`}${btn}`);return}
+ const b=BIO[q[1]];
+ csheet('لوحة '+q[5]+' '+q[6]+(id==='q3'?' الزهراء':''),`<div class="qbig">${plqS(q,on?rm.trim:'')}</div>${btn}<section class="bio"><h3>${b.n}</h3><div class="bio-l">${b.l.map(x=>`<span>${x}</span>`).join('')}</div><p class="bio-t">${id==='q3'?'من هي؟':'من هو؟'}</p><p>${b.a}</p><p class="bio-t">قصة قصيرة</p><p>${b.s}</p>${b.h?`<blockquote class="bio-h"><p>«${b.h}»</p><cite>${b.hw}</cite><small>${b.hs}</small></blockquote>`:''}</section>`);
+}
+/* ---------- one sheet for the small things ---------- */
+let csStop=null;
+function csheet(h,b){if(csStop){csStop();csStop=null}$('csh').textContent=h;$('csbody').innerHTML=b;$('cssh').classList.add('on');$('cssh').querySelector('.pan').scrollTop=0}
+function csClose(){if(csStop){csStop();csStop=null}$('cssh').classList.remove('on');$('csbody').innerHTML='';if(cur==='home')corner()}
+$('csclose').onclick=()=>{play('close');csClose()};
+$('cssh').addEventListener('click',e=>{if(e.target.id==='cssh')csClose()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('cssh').classList.contains('on'))csClose();else if($('cfsh').classList.contains('on'))$('cfsh').classList.remove('on');else if(pgAt)pgClose()});
+/* the friend who talks in these sheets: the pet by day, the child's own character when the pet sleeps */
+const pal=(cls='happy')=>prof().pet&&!wNight()?wPet(cls):prof().av?wAv():petSVG('rabbit');
+async function tellBaba(t){try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}if(await bkCopy(t))toast('انتسخ! الصقه في الواتساب');else toast('ما قدرنا ننسخ الرسالة')}
+/* ---------- good-deed jar: every deed is a light, thirty lights fill a jar ---------- */
+const JN=30,jr=()=>{const p=prof();if(!p.jr)p.jr={x:[],f:Math.floor(Object.values(p.gd||{}).flat().length/JN)};return p.jr};
+function jLights(){const gd=prof().gd||{},L=[];for(const d in gd)gd[d].forEach(k=>{const q=DEEDS.find(x=>x[0]===k);L.push([d,q?q[2]:'#ffc93c'])});jr().x.forEach(x=>L.push([x[0],x[1]?'#ff8a3d':'#ffd23f']));return L.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}
+const jSpot=i=>{const r=Math.floor(i/6),c=i%6;return [31+c*11.700+(r%2?4:-1)+Math.sin(i*7.3)*1.600,130-r*17+Math.cos(i*5.1)*2.200]};
+const jDot=(i,c,nw)=>{const [x,y]=jSpot(i);return `<g class="jl${nw?' new':''}">${P(El(x,y,11),'url(#aGlow)')}${P(El(x,y,5.800),c,`stroke="${dk(c,.2)}" stroke-width="1"`)}${P(El(x-1.800,y-2,1.900),'#fff','opacity=".9"')}</g>`};
+const jarS=(L,nw)=>svgW('0 0 120 150',P(El(60,146,44,5),'#3b1440','opacity=".14"')+P('M26 34C12 44 12 56 12 66V128C12 140 20 145 32 145H88C100 145 108 140 108 128V66C108 56 108 44 94 34Z','#e2f6fb','stroke="#7fb9cf" stroke-width="2.600"')+(L.length?P(El(60,112,50,40),'url(#aGlow)'):'')+L.map((c,i)=>jDot(i,c,nw&&i===L.length-1)).join('')+Ln('M22 62V120','#fff',5,'opacity=".75"')+Ln('M100 72V96','#fff',3,'opacity=".6"')+V(Rr(22,14,76,20,6),wood,2)+Ln('M30 24H90',lt(wood,.3),2)+P('M24 34H96V41H24Z','#e2445c')+G('translate(60 38) scale(.7)',bowS('#e2445c')));
+/* full jars go to the shelf, so the glass always shows the jar being filled */
+function jNow(){const L=jLights(),full=Math.floor(L.length/JN);return {all:L.length,full,cur:L.slice(full*JN).map(x=>x[1])}}
+function jCheck(){const j=jr(),n=jNow();if(n.full>j.f){j.f=n.full;save();starAward('jar-'+n.full,5,'لأنك عبّيت جرّة كاملة!');setTimeout(()=>{play('done');sparksAt($('dsbody').querySelector('.jtop')||$('deedc'))},700)}}
+const jarTxt=n=>n.all?`${ar(n.cur.length)} من ${ar(JN)} نور في الجرّة`:'كل عمل خير يصير نور في الجرّة';
+let jFresh=0;
+deedCard=function(){
+ const e=$('deedc'),n=jNow(),c=cnt(weekDeeds());e.classList.add('jar');
+ e.innerHTML=`<button class="dc-jar" type="button" aria-label="جرّة الخير">${jarS(n.cur)}</button><div class="dc-t"><b>جرّة الخير</b><small>${jarTxt(n)}</small>${n.full?`<small>جرار كاملة: ${ar(n.full)}</small>`:''}</div><div class="dc-s">${Object.keys(c).slice(0,4).map(id=>`<span class="stw">${stk(DEEDS.find(d=>d[0]===id)||DEEDS[0],34)}${xN(c[id])}</span>`).join('')}<button class="dc-add chunk" id="dcadd" type="button" aria-label="أضف عمل خير"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+ weCard();
+};
+$('deedc').addEventListener('click',e=>{if(e.target.closest('.dc-jar')){play('pop');deedSheet()}});
+const _deedSheetC=deedSheet;
+deedSheet=function(){
+ const v=($('jin')||{}).value||'',had=$('dsh').classList.contains('on'),n=jNow();_deedSheetC();
+ const mine=jr().x.map((x,i)=>[x,i]).filter(([x])=>x[0]===TODAY);
+ $('dsbody').querySelector('.sumsub').outerHTML=`<div class="jtop">${jarS(n.cur,jFresh)}<div><b>${jarTxt(n)}</b><small>${n.cur.length?`باقي ${ar(JN-n.cur.length)} وتمتلي`:n.full?'امتلت! بدينا جرّة جديدة':'اختر من تحت، أو اكتب عملك بنفسك'}</small>${n.full?`<div class="jshelf" role="img" aria-label="${n.full} جرار كاملة">${Array.from({length:Math.min(8,n.full)},(_,k)=>jarS(Array.from({length:JN},(_,i)=>['#ffc93c','#ff8fb4','#6cc8f5','#8fe06a'][(i+k)%4]))).join('')}</div>`:''}</div></div>
+ <form class="jadd" id="jform"><input class="ein" id="jin" maxlength="60" autocomplete="off" aria-label="اكتب عمل الخير" placeholder="اكتب شنو سوّيت"><button class="chunk" type="submit">حطّه</button></form>
+ <button class="jsec chunk" id="jsec" type="button">${svgW('0 0 40 40',P(El(20,20,19),'url(#aGlow)')+P(starP(20,20,13,6),'url(#aGold)',goldS))}<span><b>عمل خير سرّي</b><small>بينك وبين الله، ما نكتب شنو هو</small></span></button>
+ ${mine.length?`<div class="jmine">${mine.map(([x,i])=>`<p>${x[1]?esc(x[1]):'عمل خير سرّي'}<button type="button" data-jx="${i}" aria-label="شيله">−</button></p>`).join('')}</div>`:''}`;
+ if(had&&v)$('jin').value=v;jFresh=0;
+};
+$('dsbody').addEventListener('click',e=>{
+ if(e.target.closest('#jsec')){jAdd('');return}
+ const x=e.target.closest('[data-jx]');if(x){jr().x.splice(+x.dataset.jx,1);save();play('uncheck');deedSheet();deedCard();return}
+ if(e.target.closest('[data-d]'))jFresh=1;
+},true);
+$('dsbody').addEventListener('click',e=>{if(e.target.closest('[data-d]'))jCheck()});
+$('dsbody').addEventListener('submit',e=>{e.preventDefault();const t=$('jin').value.trim();if(!t){$('jin').focus();return}$('jin').value='';$('jin').blur();jAdd(t)});
+function jAdd(t){jr().x.push([TODAY,t.replace(/[<>"'&`]/g,'')]);save();play('slap');vib(12);jFresh=1;deedSheet();deedCard();$('dsh').querySelector('.pan').scrollTo({top:0,behavior:RM?'auto':'smooth'});toast('الله يتقبّل منك');jCheck()}
+/* ---------- how was your day ---------- */
+const faceS=(c,eyes,mouth,x='')=>svgW('0 0 64 64',V(El(32,32,28),c,2)+eyes+Ln(mouth,'#3a1a3c',3.400)+P(El(15,38,4.500,3)+El(49,38,4.500,3),'#ff7a8a','opacity=".45"')+x);
+const fE=P(El(22,27,3.600,4.600)+El(42,27,3.600,4.600),'#2b1636')+P(El(20.800,25.200,1.300)+El(40.800,25.200,1.300),'#fff');
+const FEEL={
+ happy:['فرحان','فرحانة','#ffd23f','#fff3c4',fE,'M20 39Q32 53 44 39'],
+ wow:['متحمس','متحمسة','#ff9d4a','#ffe6cf',P(starP(22,27,7,3.200)+starP(42,27,7,3.200),'#fffaf0','stroke="#3a1a3c" stroke-width="1.600" stroke-linejoin="round"'),'M22 40Q32 54 42 40Z'],
+ calm:['مرتاح','مرتاحة','#8fd98a','#e2f6df',Ln('M17 28q5 5 10 0M37 28q5 5 10 0','#2b1636',3.200),'M23 42Q32 48 41 42'],
+ tired:['تعبان','تعبانة','#b9a8f0','#ece6ff',Ln('M17 28h10M37 28h10','#2b1636',3.200),'M26 44Q32 40 38 44'],
+ sad:['زعلان','زعلانة','#7fc4f2','#e0f2ff',fE+P('M46 34q5 8 0 11q-5 -3 0 -11Z','#e8fbff','stroke="#3a86c0" stroke-width="1.200"'),'M22 47Q32 37 42 47'],
+ mad:['معصّب','معصّبة','#f58a7a','#ffe3de',fE+Ln('M15 18l11 5M49 18l-11 5','#2b1636',3.200),'M23 46Q32 40 41 46'],
+ worry:['قلقان','قلقانة','#7fd6cc','#dcf6f2',fE+Ln('M16 21l9 -4M48 21l-9 -4','#2b1636',2.800),'M20 44q4 -4 8 0t8 0t8 0']};
+const faceI=k=>{const f=FEEL[k];return faceS(f[2],f[4],f[5])};
+const FSAY={
+ happy:()=>gx('الله يديم فرحتك! قول الحمد لله، وخبّر أحد في البيت شنو اللي فرّحك','الله يديم فرحتك! قولي الحمد لله، وخبّري أحد في البيت شنو اللي فرّحك'),
+ wow:()=>gx('وناسة! شنو الشي اللي متحمس له؟ قوله لبابا أو ماما','وناسة! شنو الشي اللي متحمسة له؟ قوليه لبابا أو ماما'),
+ calm:()=>'الحمد لله على الراحة. يوم هادي مثل الحديقة',
+ tired:()=>gx('يعطيك العافية! اشرب ماي وارتاح شوي، والواجب ينتظر','يعطيك العافية! اشربي ماي وارتاحي شوي، والواجب ينتظر'),
+ sad:()=>gx('أنا معاك. عادي الواحد يزعل. قول لبابا أو ماما شنو صار، بيسمعونك','أنا معاك. عادي الواحد يزعل. قولي لبابا أو ماما شنو صار، بيسمعونك'),
+ mad:()=>gx('عادي نعصّب. خلّنا نتنفس مع بعض أول، بعدين نتكلم بهدوء','عادي نعصّب. خلّينا نتنفس مع بعض أول، بعدين نتكلم بهدوء'),
+ worry:()=>gx('اللي مخوّفك يصغر لما تقوله لأحد تحبه. قول لبابا أو ماما','اللي مخوّفك يصغر لما تقولينه لأحد تحبينه. قولي لبابا أو ماما')};
+const fl=()=>{const p=prof();return p.fl=p.fl||{}},fName=k=>gx(FEEL[k][0],FEEL[k][1]);
+function feelSheet(ask){
+ const t=fl()[TODAY];
+ if(ask||!t){csheet('كيف كان يومك؟',`<div class="cs-p">${pal('')}</div><div class="fcs">${Object.keys(FEEL).map(k=>`<button class="fc chunk" type="button" data-fl="${k}" style="--b:${FEEL[k][3]}">${faceI(k)}${fName(k)}</button>`).join('')}</div>${feelWeek()}`);return}
+ const low=['sad','mad','worry','tired'].includes(t);
+ csheet(fName(t)+' اليوم',`<div class="cs-p">${pal(low?'':'happy')}</div><p class="cs-say">${FSAY[t]()}</p>${low?`<button class="btn chunk" type="button" data-fb style="--c:#1f8f86">نتنفس مع بعض</button>`:''}<button class="btn chunk" type="button" data-fs style="--c:${low?'#c42a6c':'#1f8a4c'}">${gx('قول لبابا','قولي لبابا')}</button><button class="btn chunk" type="button" data-fa style="--c:#54406a">تغيّر شعوري</button>${feelWeek()}`);
+}
+const feelWeek=()=>`<div class="fwk">${week7().map((d,i)=>`<span>${fl()[d]?faceI(fl()[d]):'<i></i>'}${['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][i]}</span>`).join('')}</div>`;
+function breathe(){
+ let n=0,t=0;csheet('نتنفس مع بعض','<div class="brth"><i></i><b>جاهز؟</b></div><p class="cs-say">تابع الدائرة: تكبر ناخذ نفس، تصغر نطلّعه</p>');
+ const i=$('csbody').querySelector('.brth i'),b=$('csbody').querySelector('.brth b');b.textContent=gx('جاهز؟','جاهزة؟');
+ const go=()=>{if(n>=8){b.textContent='أحسنت!';play('phase');t=setTimeout(()=>feelSheet(),1600);return}const inn=n%2===0;i.classList.toggle('in',inn);b.textContent=inn?'خذ نفس':'طلّعه';tone(inn?330:262,0,1.6,'sine',sndOn()?.05:.0002);n++;t=setTimeout(go,4000)};
+ t=setTimeout(go,1300);csStop=()=>clearTimeout(t);
+}
+/* ---------- water and movement ---------- */
+const WG=6,wm=()=>{const p=prof();if(!p.wm||p.wm.d!==TODAY)p.wm={d:TODAY,c:0,m:0,at:0};return p.wm};
+const cupS=f=>svgW('0 0 44 56',P('M6 6H38L34 50C33 53 11 53 10 50Z','#eefaff','stroke="#7fb9cf" stroke-width="2.200" stroke-linejoin="round"')+(f?P('M8.500 18Q15 14 22 18T35.500 18L32.500 48C32 50.500 12 50.500 11.500 48Z','#4cb8ee')+P(El(17,30,2)+El(25,38,1.600),'#fff','opacity=".8"'):'')+Ln('M12 12l2 26','#fff',2.600,'opacity=".9"'));
+const fastNow=()=>{const h=hmd(new Date());if(!h||h[0]!==9)return false;const t=prToday(),n=nowH();return n>=t.fajr&&n<t.maghrib};
+function waterSheet(say){
+ const w=wm(),f=fastNow(),dn=w.c>=WG;
+ csheet('نشرب ماي مع بعض',`<div class="cs-p">${pal('')}</div><p class="cs-say">${say||(f?gx('رمضان كريم! إذا أنت صايم، الماي ينتظرك بعد أذان المغرب','رمضان كريم! إذا أنتِ صايمة، الماي ينتظرك بعد أذان المغرب'):dn?'ارتوينا اليوم، الحمد لله!':w.c?`شربنا ${ar(w.c)} من ${ar(WG)}. نكمّل؟`:'العصفور يشرب شوي شوي طول اليوم، وإحنا بعد!')}</p><div class="cups">${Array.from({length:WG},(_,i)=>cupS(i<w.c)).join('')}</div>${dn?'':`<button class="btn chunk" type="button" data-wd style="--c:#1765c0">${f?gx('مو صايم اليوم، شربت كوب','مو صايمة اليوم، شربت كوب'):'شربت كوب'}</button>`}`);
+}
+function drink(){
+ const w=wm(),n=Date.now();if(w.c>=WG)return;
+ if(n-(w.at||0)<6e5){play('tap');waterSheet('توّنا شربنا! نرتاح شوي ونرجع بعد '+ar(Math.max(1,Math.ceil((6e5-(n-w.at))/6e4)))+' دقايق');return}
+ w.c++;w.at=n;const pt=prof().pet;if(pt)pt.s.w=Math.min(100,pt.s.w+6);save();play('plink');vib(12);
+ waterSheet(w.c>=WG?'ارتوينا اليوم، الحمد لله!':'بسم الله… الحمد لله!');const s=$('csbody').querySelector('.cs-p .pet');if(s){s.classList.add('eat');setTimeout(()=>s.classList.remove('eat'),1300)}
+ if(w.c>=WG){starAward(TODAY+'-wt',1,'لأنك شربت ماي زين');setTimeout(()=>play('phase'),500)}
+}
+const MOVES=[['up','نمدّ إيدينا لفوق، أعلى أعلى!'],['side','نميل يمين ويسار مثل النخلة'],['jump','ننط في مكاننا'],['bal','نوقف على رجل وحدة'],['spin','نلف حول نفسنا بشويش']];
+function moveSheet(){
+ const w=wm();csheet('نتحرك مع بعض',`<div class="cs-p">${pal()}</div><p class="cs-say">${wNight()?'الحين وقت النوم. نتحرك باجر إن شاء الله':w.m?'تحركنا اليوم! نعيدها؟':`${ar(5)} حركات، كل وحدة ${ar(15)} ثانية. وقّف في مكان فاضي`}</p>${wNight()?'':'<button class="btn chunk" type="button" data-mg style="--c:#c9541c">يلا نبدأ</button>'}`);
+}
+function moveGo(){
+ let i=0,s=15,t=0;const C=2*Math.PI*106;
+ csheet('نتحرك مع بعض',`<div class="mring"><svg viewBox="0 0 230 230">${P(El(115,115,106),'none','stroke="#f0dfc4" stroke-width="12"')}<circle class="r" cx="115" cy="115" r="106" fill="none" stroke="#e8702a" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="mv">${pal()}</div></div><p class="mstep" role="status"></p><div class="mdots">${MOVES.map(()=>'<i></i>').join('')}</div>`);
+ const B=$('csbody'),r=B.querySelector('.r'),mv=B.querySelector('.mv'),p=B.querySelector('.mstep'),d=B.querySelectorAll('.mdots i');
+ const set=()=>{mv.className='mv '+MOVES[i][0];p.textContent=MOVES[i][1];d.forEach((x,k)=>x.classList.toggle('on',k<=i));play('phase')};set();
+ t=setInterval(()=>{s--;r.style.strokeDashoffset=C*(1-s/15);if(s<=3&&s>0)play('tick');if(s>0)return;i++;s=15;
+  if(i<MOVES.length){r.style.strokeDashoffset=0;set();return}
+  clearInterval(t);csStop=null;const w=wm(),first=!w.m;w.m=1;save();play('done');if(first){starAward(TODAY+'-mv',1,'لأنك تحركت');addXp(5)}
+  csheet('ما شاء الله عليك!',`<div class="cs-p">${pal()}</div><p class="cs-say">خلّصنا كل الحركات! اشرب شوية ماي</p><button class="btn chunk" type="button" data-go3="water" style="--c:#1765c0">الماي</button>`);
+ },1000);csStop=()=>clearInterval(t);
+}
+$('csbody').addEventListener('click',e=>{
+ const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-fl]')){fl()[TODAY]=b.dataset.fl;save();play('phase');vib(10);feelSheet();return}
+ if(q('[data-fa]')){play('tap');feelSheet(1);return}if(q('[data-fb]')){play('tap');breathe();return}
+ if(q('[data-fs]')){play('tap');tellBaba('أنا '+prof().name+'، اليوم كنت '+fName(fl()[TODAY])+'. أبي أسولف لك عن يومي');return}
+ if(q('[data-wd]')){drink();return}if(q('[data-mg]')){play('tap');moveGo();return}
+ if(b=q('[data-go3]')){play('tap');CORN[b.dataset.go3][3]();return}
+ if(b=q('[data-qb]')){const id=b.dataset.qb;qBuy(DECOR.find(d=>d.id===id),()=>{if(pgAt==='hall')pg('hall');plqOpen(id)});return}
+ if(b=q('[data-qh]')){const pr=prof(),id=b.dataset.qh;pr.room=pr.room||{};pr.room.name=pr.room.name===id?'':id;save();play('tick');roomDeco();if(pgAt==='hall')pg('hall');toast(pr.room.name?'تعلّقت اللوحة في الغرفة':'نزّلنا اللوحة');plqOpen(id);return}
+});
+/* ---------- the corner on the home page ---------- */
+const CORN={
+ feel:['كيف كان يومك؟','#fff0c9',()=>{const t=fl()[TODAY];return [faceI(t||'happy'),t?fName(t)+' اليوم':'اختر الوجه اللي يشبهك']},()=>feelSheet()],
+ water:['نشرب ماي','#dcf1ff',()=>[svgW('-4 0 52 56',cupS(wm().c>0).replace(/<\/?svg[^>]*>/g,'')),wm().c>=WG?'ارتوينا، الحمد لله!':ar(wm().c)+' من '+ar(WG)+' أكواب'],()=>waterSheet()],
+ move:['نتحرك','#ffe6d6',()=>[toolI('shoes'),wm().m?'تحركنا اليوم!':ar(5)+' حركات سريعة'],()=>moveSheet()],
+ hall:['جدار الأنوار','#d6f0ec',()=>[plqS(NQ[Math.max(0,NQ.findIndex(q=>q[0]===(prof().room||{}).name))]),'لوحاتك: '+ar(qCount())+' من '+ar(14)],()=>pg('hall')]};
+function corner(){$('corn').innerHTML=Object.keys(CORN).map(k=>{const c=CORN[k],[pic,s]=c[2]();return `<button class="cort chunk" type="button" data-cr="${k}" style="--b:${c[1]}">${pic}<span><b>${c[0]}</b><small>${s}</small></span></button>`}).join('')}
+$('corn').addEventListener('click',e=>{const b=e.target.closest('[data-cr]');if(!b)return;play('pop');CORN[b.dataset.cr][3]()});
+const _showC=show;show=function(v){_showC(v);if(v==='home')corner()};
+/*corner-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-22f',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-23a',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -3828,7 +4172,7 @@ async function freshApp(){
 }
 function checkVer(){
  if(!WEB)return;liveVer().then(v=>{
-  if(!v||v===VER||sessionStorage.getItem('anwar-up')===v||cg.run||sea.run||$('rp')||$('bksh').classList.contains('on'))return;
+  if(!v||v===VER||sessionStorage.getItem('anwar-up')===v||cg.run||sea.run||$('rp')||$('bksh').classList.contains('on')||$('cssh').classList.contains('on')||$('pg').classList.contains('on')||$('dsh').classList.contains('on'))return;
   sessionStorage.setItem('anwar-up',v);freshApp()}).catch(()=>{});
 }
 $('ever').innerHTML='النسخة <bdi dir="ltr">'+VER+'</bdi>';
@@ -3842,14 +4186,14 @@ try{if(WEB&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
 }).catch(()=>{})}catch(e){}
 /* once after a big update: show what is new */
-const NEWS='island';
+const NEWS='corner';
 function news(){
  if(localStorage.getItem('anwar-news')===NEWS)return;
  if(document.querySelector('.ov.on')){setTimeout(news,600);return}
  localStorage.setItem('anwar-news',NEWS);
- gmOpen(`<h2>جديد! جزيرة كاملة لك</h2><span class="newg"></span><p class="gmres">مزرعة وبحر وسوق و٧ ألعاب وحيوانات جديدة</p><button class="btn chunk" type="button" data-isle style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+ gmOpen(`<h2>جديد! ركنك اليوم</h2><span class="newq">${['q3','q2','q5'].map(k=>plqS(NQ.find(q=>q[0]===k))).join('')}</span><p class="gmres">لوحات بأسماء المعصومين عليهم السلام، جرّة الخير، وكيف كان يومك</p><button class="btn chunk" type="button" data-cornr style="--c:#1f8a4c">يلا نشوفها</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
 }
-$('gmov').addEventListener('click',e=>{if(e.target.closest('[data-isle]')){play('whoosh');gmClose();world('map')}});
+$('gmov').addEventListener('click',e=>{if(e.target.closest('[data-cornr]')){play('whoosh');gmClose();show('home');$('corn').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
 }
 </script>
