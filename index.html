@@ -393,6 +393,9 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px so
   <div class="book" id="book"></div>
   <div class="gd-sum"><button class="btn chunk" id="gsum" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ملخص الأسبوع لبابا</button></div>
 </section>
+<!--<lay-h>-->
+<section class="view" id="v-learn"></section>
+<!--</lay-h>-->
 </div>
 
 <!-- ================= TABS ================= -->
@@ -1795,6 +1798,111 @@ button.plot:active{transform:scale(.95)}
 .ride.jmp{animation:rjp .5s ease-out!important}@keyframes rjp{40%{transform:translateY(-16px) rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.tour *{animation:none!important}}
 /*fun>*/
+</style>
+<style>
+/*<lay*/
+/* ================= CALM LAYOUT: five places, one task at a time ================= */
+.tabs nav{grid-template-columns:repeat(2,minmax(0,1fr)) 84px repeat(2,minmax(0,1fr));align-items:end;gap:2px;padding:6px 8px}
+.tab{font-size:13px;min-height:60px}
+.tab[data-v=world]{position:relative;min-height:60px;padding-top:40px;color:#0f5d7d}
+.tab[data-v=world] .ti{position:absolute;top:-26px;left:50%;width:68px;height:68px;margin-left:-34px;border-radius:50%;overflow:hidden;background:#2fa9cf;border:4px solid #fffaf0;box-shadow:0 5px 0 rgba(59,20,64,.2),0 12px 20px -10px rgba(59,20,64,.5);transition:transform .15s ease-out}
+.tab[data-v=world] .ti svg{width:100%;height:100%;display:block}
+.tab[data-v=world][aria-selected=true] .ti{transform:none!important;animation:none!important}
+.tab[data-v=world] .ti svg{transform:none!important;animation:none!important}
+.tab[data-v=world]:active .ti{transform:translateY(4px) scale(.97)}
+.tab[data-v=world][aria-selected=true]{background:none}
+.tab[data-v=world][aria-selected=true] .ti{border-color:#ffd23f}
+.tab[data-v=world] em{position:absolute;top:-28px;inset-inline-start:4px;z-index:1;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#d92f4b;color:#fff;font:800 14px/24px "Baloo Bhaijaan 2",sans-serif;text-align:center}
+body.onmap .tabs{z-index:21}
+body.onmap .wbar .wback{display:none}
+body.onmap .wrld #wbody{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+
+/* home */
+#v-home .hero>svg{margin-top:-88px}
+/* a grown plant needs the sky above it */
+.tall #v-home .hero>svg{margin-top:-36px}
+#v-home .sheetm{display:flex;flex-direction:column;padding-bottom:18px}
+#v-home .sheetm>*{order:5}
+#lans{order:1!important}#th{order:2!important}#tasks{order:3!important}#occ{order:4!important}#hdoor{order:3!important}
+#v-home .cor{order:6}#v-home .wkbox{order:7}
+#v-home #deedc{display:none}
+#v-home #th{margin:12px 2px 0;font-size:20px}
+#v-home #th.now{display:none}
+#lans .lan{padding:0 2px 8px}
+#lans .lan b{margin-top:1px;padding:3px 9px;border-radius:12px;font-size:13px;line-height:1.35;white-space:nowrap}
+#lans .lan svg{width:min(14.5vw,58px)}
+#lans .lan.cur b{background:#3a1f4a;color:#fff}
+#tasks{display:block;margin-top:8px}
+#tasks .task{display:none}
+#tasks .task.cur{display:grid;animation:tkin .32s cubic-bezier(.2,.9,.3,1)}
+#tasks .task.cur.stamp{animation:none}
+@keyframes tkin{from{transform:translateY(10px);opacity:.2}}
+#hdoor{display:none;margin-top:10px}
+.alldone #hdoor{display:flex}
+#v-home .occ{margin-top:12px;padding:8px 10px;gap:10px;border-radius:20px}
+#v-home .occ .oi{width:44px;height:44px}
+#v-home .occ :is(p,.occ-more){display:none}
+#v-home .occ b{font-size:14.5px}
+#v-home .cor{margin-top:20px}
+#v-home .cor .sec{margin:0 2px 8px;font-size:20px}
+#v-home .corg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+#v-home .cort{grid-template-columns:none;justify-items:center;align-content:start;gap:4px;min-height:0;padding:10px 4px 9px;border-radius:22px;text-align:center;background:#fff;box-shadow:0 4px 0 #eadfcb}
+#v-home .cort svg{width:46px;height:48px}
+#v-home .cort b{font:800 14px/1.3 "Baloo Bhaijaan 2",sans-serif}
+#v-home .cort small{font-size:12px;margin:0;line-height:1.3}
+#v-home .cort.ok{background:#e4f5e6;box-shadow:0 4px 0 #bfe0c5}
+#v-home .wkbox{margin-top:20px;padding:12px 14px 14px;background:#fff;border-color:#eadfcb}
+#v-home .prog{display:block;width:100%;text-align:start}
+#v-home .prog>button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:start}
+#v-home .prog h2{flex:1;font-size:20px}
+#v-home .prog svg{width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.wkopen #v-home .prog svg{transform:rotate(180deg)}
+body:not(.wkopen) #v-home :is(#strk,#dh,#days){display:none}
+/* weekend: its own list leads, last week's lanterns wait inside the week box */
+.wkend #wec{order:0!important}
+.wkend #wec.wec{margin-top:8px;padding:0;background:none;border:0;box-shadow:none}
+.wkend .sheetm{padding-top:18px}
+body.wkend:not(.wkopen) :is(#lans,#tasks,#th,#hdoor){display:none!important}
+.wkend.wkopen #v-home :is(#lans,#tasks,#th){order:8!important}.wkend.wkopen #lans{margin-top:18px}
+.wkend.wkopen #hdoor{order:9!important}
+.bkdot #v-home .top::after{content:"";position:absolute;top:calc(8px + env(safe-area-inset-top,0px));inset-inline-start:10px;width:18px;height:18px;border-radius:50%;background:#d92f4b;border:3px solid #fff}
+#sheet .bkrem{margin:4px 0 14px}
+
+/* friend */
+#wdoor{display:none!important}
+.care .p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.care .p3 .ptwr{display:flex;flex-direction:column;gap:2px;width:auto;margin:0;min-height:72px;padding:9px 4px;font:800 15px/1.3 "Baloo Bhaijaan 2",sans-serif;background:#fff;color:var(--ink);--d:#eadfcb;box-shadow:0 4px 0 #eadfcb}
+.care .p3 .ptwr svg{width:28px;height:28px;color:#c42a6c}
+
+/* lights: everything we read, learn and watch */
+.b-learn{background:#fffaf0}
+#v-learn{padding-bottom:18px}
+.ln-top{position:relative;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 30px;background:#14626b;color:#fff;overflow:hidden}
+.ln-top>svg.pt{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.ln-top>*{position:relative}
+.ln-top h1{font-size:36px;line-height:1.4;color:#ffe9a8}
+.ln-had{display:block;width:100%;margin-top:8px;padding:16px 16px 14px;border-radius:24px;text-align:center;background:#fffaf0;color:var(--ink);--d:#0a3d44;box-shadow:0 5px 0 #0a3d44}
+.ln-had small{display:block;font-weight:800;font-size:13.5px;color:#0f6a62}
+.ln-had q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;quotes:none;font:700 23px/1.75 Amiri,serif;margin:4px 0}
+.ln-had span{font-weight:700;font-size:14px;color:#2b4a9a}
+.ln-had i{display:inline-block;font-style:normal;margin-top:10px;padding:8px 20px;border-radius:14px;background:#0f6a62;color:#fff;font-weight:800;font-size:15px}
+.ln-b{position:relative;margin-top:-16px;padding:2px 16px 0;border-radius:28px 28px 0 0;background:#fffaf0}
+.ln-b h2{margin:20px 4px 10px;font-size:22px;line-height:1.4}
+.ln-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ln-r.one{grid-template-columns:minmax(0,1fr)}
+.lt{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;padding:14px 8px 12px;text-align:center;border-radius:24px;background:#fff;--d:#eadfcb;box-shadow:0 4px 0 #eadfcb}
+.lt svg{width:66px;height:66px;overflow:visible}
+.lt b{margin-top:6px;font:400 19px/1.3 Lalezar,sans-serif}
+.lt small{font-size:13px;font-weight:700;line-height:1.35;color:var(--soft)}
+.ln-r.one .lt{grid-template-columns:66px minmax(0,1fr);justify-items:start;align-items:center;column-gap:14px;padding:12px 16px;text-align:start}
+.ln-r.one .lt b{margin:0;align-self:end}.ln-r.one .lt small{align-self:start}
+.ln-r.one .lt svg{grid-row:1/3}
+.view.on:has(>.lback){display:flow-root}
+.lback{display:flex;align-items:center;gap:6px;position:relative;z-index:2;min-height:44px;margin:calc(12px + env(safe-area-inset-top,0px)) 16px -8px;padding:6px 16px 6px 18px;border-radius:16px;font-weight:800;font-size:15px;background:#fffaf0;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.lback svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+:root.mourn .ln-top{background:#2a2438}:root.mourn .ln-had{box-shadow:0 5px 0 #17131f}
+@media (prefers-reduced-motion:reduce){#tasks .task.cur{animation:none}}
+/*lay>*/
 </style>
 <div class="ov splash sky-bg" id="splash" role="dialog" aria-label="ترحيب"><div class="spin"><div class="spch" id="spch"></div><small id="sgreet"></small><h1 id="sname"></h1><p id="sline"></p></div></div>
 
@@ -5117,7 +5225,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-24b',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-24c',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -5519,13 +5627,104 @@ function rideGo(k){
 const _livWorldF=livWorld;livWorld=function(){_livWorldF();if(wAt!=='map'||MOURN)return;const L=$('wbody').querySelector('.liv');if(L)L.insertAdjacentHTML('beforeend',`<button class="fbag rbtn" type="button" data-ride>${svgW('0 0 40 40',P(El(10,28,7.500),'none','stroke="#2a2433" stroke-width="2.600"')+P(El(30,28,7.500),'none','stroke="#2a2433" stroke-width="2.600"')+Ln('M10 28L17 15H27L30 28M17 15L21 28H10M27 15L25 9H21','#e2445c',2.600))}<span>جولة</span></button>`)};
 $('wbody').addEventListener('click',e=>{if(!e.target.closest('[data-ride]'))return;e.stopImmediatePropagation();if(wNight()){play('uncheck');toast('صديقك نايم. نركب باجر');return}play('pop');rideOpen()},true);
 /*fun-js>*/
+/*<lay-js*/
+/* ================= CALM LAYOUT: five places, one task at a time ================= */
+const LAY_SUB={tasbih:'learn',hadith:'learn',vids:'learn'};
+let layFrom='learn',layTk=-1,laySel=-1,layT=0;
+const islI=()=>svgW('0 0 68 68',P('M0 0H68V68H0Z','#2fa9cf')+P('M0 0H68V24H0Z','#a5e2f5')+P(El(52,13,6,6),'#ffd23f')+P(El(34,52,31,18),'#fbe0a3')+P(El(34,50,26,14),'#74c95a')+Ln('M23 47C24 36 22 28 26 20','#a8672f',4)+P('M26 20C18 12 10 14 8 22C15 18 20 19 26 20C20 21 15 26 15 33C20 27 24 24 26 20C28 25 32 29 38 30C37 23 32 19 26 20C32 15 38 16 42 21C41 12 32 11 26 20Z','#2f9a4d')+P('M38 34H56V50H38Z','#f0d3a0','stroke="#8a5a2c" stroke-width="1.6"')+P('M38 34V30H42V33H45V30H49V33H52V30H56V34Z','#f0d3a0','stroke="#8a5a2c" stroke-width="1.6"')+P('M44 50V44Q47 39 50 44V50Z','#7a4322'));
+/* ---------- the bar ---------- */
+(()=>{
+ const T=(v,n,t,d)=>`<button class="tab" role="tab" data-v="${v}" aria-selected="false" type="button" style="--t:${t};--td:${d}"><i class="ti"></i>${n}</button>`;
+ $('tabs').innerHTML=T('home','يومي','#6ccb4f','#1f7a35')+T('pet','صديقي','#ff9cc6','#c42a6c')+T('world','الجزيرة','#7fd0ff','#0f5d7d')+T('learn','الأنوار','#ffd23f','#7d5600')+T('garden','حديقتي','#ff9cc6','#c42a6c');
+ TABART.world=islI;
+ TABART.learn=()=>TABART.hadith();
+ tabPetKey='';tabArt();
+ [['hadith'],['tasbih'],['vids']].forEach(([v])=>$('v-'+v).insertAdjacentHTML('afterbegin','<button class="lback" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>'));
+ document.addEventListener('click',e=>{if(e.target.closest('.lback')){play('close');show(layFrom)}});
+ /* the week box folds */
+ const pr=document.querySelector('#v-home .prog');pr.innerHTML=`<button type="button" id="wkt" aria-expanded="false">${pr.innerHTML}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>`;
+ $('wkt').onclick=()=>{const o=document.body.classList.toggle('wkopen');layOpen=o;$('wkt').setAttribute('aria-expanded',o);play('tap');if(o)$('wkt').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
+ /* backup reminder lives in the profile, a dot on the picture points to it */
+ $('sheet').querySelector('.pan h2').after($('bkrem'));
+ $('bkrem').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b&&b.dataset.bk==='1')$('sheet').classList.remove('on')},true);
+ /* the three things you do in the pet's room sit in one row */
+ $('ptwr').insertAdjacentHTML('beforebegin','<div class="p3" id="p3"></div>');
+ $('p3').append($('ptwr'),$('ptdc'));
+ $('ptdc').lastChild.textContent='الديكور';
+ $('p3').insertAdjacentHTML('beforeend','<button class="btn chunk ptwr" id="ptdr" type="button"><svg viewBox="0 0 24 24"><path d="M4 20l1.500-5L16 4.500l3.500 3.500L9 18.500zM13.500 7l3.500 3.500"/></svg>الرسم</button>');
+ $('ptdr').onclick=()=>{play('pop');CORN.draw[3]()};
+})();
+let layOpen=false;
+function layNav(){
+ const v=wAt?'world':LAY_SUB[cur]||cur;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+ document.body.classList.toggle('onmap',wAt==='map');
+ const t=document.querySelector('.tab[data-v=world]'),n=S.a&&S.p[S.a]?ripeN()+orders().filter(canFill).length:0;let em=t.querySelector('em');
+ if(n&&!wAt){if(!em){em=document.createElement('em');t.append(em)}em.textContent=ar(n)}else if(em)em.remove();
+}
+$('tabs').addEventListener('click',e=>{
+ const t=e.target.closest('.tab');if(!t)return;const v=t.dataset.v;
+ if(v==='world'){e.stopImmediatePropagation();if(!wAt){play('door');vib(6);world('map')}return}
+ if(wAt){e.stopImmediatePropagation();play('whoosh');vib(6);worldClose();if(v!==cur)show(v)}
+},true);
+const _worldY=world;world=function(at){_worldY(at);layNav();if(wAt==='map')$('wbody').scrollTop=1e5};
+const _worldCloseY=worldClose;worldClose=function(){_worldCloseY();layNav()};
+const _showY=show;show=function(v){
+ if(LAY_SUB[v]&&!LAY_SUB[cur])layFrom=cur;
+ _showY(v);document.body.classList.toggle('wkopen',layOpen);
+ if(v==='learn'){root.style.backgroundColor='#fffaf0';$('tc').setAttribute('content',MOURN?'#2a2438':'#14626b');learn()}
+ if(v==='home')layHome();
+ layNav();
+};
+/* ---------- home: the lanterns choose, one card shows ---------- */
+function layMark(){
+ const w=wk(prof(),WK),d=w.d[sel];if(laySel!==sel){laySel=sel;layTk=-1}
+ let i=layTk>=0&&layTk<d.length?layTk:d.findIndex(x=>!x);
+ document.body.classList.toggle('alldone',i<0);
+ $('tasks').querySelectorAll('.task').forEach((t,k)=>t.classList.toggle('cur',k===i));
+ $('lans').querySelectorAll('.lan').forEach((t,k)=>t.classList.toggle('cur',k===i));
+ $('th').classList.toggle('now',sel===today);
+}
+const _tasksY=tasks;tasks=function(st){
+ _tasksY(st);clearTimeout(layT);
+ if(st>=0){layTk=st;layT=setTimeout(()=>{layTk=-1;if(cur==='home')layMark()},1500)}
+ layMark();
+};
+$('lans').addEventListener('click',e=>{const b=e.target.closest('.lan');if(!b)return;e.stopImmediatePropagation();clearTimeout(layT);play('tap');b.classList.remove('sw');void b.offsetWidth;b.classList.add('sw');layTk=+b.dataset.ln;layMark()},true);
+function layHome(){document.body.classList.toggle('tall',vis(wk(prof(),WK))>=12);document.body.classList.toggle('wkend',!!WEEKEND[dow]);$('hdoor').classList.add('chunk');layMark();placeBub(vis(wk(prof(),WK)))}
+const _bkRemindY=bkRemind;bkRemind=function(){_bkRemindY();document.body.classList.toggle('bkdot',!$('bkrem').hidden)};
+/* four small things for every day */
+corner=function(){
+ const n=jNow(),L=[['feel','شعوري',CORN.feel[2]()[0],fl()[TODAY]?fName(fl()[TODAY]):'اختر وجهك',!!fl()[TODAY]],
+  ['water','الماي',CORN.water[2]()[0],ar(wm().c)+' من '+ar(WG),wm().c>=WG],
+  ['move','الحركة',CORN.move[2]()[0],wm().m?'تحركنا!':ar(5)+' حركات',!!wm().m],
+  ['jar','جرّة الخير',jarS(n.cur),todayDeeds().length?'اليوم: '+ar(todayDeeds().length):'أضف خير',todayDeeds().length>0]];
+ $('corn').innerHTML=L.map(([k,t,p,s,ok])=>`<button class="cort chunk${ok?' ok':''}" type="button" data-cr="${k}">${p}<span><b>${t}</b><small>${s}</small></span></button>`).join('');
+};
+CORN.jar=['جرّة الخير','#fff',()=>[jarS(jNow().cur),''],()=>deedSheet()];
+const _deedCardY=deedCard;deedCard=function(){_deedCardY();if(cur==='home')corner()};
+/* ---------- lights: read, learn, watch ---------- */
+function learn(){
+ hadith();
+ const c=(k,n,s)=>{const [p,d]=CORN[k][2]();return tile(k,p,n||CORN[k][0],s||d)},tile=(k,p,n,s)=>`<button class="lt chunk" type="button" data-ln="${k}">${p}<b>${n}</b><small>${s}</small></button>`,
+ I=k=>svgW('0 0 40 40',TABART[k]()),st=starP(30,30,26,18,8);
+ $('v-learn').innerHTML=`<div class="ln-top"><svg class="pt" aria-hidden="true"><defs><pattern id="lnp" width="60" height="60" patternUnits="userSpaceOnUse"><path d="${st}" fill="none" stroke="#fff" stroke-width="1.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#lnp)"/></svg><h1>الأنوار</h1>
+ <button class="ln-had chunk" type="button" data-ln="hadith"><small>حديث اليوم</small><q></q><span></span><br><i>اقرأ الحديث والدعاء</i></button></div>
+ <div class="ln-b"><h2>كل يوم</h2><div class="ln-r">${tile('tasbih',I('tasbih'),'تسبيح الزهراء','عليها السلام')}${c('sur')}</div>
+ <h2>نتعلّم</h2><div class="ln-r">${c('pray')}${c('map')}${c('hall')}${c('cal')}</div>
+ <h2>نشوف</h2><div class="ln-r one">${tile('vids',I('vids'),'مكتبة الفيديو','قصائد وقصص اختارها لك بابا')}</div></div>`;
+ $('v-learn').querySelector('q').textContent=$('htext').textContent;$('v-learn').querySelector('.ln-had span').textContent=$('hwho').textContent;
+}
+$('v-learn').addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!b)return;const k=b.dataset.ln;if(LAY_SUB[k]){play(k==='hadith'?'page':'whoosh');show(k)}else{play('pop');CORN[k][3]()}});
+const _pgCloseY=pgClose;pgClose=function(){_pgCloseY();if(!pgAt&&cur==='learn')learn()};
+/*lay-js>*/
 /* once after a big update: show what is new */
-const NEWS='fun2';
+const NEWS='lay1';
 function news(){
  if(MOURN||localStorage.getItem('anwar-news')===NEWS)return;
  if(document.querySelector('.ov.on')){setTimeout(news,600);return}
  localStorage.setItem('anwar-news',NEWS);
- gmOpen(`<h2>بيوت من الأحساء!</h2><div class="rdg">${['najd','hasa','tent'].map(k=>`<span class="rdc">${hsPic(k)}</span>`).join('')}</div><p class="gmres">اختر بيت لصديقك من ديكور الغرفة: بيت النخل، بيت حساوي، بيت جبل القارة أو بيت الشجرة. ولبّسه طقم كامل وشوف حركته السرية! وفي الجزيرة اضغط «جولة» واركب الدراجة أو القارب أو الجمل</p><button class="btn chunk" type="button" data-nrm style="--c:#c42a6c">يلا لصديقي</button><button class="btn chunk" type="button" data-nisl style="--c:#1f8a4c">يلا الجزيرة</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+ gmOpen(`<h2>رتّبنا الحديقة!</h2><div class="rdg">${['world','learn'].map(k=>`<span class="rdc">${svgW('0 0 '+(k==='world'?'68 68':'40 40'),TABART[k]().replace(/^<svg[^>]*>|<\/svg>$/g,''))}</span>`).join('')}</div><p class="gmres">الجزيرة صارت في النص تحت، بضغطة وحدة. اضغط أي فانوس وتطلع لك مهمته. والتسبيح والحديث والسور والفيديو كلها في «الأنوار»، ولوحة الرسم عند صديقك</p><button class="btn chunk" type="button" data-nisl style="--c:#1f8a4c">يلا الجزيرة</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">تمام</button>`);
 }
 $('gmov').addEventListener('click',e=>{if(e.target.closest('[data-nrm]')){play('door');gmClose();show('pet')}});
 $('gmov').addEventListener('click',e=>{const b=e.target.closest('[data-npv]');if(b){pv('h',b.dataset.npv);vib(8);const q=b.querySelector('.pet');q.classList.remove('hop');void q.getBBox();q.classList.add('hop');return}if(e.target.closest('[data-nisl]')){play('door');gmClose();world('map')}});
