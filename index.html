@@ -1552,10 +1552,12 @@ button.plot:active{transform:scale(.95)}
 .dtl button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:62px;border-radius:18px;background:#fff1da;font-weight:800;font-size:12px}
 .dtl svg{width:28px;height:28px}
 .dtl button[aria-pressed=true]{background:#ffe0e8;box-shadow:inset 0 0 0 3px #e8467f}
-.dtp{display:flex;gap:8px;overflow:auto hidden;margin-inline:-12px;padding:2px 12px 8px;scrollbar-width:none}
-.dtp button{flex:none;width:82px;height:72px;padding:4px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:800;font-size:13px}
+.dtp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 0 12px}
+.dtp button{height:72px;padding:4px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:800;font-size:13px}
 .dtp button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #7a55e0}
 .dtp svg,.dtp img{width:100%;height:100%;display:block}
+/* on a computer the tools sit beside the board, so all of it fits one screen */
+@media (min-width:860px){.drw{display:grid;grid-template-columns:min(560px,calc((100dvh - 120px)*1.2)) 360px;grid-template-rows:repeat(3,auto) 1fr;justify-content:center;column-gap:28px;max-width:none}.drw .dcv{grid-row:1/5;align-self:start}.drw>:is(.pal,.dtl,.dtp,#dsave){grid-column:2;align-self:start}.drw>:is(.wh,#dgal){grid-column:1/-1}}
 .dgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .dgal button{padding:5px;border-radius:12px;background:#c98a4e;box-shadow:0 6px 10px -5px rgba(59,20,64,.6)}.dgal button.on{background:#ffc93c}
 .dgal img,.dbig img{display:block;width:100%;aspect-ratio:6/5;border-radius:7px;background:#fff}
@@ -5225,7 +5227,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-24c',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-24d',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
