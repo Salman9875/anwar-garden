@@ -1833,15 +1833,17 @@ button.plot:active{transform:scale(.95)}
 /* ================= CALM LAYOUT: five places, one task at a time ================= */
 .tabs nav{grid-template-columns:repeat(2,minmax(0,1fr)) 84px repeat(2,minmax(0,1fr));align-items:end;gap:2px;padding:6px 8px}
 .tab{font-size:13px;min-height:60px}
-.tab[data-v=world]{position:relative;min-height:60px;padding-top:40px;color:#0f5d7d}
-.tab[data-v=world] .ti{position:absolute;top:-26px;left:50%;width:68px;height:68px;margin-left:-34px;border-radius:50%;overflow:hidden;background:#2fa9cf;border:4px solid #fffaf0;box-shadow:0 5px 0 rgba(59,20,64,.2),0 12px 20px -10px rgba(59,20,64,.5);transition:transform .15s ease-out}
-.tab[data-v=world] .ti svg{width:100%;height:100%;display:block}
-.tab[data-v=world][aria-selected=true] .ti{transform:none!important;animation:none!important}
-.tab[data-v=world] .ti svg{transform:none!important;animation:none!important}
-.tab[data-v=world]:active .ti{transform:translateY(4px) scale(.97)}
-.tab[data-v=world][aria-selected=true]{background:none}
-.tab[data-v=world][aria-selected=true] .ti{border-color:#ffd23f}
-.tab[data-v=world] em{position:absolute;top:-28px;inset-inline-start:4px;z-index:1;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#d92f4b;color:#fff;font:800 14px/24px "Baloo Bhaijaan 2",sans-serif;text-align:center}
+.tab[data-v=home]{position:relative;min-height:60px;padding-top:40px;color:#1f7a35}
+.tab[data-v=home] .ti{position:absolute;top:-26px;left:50%;width:68px;height:68px;margin-left:-34px;border-radius:50%;overflow:hidden;background:linear-gradient(#bfeaff,#e9f9ff);border:4px solid #fffaf0;box-shadow:0 5px 0 rgba(59,20,64,.2),0 12px 20px -10px rgba(59,20,64,.5);transition:transform .15s ease-out}
+.tab[data-v=home] .ti svg{width:100%;height:100%;display:block;padding:7px}
+.tab[data-v=home][aria-selected=true] .ti{transform:none!important;animation:none!important}
+.tab[data-v=home] .ti svg{transform:none!important;animation:none!important}
+.tab[data-v=home]:active .ti{transform:translateY(4px) scale(.97)}
+.tab[data-v=home][aria-selected=true]{background:none}
+.tab[data-v=home][aria-selected=true] .ti{border-color:#ffd23f}
+.tab[data-v=world]{position:relative}
+.tab[data-v=world] .ti svg{border-radius:10px;overflow:hidden}
+.tab[data-v=world] em{position:absolute;top:-4px;inset-inline-start:4px;z-index:1;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#d92f4b;color:#fff;font:800 14px/24px "Baloo Bhaijaan 2",sans-serif;text-align:center}
 body.onmap .tabs{z-index:21}
 body.onmap .wbar .wback{display:none}
 body.onmap .wrld #wbody{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
@@ -1850,6 +1852,8 @@ body.onmap .wrld #wbody{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 #v-home .hero>svg{margin-top:-88px}
 /* a grown plant needs the sky above it */
 .tall #v-home .hero>svg{margin-top:-36px}
+/* a short computer window: less sky, so the lanterns and the task show without scrolling */
+@media (min-width:500px) and (max-height:820px){#v-home .hero>svg{margin-top:-250px}.tall #v-home .hero>svg{margin-top:-150px}}
 #v-home .sheetm{display:flex;flex-direction:column;padding-bottom:18px}
 #v-home .sheetm>*{order:5}
 #lans{order:1!important}#th{order:2!important}#tasks{order:3!important}#occ{order:4!important}#hdoor{order:3!important}
@@ -5257,7 +5261,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-24e',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-24f',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -5667,7 +5671,7 @@ const islI=()=>svgW('0 0 68 68',P('M0 0H68V68H0Z','#2fa9cf')+P('M0 0H68V24H0Z','
 /* ---------- the bar ---------- */
 (()=>{
  const T=(v,n,t,d)=>`<button class="tab" role="tab" data-v="${v}" aria-selected="false" type="button" style="--t:${t};--td:${d}"><i class="ti"></i>${n}</button>`;
- $('tabs').innerHTML=T('home','يومي','#6ccb4f','#1f7a35')+T('pet','صديقي','#ff9cc6','#c42a6c')+T('world','الجزيرة','#7fd0ff','#0f5d7d')+T('learn','الأنوار','#ffd23f','#7d5600')+T('garden','حديقتي','#ff9cc6','#c42a6c');
+ $('tabs').innerHTML=T('world','الجزيرة','#7fd0ff','#0f5d7d')+T('pet','صديقي','#ff9cc6','#c42a6c')+T('home','يومي','#6ccb4f','#1f7a35')+T('learn','الأنوار','#ffd23f','#7d5600')+T('garden','حديقتي','#ff9cc6','#c42a6c');
  TABART.world=islI;
  TABART.learn=()=>TABART.hadith();
  tabPetKey='';tabArt();
