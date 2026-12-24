@@ -2043,7 +2043,7 @@ const ACCART={
   bowtie:()=>G('translate(0 9)',bowS('#2f8fe8',.95)+P(El(-13,-3,1.8)+El(-12,4,1.8)+El(13,-3,1.8)+El(12,4,1.8),'#fff')),
   medal:()=>Ln('M-32 -5C-22 12 -8 20 0 24M32 -5C22 12 8 20 0 24','#2f8fe8',6.5)+Ln('M-32 -5C-22 12 -8 20 0 24M32 -5C22 12 8 20 0 24','#fff',1.6)+P(El(0,32,14),'url(#aGold)','stroke="#a8630c" stroke-width="2"')+P(starP(0,32,9.4,4.2),'#fff6cf','stroke="#c98212" stroke-width="1"'),
   bandana:(m)=>{const c=m?'#231c2c':'#1fa38c';return V('M-40 -8C-22 5 22 5 40 -8C42 -2 41 4 37 8C24 18 10 27 0 38C-10 27 -24 18 -37 8C-41 4 -42 -2 -40 -8Z',c)+[[-20,8],[0,11],[20,8],[-9,19],[9,19],[0,28]].map(([x,y])=>P(starP(x,y,3.6,1.6,4),'#fff','opacity=".9"')).join('')},
-  pearls:()=>Array.from({length:11},(_,i)=>{const t=i/10,x=-36+t*72,y=-6+Math.sin(t*Math.PI)*17;return P(El(x,y,5),'#fff6ea','stroke="#cdb39a" stroke-width="1.2"')+P(El(x-1.500,y-1.700,1.500),'#fff')}).join('')+G('translate(0 20)',gem(0,0,6,'#ff7fae'))}};
+  pearls:()=>Array.from({length:11},(_,i)=>{const t=i/10,x=-36+t*72,y=-6+Math.sin(t*Math.PI)*17;return P(El(x,y,5),'#ffc93c','stroke="#a8630c" stroke-width="1.2"')+P(El(x-1.500,y-1.700,1.500),'#fff')}).join('')+G('translate(0 20)',gem(0,0,6,'#ff7fae'))}};
 function accSVG(id,k,mourn){
  const g=PGEO[k],a=ACCS.find(x=>x.id===id),sl=a?a.slot:'neck',f=ACCART[sl][id];if(!f)return '';
  if(sl==='head')return G(`translate(100 ${g.hy}) scale(${g.hw})`,f());
@@ -3646,7 +3646,7 @@ $('rnsh').addEventListener('click',e=>{if(e.target.id==='rnsh')$('rnsh').classLi
 /* more pet clothes */
 ACCS.push(
  {id:'clip',slot:'head',n:'شباصة',price:4},{id:'clipb',slot:'head',n:'شباصة فراشة',price:5},{id:'bandana',slot:'neck',n:'منديل',price:5},
- {id:'pearls',slot:'neck',n:'عقد لؤلؤ',price:7},{id:'hearts',slot:'face',n:'نظارة قلوب',price:7},{id:'beret',slot:'head',n:'بيريه',price:8},{id:'tiara',slot:'head',n:'تاج أميرة',price:12});
+ {id:'pearls',slot:'neck',n:'عقد ذهب',price:7},{id:'hearts',slot:'face',n:'نظارة قلوب',price:7},{id:'beret',slot:'head',n:'بيريه',price:8},{id:'tiara',slot:'head',n:'تاج أميرة',price:12});
 /* more decor */
 DECOR.push(
  {id:'p6',slot:'paper',n:'ليموني',c:['#fff1a8','#fffbe3'],price:5},{id:'r4',slot:'rug',n:'فيروزية',c:'#5fd3c8',price:4},
@@ -5117,7 +5117,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-24a',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-24b',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -5354,7 +5354,9 @@ function birdsIn(L,at,H){
 }
 /* ---------- rare finds: two hidden every day, in a new place ---------- */
 const shellS=(c,d)=>V('M32 56C22 52 6 38 8 24C10 12 22 6 32 6C42 6 54 12 56 24C58 38 42 52 32 56Z',c,2)+Ln('M32 54L32 10M31 53L20 12M33 53L44 12M30 53L11 22M34 53L53 22',d,2)+V('M24 52H40L37 60H27Z',c,1.800),
- pearlS=(c,d)=>V('M6 38C10 54 54 54 58 38C44 44 20 44 6 38Z','#c9a6b8',2)+P('M10 40C20 48 44 48 54 40C44 45 20 45 10 40Z','#f6e3ec')+V('M6 36C8 14 56 14 58 36C44 30 20 30 6 36Z','#d9b6c6',2)+Ln('M32 19V31M22 21L25 31M42 21L39 31','#b98aa0',1.600)+V(El(32,37,10.500),c,1.600)+P(El(28.500,33.500,3.400),'#fff','opacity=".9"')+P(El(35,41,4.500,2.600),d,'opacity=".5"'),
+ ringS=()=>P(El(32,41,18,17),'none','stroke="#a8630c" stroke-width="9"')+P(El(32,41,18,17),'none','stroke="#ffc93c" stroke-width="6"')+Ln('M17 34q-3 9 3 16','#fff3bd',2.200)+V('M20 23L26 28H38L44 23L38 15H26Z','#ffc93c',1.600)+V('M23 14L28 6H36L41 14L32 25Z','#e2445c',1.700)+P('M28 6H36L34 14H30Z','#ff9db0')+P(starP(51,13,6,1.700,4),'#fff6b8'),
+ zariS=()=>V(Rr(14,8,30,9,3),'#a8703f',1.800)+V('M17 17H41V47H17Z','#ffc93c',1.800)+Ln('M17 22L41 19M17 27L41 24M17 32L41 29M17 37L41 34M17 42L41 39M18 46L41 44','#c98a12',1.700)+V(Rr(14,47,30,9,3),'#a8703f',1.800)+Ln('M41 40C54 40 58 30 52 22','#ffc93c',2.400)+Ln('M58 8L46 54','#8a93ad',3)+P(El(57,11,1.300,2.600),'#fffaf0'),
+ bishtS=()=>V('M20 8H44L60 24L54 54L46 56V60H18V56L10 54L4 24Z','#2f2630',2)+P('M29 8L27 60H37L35 8Z','#fffaf0')+Ln('M28.500 9L26.500 59M35.500 9L37.500 59','#ffc93c',3)+Ln('M20 9C24 16 27 17 29 18M44 9C40 16 37 17 35 18M10 52L18 55M54 52L46 55','#ffc93c',2)+P(El(24,30,1.800,3)+El(40,30,1.800,3),'#ffc93c'),
  gemS=(c)=>V('M18 14H46L58 28L32 56L6 28Z',c,2)+P('M18 14L24 28L6 28ZM46 14L58 28H40Z',lt(c,.4))+P('M18 14H46L40 28H24Z',lt(c,.65))+P('M24 28H40L32 56Z',lt(c,.22))+P('M40 28H58L32 56Z',dk(c,.14)),
  ovalS=(c,d)=>V(El(32,34,24,18),c,2)+P(El(32,34,18,12.500),lt(c,.18))+Ln(d,lt(c,.5),2)+P(El(23,27,6,3.200),'#fff','opacity=".75" transform="rotate(-24 23 27)"');
 /* name, how rare (1 common, 2 less, 3 rare), picture, one true line about it */
@@ -5363,9 +5365,10 @@ const FIND={
  pink:['صدفة وردية',1,()=>shellS('#ffb3cf','#e0709a'),'كل صدفة لها ألوان وخطوط تخصها'],
  spiral:['قوقعة لولبية',1,()=>V('M14 52C2 40 8 16 30 12C50 10 60 26 54 40C48 54 28 60 14 52Z','#f3d3a0',2)+Ln('M20 48C10 38 16 22 30 20C44 19 50 30 45 38C40 46 28 45 27 37C27 31 35 29 37 34','#b07a3e',2.800),'القوقعة تكبر مع صاحبها وتلف لفة زيادة'],
  cone:['قوقعة طويلة',1,()=>V('M32 4C40 16 48 34 48 46C48 58 16 58 16 46C16 34 24 16 32 4Z','#e9d8f5',2)+Ln('M27 16q6 4 11 0M23 26q9 6 18 0M19 37q13 8 27 0M17 48q15 8 30 0','#9a7ac0',2.400),'كان يسكنها حلزون البحر'],
- white:['لؤلؤة بيضا',2,()=>pearlS('#fffdf6','#d8c8e6'),'أجدادنا كانوا يغوصون في الخليج يدورون اللؤلؤ'],
- rosy:['لؤلؤة وردية',2,()=>pearlS('#ffd3e2','#e08ab0'),'اللؤلؤة تكبر شوي شوي داخل المحارة'],
- black:['لؤلؤة سودا',3,()=>pearlS('#5a5570','#8fb0c8'),'لؤلؤة نادرة لونها غامق'],
+ /* saved games keep the keys white, rosy and black; they are now the family crafts of Al-Ahsa */
+ white:['خاتم ذهب',2,()=>ringS(),'أجدادنا كانوا يشتغلون في صياغة الذهب'],
+ rosy:['خيط الزري',2,()=>zariS(),'خيط ذهبي يزيّنون فيه البشت'],
+ black:['بشت حساوي',3,()=>bishtS(),'أجدادنا كانوا يخيطون البشوت، غرزة غرزة وبصبر'],
  aqiq:['عقيق أحمر',2,()=>ovalS('#b5352a','M16 38q16 8 32 0M20 44q12 5 24 0'),'حجر أحمر يحطونه في الخواتم'],
  feroz:['فيروز',2,()=>ovalS('#2fb5b8','M20 30l8 6l-3 8M40 26l-4 9l9 5'),'حجر أزرق مخضر، مشهور من نيسابور'],
  amber:['كهرمان',2,()=>ovalS('#e8951c','M36 32q4 4 0 8q-4 -4 0 -8'),'صمغ شجر قديم صار مثل الحجر'],
