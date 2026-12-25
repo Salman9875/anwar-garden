@@ -1276,6 +1276,7 @@ button.plot:active{transform:scale(.95)}
 .plot svg{display:block;width:100%;height:auto;overflow:visible}
 .plot>b{position:absolute;bottom:-6px;padding:1px 10px 2px;border-radius:11px;background:#fffaf0;color:var(--ink);font-weight:800;font-size:12.5px;line-height:1.5;box-shadow:0 3px 6px -3px rgba(40,30,20,.7)}
 .plot>b.pls{bottom:20%;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:26px;line-height:1;color:#1f7a40}
+.ptag{position:absolute;left:0;top:34%;width:32px;height:32px;padding:3px;border-radius:50%;background:#fffaf0;box-shadow:0 3px 6px -3px rgba(40,30,20,.7)}.ptag svg{display:block;width:100%;height:100%}
 .plot.lk>svg{opacity:.45;filter:saturate(.3)}
 .need1{position:absolute;top:2%;width:40px;height:40px;animation:wbob 1.2s ease-in-out infinite}.need1 svg{width:100%;height:100%}
 .plot.ripe>svg{animation:rip 1.3s ease-in-out infinite;transform-origin:50% 88%}
@@ -4227,7 +4228,7 @@ const WV={
   const pin=(at,x,y,n,q=0)=>`<button class="wpin" type="button" data-go2="${at}" style="left:${x}%;top:${y}%">${q?`<em>${ar(q)}</em>`:''}<b>${n}</b></button>`;
   return `<div class="wmap" style="background-image:${paint(worldPaintB,400,760)}">${pin('badges',37.5,33.500,'أوسمتي',b)}${pin('oasis',77,37,'واحة الحيوانات')}${pin('sea',84,50.500,'البحر')}${pin('play',29,50.500,'ساحة الألعاب')}${pin('market',73,65,'السوق',f)}${pin('farm',26,76.500,'المزرعة',r)}${pin('home',49,92.500,'البيت')}
   ${gift?`<button class="wgift" type="button" data-gift aria-label="صندوق هدية اليوم">${chestS()}</button>`:''}<div class="wme"><span class="wtip">${wTip()}</span><span class="wav">${wAv()}</span><span class="wpt">${wPet()}</span></div></div>`},
- farm(){return `<div class="wfarm" style="background-image:${paint(farmPaint,400,700)}"><div class="folk"><span>${avatarSVG(FOLK[0].a)}</span><p id="ftip">${farmTip()}</p><i class="fpet">${wPet()}</i></div><div class="plots" id="plots">${plotsH()}</div></div><div class="wtray"><p class="lab">اختر البذور، بعدين اضغط على حوض فاضي</p><div class="seeds" id="seeds">${seedsH()}</div><p class="lab">سلتي</p><div class="bagr" id="bagr">${bagH()}</div></div>`},
+ farm(){seedNo='';return `<div class="wfarm" style="background-image:${paint(farmPaint,400,700)}"><div class="folk"><span>${avatarSVG(FOLK[0].a)}</span><p id="ftip">${farmTip()}</p><i class="fpet">${wPet()}</i></div><div class="plots" id="plots">${plotsH()}</div></div><div class="wtray"><p class="lab">اختر البذور، بعدين اضغط على حوض فاضي</p><div class="seeds" id="seeds">${seedsH()}</div><p class="lab">سلتي</p><div class="bagr" id="bagr">${bagH()}</div></div>`},
  sea(){const g=gw(),n=Object.keys(FISH).filter(k=>g.fs[k]).length;return `<div class="wsea" id="wsea" style="background-image:${paint(seaPaint,400,600).replace(/svg(%20| )/,'svg$1preserveAspectRatio=%22none%22$1')}"><div class="boat">${svgW('0 0 200 80',V('M8 22C50 34 150 34 192 16C186 56 160 72 100 72C44 72 18 60 8 22Z','#b9713a',2.400)+Ln('M16 38Q100 60 186 34','#ffd86a',4))}<span class="bav">${wAv()}</span><span class="bpt">${wPet()}</span></div><div class="shud" id="shud" hidden><span id="ssc"></span><span id="stm"></span></div><button class="btn chunk sgo" id="sgo" type="button" style="--c:#e2445c">ابدأ الصيد</button></div>
   <div class="wtray"><p class="lab">ألبوم البحر: ${ar(n)} من ${ar(Object.keys(FISH).length)}</p><div class="album">${Object.keys(FISH).map(k=>`<span class="${g.fs[k]?'':'no'}">${fishI(k)}<b>${g.fs[k]?FISH[k][0]:'؟'}</b>${g.fs[k]?`<small>${ar(g.fs[k])}</small>`:''}</span>`).join('')}</div><p class="pt-note">الهامور والصافي والشعري والربيان تروح لسلتك، والباقي ناخذ له صورة ونرجّعه للبحر</p></div>`},
  market(){const g=gw();return `<div class="wpage"><div class="mkh">${svgW('-60 -58 120 62',tentS(0,0,1,'#fffaf0','#e8467f'))}<p>كل يوم ٣ طلبات من أهل السوق. ازرع وصيد وساعدهم!</p></div>${orders().map((o,i)=>{const f=FOLK[o.n],ok=canFill(o);return `<div class="ordr ${o.done?'fin':''}"><span class="opic">${avatarSVG(f.a,{head:true})}</span><div><b>${f.n}</b><p>${o.done?'جزاك الله خير! ما قصّرت':f.s[o.s]}</p>${o.done?'':`<div class="oneed">${Object.keys(o.w).map(k=>`<span class="${(g.bag[k]||0)>=o.w[k]?'ok':''}">${itemI(k)}${ar(Math.min(g.bag[k]||0,o.w[k]))} من ${ar(o.w[k])}</span>`).join('')}</div>`}</div>${o.done?`<i class="seal">${CK}</i>`:`<button class="chunk oget ${ok?'ok':''}" type="button" data-ord="${i}">${ok?'سلّم':'ناقص'}<small>${COIN_I}${ar(o.c)}</small></button>`}</div>`}).join('')}
@@ -4243,7 +4244,7 @@ $('wbody').addEventListener('click',e=>{
  if(b=q('[data-go2]')){const v=b.dataset.go2;play(v==='home'?'door':'walk');v==='home'?worldClose():world(v);return}
  if(b=q('[data-gm]')){play('pop');startGame(b.dataset.gm);return}
  if(q('.wme')){pv(wNight()?'z':'h');vib(8);const s=$('wbody').querySelector('.wpt .pet'),a=$('wbody').querySelector('.wav .avsvg');if(s&&!wNight()){s.classList.add('hop');setTimeout(()=>s.classList.remove('hop'),650)}if(a){a.classList.add('wave');setTimeout(()=>a.classList.remove('wave'),1200)}return}
- if(b=q('[data-seed]')){const k=b.dataset.seed;if(CROPS[k][4]>lvl()){play('uncheck');toast('يفتح في المستوى '+ar(CROPS[k][4]));return}seedSel=k;play('tick');$('seeds').innerHTML=seedsH();return}
+ if(b=q('[data-seed]')){const k=b.dataset.seed;if(CROPS[k][4]>lvl()){seedNo=k;play('uncheck');seedNoT();seedMark();return}seedNo='';gw().sd=k;save();play('tick');seedMark();return}
  if(b=q('[data-plot]')){plotTap(+b.dataset.plot,b);return}
  if(q('#sgo')){seaGo();return}
  if(b=q('[data-ord]')){giveOrder(+b.dataset.ord);return}
@@ -4258,17 +4259,21 @@ function buyCoins(n,cost,pic,fn){
 }
 function buyTool(k){const g=gw(),t=TOOLS[k];if(g.tl[k]){play('tick');toast(t[2]);return}buyCoins(t[0],t[1],toolI(k),()=>{g.tl[k]=1;toast('مبروك! '+t[0]+' صار عندك');world('market')})}
 /* ---------- farm ---------- */
-let seedSel='carrot';
+/* the picked seed is kept per child (g.sd). seedNo: a locked seed was tapped last, so a bed tap must not plant another crop instead */
+let seedNo='';
+const seedSel=()=>{const k=gw().sd;return CROPS[k]&&CROPS[k][4]<=lvl()?k:'carrot'};
+const seedNoT=()=>toast('بذور '+CROPS[seedNo][0]+' تفتح في المستوى '+ar(CROPS[seedNo][4])+'. اختر بذرة ثانية');
+const seedMark=()=>$('seeds').querySelectorAll('.seed').forEach(b=>b.setAttribute('aria-pressed',!seedNo&&b.dataset.seed===seedSel()));
 const growth=p=>p.w?Math.min(1,(Date.now()-p.w)/((CROPS[p.k][1]*6e4)*(p.f||1))):0;
 const leftT=p=>{const m=Math.ceil(CROPS[p.k][1]*(p.f||1)*(1-growth(p)));return m>=60?ar(Math.floor(m/60))+' س'+(m%60?' '+ar(m%60)+' د':''):ar(m)+' د'};
 const farmTip=()=>{const g=gw();if(g.pl.some(p=>p&&growth(p)>=1))return 'ما شاء الله! الزرع استوى، احصده';if(wxIs('rain'))return 'مطر خير! ازرع، والمطر يسقي عنك';if(g.pl.some(p=>p&&!p.w))return 'الزرع عطشان، اضغط عليه واسقه';if(g.pl.some(Boolean))return 'خلّه يكبر على راحته وارجع له بعدين. ما يخرب أبد';return 'هلا بالمزارع الصغير! اختر بذور وازرعها'};
-const plotsH=()=>{const g=gw(),n=plotsN(lvl());return Array.from({length:9},(_,i)=>{if(i>=n){const l=[1,2,3,4,5,6,7,8,9,10].find(x=>plotsN(x)>i);return `<div class="plot lk">${plotSVG('',0,0)}<b>مستوى ${ar(l)}</b></div>`}const p=g.pl[i],r=p?growth(p):0;return `<button class="plot ${p&&r>=1?'ripe':''}" type="button" data-plot="${i}" aria-label="${p?CROPS[p.k][0]:'حوض فاضي'}">${plotSVG(p&&p.k,r,p&&p.w)}${p?(!p.w?`<i class="need1">${ICO.w}</i>`:r<1?`<b>${leftT(p)}</b>`:''):'<b class="pls">+</b>'}</button>`}).join('')};
-const seedsH=()=>Object.keys(CROPS).map(k=>{const c=CROPS[k],ok=lvl()>=c[4],m=c[1];return `<button class="seed ${ok?'':'lk'}" type="button" data-seed="${k}" aria-pressed="${seedSel===k}">${cropI(k)}<b>${c[0]}</b><small>${ok?(c[2]?COIN_I+ar(c[2]):'مجانًا'):'مستوى '+ar(c[4])}</small><small>${m>=60?ar(m/60)+' س':ar(m)+' د'}</small></button>`}).join('');
+const plotsH=()=>{const g=gw(),n=plotsN(lvl());return Array.from({length:9},(_,i)=>{if(i>=n){const l=[1,2,3,4,5,6,7,8,9,10].find(x=>plotsN(x)>i);return `<div class="plot lk">${plotSVG('',0,0)}<b>مستوى ${ar(l)}</b></div>`}const p=g.pl[i],r=p?growth(p):0;return `<button class="plot ${p&&r>=1?'ripe':''}" type="button" data-plot="${i}" aria-label="${p?CROPS[p.k][0]:'حوض فاضي'}">${plotSVG(p&&p.k,r,p&&p.w)}${p?(!p.w?`<i class="need1">${ICO.w}</i>`:r<1?`<b>${leftT(p)}</b>`:''):'<b class="pls">+</b>'}${p&&r<1?`<i class="ptag">${cropI(p.k)}</i>`:''}</button>`}).join('')};
+const seedsH=()=>Object.keys(CROPS).map(k=>{const c=CROPS[k],ok=lvl()>=c[4],m=c[1];return `<button class="seed ${ok?'':'lk'}" type="button" data-seed="${k}" aria-pressed="${!seedNo&&seedSel()===k}">${cropI(k)}<b>${c[0]}</b><small>${ok?(c[2]?COIN_I+ar(c[2]):'مجانًا'):'مستوى '+ar(c[4])}</small><small>${m>=60?ar(m/60)+' س':ar(m)+' د'}</small></button>`}).join('');
 const bagH=()=>{const b=gw().bag,k=Object.keys(b).filter(x=>b[x]>0);return k.length?k.map(x=>`<span>${itemI(x)}<b>${ar(b[x])}</b></span>`).join(''):'<p class="pt-note">فاضية. احصد أو صيد وتتعبى</p>'};
 function farmDraw(){if(wAt!=='farm')return;$('plots').innerHTML=plotsH();$('bagr').innerHTML=bagH();$('ftip').textContent=farmTip()}
 function plotTap(i,b){
  const g=gw(),p=g.pl[i],pr=prof();
- if(!p){const c=CROPS[seedSel];if((pr.co||0)<c[2]){play('uncheck');toast('ما عندك عملات تكفي. الجزر مجاني!');return}pr.co=(pr.co||0)-c[2];g.pl[i]={k:seedSel,w:0};save();play('dig');vib([10,40,14]);farmDraw();wChips();return}
+ if(!p){if(seedNo){play('uncheck');seedNoT();return}const k=seedSel(),c=CROPS[k];if((pr.co||0)<c[2]){play('uncheck');toast(c[0]+' بـ '+ar(c[2])+' عملات وعندك '+ar(pr.co||0)+'. الجزر مجاني!');return}pr.co=(pr.co||0)-c[2];g.pl[i]={k,w:0};save();play('dig');vib([10,40,14]);farmDraw();wChips();return}
  if(!p.w){p.w=Date.now();if(g.tl.can)p.f=.75;save();play('pour');vib(10);b.classList.add('wtr');b.insertAdjacentHTML('beforeend',`<i class="wcan">${toolI('can')}</i>`);setTimeout(farmDraw,900);return}
  if(growth(p)<1){play('tick');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');toast(CROPS[p.k][0]+': باقي '+leftT(p));return}
  const n=g.tl.basket?3:2;g.bag[p.k]=(g.bag[p.k]||0)+n;g.pl[i]=null;tally('hv');save();play('pull');vib([10,30,20]);
@@ -5261,7 +5266,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-24f',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-25a',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -5703,7 +5708,7 @@ $('tabs').addEventListener('click',e=>{
  if(v==='world'){e.stopImmediatePropagation();if(!wAt){play('door');vib(6);world('map')}return}
  if(wAt){e.stopImmediatePropagation();play('whoosh');vib(6);worldClose();if(v!==cur)show(v)}
 },true);
-const _worldY=world;world=function(at){_worldY(at);layNav();if(wAt==='map')$('wbody').scrollTop=1e5};
+const _worldY=world;world=function(at){_worldY(at);layNav();if(wAt==='map')$('wbody').scrollTop=1e5;if(wAt==='farm'){const s=$('seeds'),b=s.querySelector('[aria-pressed=true]');if(b){const x=b.getBoundingClientRect(),y=s.getBoundingClientRect();s.scrollLeft+=x.left+x.width/2-y.left-y.width/2}}};
 const _worldCloseY=worldClose;worldClose=function(){_worldCloseY();layNav()};
 const _showY=show;show=function(v){
  if(LAY_SUB[v]&&!LAY_SUB[cur])layFrom=cur;
