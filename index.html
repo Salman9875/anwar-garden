@@ -1290,6 +1290,7 @@ button.plot:active{transform:scale(.95)}
 .wrld:is([data-at=farm],[data-at=sea]) #wbody{background:linear-gradient(transparent 50%,#fffaf0 50%)}
 .seeds{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:4px 14px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
 .seeds::-webkit-scrollbar{display:none}
+.sdf{display:flex;gap:8px;margin:2px 0 6px}.sdf button{min-height:44px;padding:0 18px;border-radius:22px;background:#fff1da;border:3px solid transparent;font-weight:800;font-size:14px;color:var(--ink)}.sdf button[aria-pressed=true]{background:#dcf5d2;border-color:#3f9e45}
 .seed{flex:none;width:84px;padding:7px 4px 8px;display:grid;justify-items:center;border-radius:18px;background:#fff1da;border:3px solid transparent;scroll-snap-align:center;touch-action:pan-x}
 .seed svg{width:46px;height:46px}.seed b{font-weight:800;font-size:13.5px;line-height:1.4;white-space:nowrap}
 .seed small{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--soft)}.seed .sti{width:14px;height:14px}
@@ -2621,7 +2622,31 @@ const CROPART={
  corn:()=>V('M24 2C34 4 36 18 34 36C32 44 16 44 14 36C12 18 14 4 24 2Z','#ffd23f',1.700)+P([0,1,2,3,4,5].map(r=>[-7,0,7].map(x=>El(24+x*(r?1:.6),8+r*6,2.600,2.200)).join('')).join(''),'#f2a91f','opacity=".75"')+V('M24 47C10 44 7 30 8 20C16 24 22 34 24 47Z','#6fcf5e',1.400)+V('M24 47C38 44 41 30 40 20C32 24 26 34 24 47Z','#4cb35a',1.400),
  melon:()=>V(El(24,26,21,19),'#4cb35a',1.800)+Ln('M24 7C18 18 18 34 24 45M12 11C7 20 7 32 12 41M36 11C41 20 41 32 36 41','#1f6b34',3.400)+V('M12 47A16 16 0 0 1 44 34Z','#fff',1)+P('M15.500 45.500A13.500 13.500 0 0 1 41.500 35Z','#ff4f64')+P(El(25,40,1.200,1.800)+El(31,36,1.200,1.800)+El(32,40,1,1.600),'#2b1636'),
  pumpkin:()=>V('M24 13C44 6 47 20 46 29C45 41 35 45 24 45C13 45 3 41 2 29C1 20 4 6 24 13Z','#ff9330',1.800)+Ln('M24 14C20 22 20 36 24 44M13 13C7 22 8 36 14 42M35 13C41 22 40 36 34 42','#c4610f',2.200)+V('M21 13C21 8 20 5 17 3L23 1C27 4 27 9 27 13Z','#5f9a3c',1.300),
- sunflower:()=>Ln('M24 28V48','#3f8f4a',4)+V('M24 42C32 34 40 36 43 38C39 45 31 47 24 42Z','#5bbf4c',1.300)+Array.from({length:14},(_,i)=>P(El(24,6.500,4,8),i%2?'#ffc21f':'#ffd84d',`transform="rotate(${i*25.7} 24 20)" stroke="#c98212" stroke-width=".9"`)).join('')+P(El(24,20,8.500),'#6b3a1a','stroke="#45220c" stroke-width="1.300"')+P([[21,18],[26,17],[24,22],[28,21],[20,23]].map(([x,y])=>El(x,y,1.100)).join(''),'#c98a4e')};
+ sunflower:()=>Ln('M24 28V48','#3f8f4a',4)+V('M24 42C32 34 40 36 43 38C39 45 31 47 24 42Z','#5bbf4c',1.300)+Array.from({length:14},(_,i)=>P(El(24,6.500,4,8),i%2?'#ffc21f':'#ffd84d',`transform="rotate(${i*25.7} 24 20)" stroke="#c98212" stroke-width=".9"`)).join('')+P(El(24,20,8.500),'#6b3a1a','stroke="#45220c" stroke-width="1.300"')+P([[21,18],[26,17],[24,22],[28,21],[20,23]].map(([x,y])=>El(x,y,1.100)).join(''),'#c98a4e'),
+ potato:()=>V('M9 17C15 6 30 5 38 12C47 20 46 35 37 41C27 47 12 44 6 35C2 29 5 22 9 17Z','#d9a766',1.800)+P([[17,20,2.200],[31,17,1.800],[36,29,2.200],[22,33,1.800],[12,30,1.600]].map(([x,y,a])=>El(x,y,a,a*.62)).join(''),'#96642f')+Ln('M16 16.500q2 -2 4 -1M35 25.500q2 -1 3 1M21 29.700q2 -1 3 1','#96642f',1.200),
+ onion:()=>Ln('M18 44l-2 3M24 45v3M30 44l2 3','#b98a5a',1.600)+V('M24 9C27 15 44 17 44 30C44 40 34 45 24 45C14 45 4 40 4 30C4 17 21 15 24 9Z','#b8487e',1.800)+Ln('M24 13C17 22 16 36 22 44M24 13C31 22 32 36 26 44M21 15C10 22 8 34 13 41M27 15C38 22 40 34 35 41','#7c2452',1.500,'opacity=".7"')+V('M21 14C20 9 18 6 15 2C20 3 23 5 24 8C25 4 28 2 32 1C29 5 28 9 27 14Z','#8fc95e',1.200),
+ lemon:()=>G('rotate(-24 24 26)',V('M2 27C5 25 6 22 9 18C15 10 33 10 39 18C42 22 43 25 46 27C43 29 42 32 39 36C33 44 15 44 9 36C6 32 5 29 2 27Z','#ffe04a',1.800)+P([[17,31],[23,35],[31,33],[27,28]].map(([x,y])=>El(x,y,.900)).join(''),'#d9a81c')+Ln('M13 21q4 -5 10 -5','#fff',2.600,'opacity=".8"'))+V('M34 12C36 4 43 2 47 3C47 9 42 14 34 12Z','#5bbf4c',1.300)+Ln('M35 11L43 5','#2f7a34',1.100),
+ eggplant:()=>V('M29 12C40 13 40 24 38 31C35 42 25 47 16 45C6 43 4 32 11 26C18 21 18 13 29 12Z','#6a3a9c',1.800)+Ln('M11 34q0 -5 5 -8','#e6d3ff',2.800,'opacity=".8"')+V('M17 16C20 9 25 8 29 8C35 7 40 11 42 17C38 15 36 16 34 20C31 16 29 16 26 20C24 16 21 15 17 16Z','#4cb35a',1.300)+Ln('M30 8C31 5 33 3 36 2','#2a7a38',3.200),
+ rutab:()=>Ln('M24 2C24 8 23 12 24 18M24 7L12 15M24 7L36 15M24 11L18 24M24 11L31 24','#c98a2c',2.200)+[[11,21,0],[37,21,1],[24,22,1],[17,31,1],[31,31,0],[24,39,0]].map(([x,y,h])=>V(El(x,y,5.600,7.600),h?'#e8a52c':'#8a4a1c',1.300)+(h?P(`M${x-5} ${y+2.500}A5.600 7.600 0 0 0 ${x+5} ${y+2.500}Q${x} ${y-.500} ${x-5} ${y+2.500}Z`,'#8a4a1c'):'')+Ln(`M${x-2.500} ${y-3}q.500 -2 2 -2.500`,'#fff',1.400,'opacity=".8"')).join(''),
+ okra:()=>[[-30,13,9,.92],[30,35,9,.92],[0,24,6,1.020]].map(([a,x,y,k])=>G(`translate(${x} ${y}) rotate(${a}) scale(${k})`,V('M-7.500 2C-9 16 -5 32 2 39C7 32 10 16 7.500 2Z','#a4dc5c',1.600)+Ln('M-2.500 6C-3 18 -1 28 1.500 34M3 6C4 18 4 26 2.500 32','#4f8f2c',1.300)+V('M-8.500 3C-7 -3 7 -3 8.500 3C5 6 -5 6 -8.500 3Z','#3f8f3a',1.200)+Ln('M0 -2V-6','#2f7a34',3)+Ln('M-5 10Q-5.500 18 -4 24','#fff',1.500,'opacity=".6"'))).join(''),
+ grape:()=>Ln('M24 10C24 6 26 4 29 2','#7a4c22',2.600)+[[12,18],[20,17],[28,17],[36,18],[16,25],[24,25],[32,25],[20,32],[28,32],[24,39]].map(([x,y])=>V(El(x,y,5.200),'#7d4bc4',1.200)+P(El(x-1.600,y-1.800,1.300),'#fff','opacity=".75"')).join('')+V('M22 12C14 14 7 11 5 4C10 5 12 3 15 1C17 5 22 6 22 12Z','#5bbf4c',1.300),
+ fig:()=>V('M24 5C26 12 43 18 43 32C43 41 34 45 24 45C14 45 5 41 5 32C5 18 22 12 24 5Z','#7a3f86',1.800)+Ln('M24 10C19 20 15 32 18 43M24 10C29 20 33 32 30 43','#4a2054',1.300,'opacity=".6"')+V(El(31,34,10,9.500),'#f7dfc0',1.200)+P(El(31,34,7.200,6.800),'#e2506a')+P([[28,31],[32,30],[35,33],[29,36],[33,37],[31,34]].map(([x,y])=>El(x,y,.900)).join(''),'#ffe9b8')+Ln('M24 7V2','#5f9a3c',3),
+ orange:()=>V(El(24,27,19,18.500),'#ff9a1f',1.800)+P([[17,33],[25,38],[33,32],[29,25],[20,26]].map(([x,y])=>El(x,y,.900)).join(''),'#d96f0a')+Ln('M11 24q1 -6 7 -8','#fff',2.800,'opacity=".8"')+V('M25 10C28 2 37 1 42 4C40 11 32 14 25 10Z','#5bbf4c',1.300)+Ln('M26 9.500L37 5','#2f7a34',1.100)+Ln('M24 11V6','#7a4c22',2.600),
+ pepper:()=>V('M24 14C31 9 44 12 43 24C42 34 37 45 31 45C28 45 26 43 24 43C22 43 20 45 17 45C11 45 6 34 5 24C4 12 17 9 24 14Z','#ef4138',1.800)+Ln('M24 16C21 25 21 35 24 42M15 15C11 22 12 34 16 41M33 15C37 22 36 34 32 41','#a81f22',1.600,'opacity=".6"')+Ln('M9.500 26q-.500 -6 3 -8','#fff',2.600,'opacity=".85"')+V('M14 13C18 8 30 8 34 13C30 17 18 17 14 13Z','#4cb35a',1.300)+Ln('M24 11C24 7 25 4 29 2','#2a7a38',3.600),
+ pomegranate:()=>V('M17 12L14 3L20 6L24 1L28 6L34 3L31 12Z','#d9402f',1.400)+V(El(24,28,20,17.500),'#d8324a',1.800)+V('M22 19C30 15 40 21 39 30C38 38 28 41 22 37C17 33 16 23 22 19Z','#fff0d0',1.100)+P([[24,23],[30,22],[35,27],[22,29],[28,28],[33,33],[25,34.500],[30,35.500]].map(([x,y])=>El(x,y,2.300,2.600)).join(''),'#b8142f')+Ln('M8 26q1 -6 6 -9','#fff',2.600,'opacity=".7"'),
+ mango:()=>V('M31 9C42 12 47 24 42 34C37 44 22 48 12 42C2 36 3 25 11 20C19 16 21 6 31 9Z','#ffb52e',1.800)+P('M31 9C42 12 47 24 42 34C41 24 37 15 26 9.500Q28 8.300 31 9Z','#f0603a','opacity=".75"')+Ln('M10 28q2 -5 7 -6','#fff',2.800,'opacity=".8"')+Ln('M31 9C31 6 32 4 33 2','#7a4c22',2.600)+V('M32 6C28 1 20 0 15 3C18 9 26 11 32 6Z','#5bbf4c',1.300)};
+/* crops that grow on a tree, a palm or a trellis instead of a bush: f = fruit on it (not yet ripe without) */
+const TREES={lemon:'#4cb35a',fig:'#6bab4f',orange:'#3f9e4d',pomegranate:'#5bab4a',mango:'#2f8f4a'};
+function treeS(k,f){
+ const hang=(l,z)=>f?l.map(([x,y])=>G(`translate(${x-24*z} ${y}) scale(${z})`,CROPART[k]())).join(''):'';
+ if(k==='rutab'){
+  const fr=(a,z,c)=>G(`translate(60 20) rotate(${a}) scale(${z})`,V('M0 2C10 -12 30 -14 46 2C40 1 39 4 37 7C34 3 31 4 29 7C26 2 23 3 21 7C18 2 14 3 12 7C9 4 5 4 0 2Z',c,1.400)),fl=(a,z,c)=>G('matrix(-1 0 0 1 120 0)',fr(a,z,c));
+  return V('M54 80C56 60 55 40 55 20H65C65 40 64 60 66 80Z','#a8743c',1.800)+Ln('M55 32l10 4M55 42l10 4M55 52l10 4M55 62l10 4M54.500 71l11 4','#6b4320',1.800)+fr(-48,.9,'#3f9e4d')+fl(-48,.9,'#3f9e4d')+fr(28,1,'#3f9e4d')+fl(28,1,'#3f9e4d')+hang([[41,24],[79,24]],.6)+fr(-10,1.050,'#5bbf4c')+fl(-10,1.050,'#5bbf4c')+hang([[60,26]],.68);
+ }
+ if(k==='grape')return Ln('M20 82V14M100 82V14M12 18H108M20 42H100','#a8743c',5)+Ln('M60 80C52 62 70 50 58 34C50 24 34 26 22 20M58 34C70 22 88 28 100 20','#6b7a34',3)+[[18,16],[36,12],[54,16],[72,11],[90,15],[104,18],[28,38],[92,38]].map(([x,y],i)=>V(`M${x} ${y+10}C${x-12} ${y+8} ${x-12} ${y-4} ${x-5} ${y-6}C${x-3} ${y-12} ${x+3} ${y-12} ${x+5} ${y-6}C${x+12} ${y-4} ${x+12} ${y+8} ${x} ${y+10}Z`,i%2?'#6fcf5e':'#4cb35a',1.300)).join('')+hang([[34,22],[62,24],[88,22],[48,46],[76,46]],.62);
+ const c=TREES[k];
+ return V('M53 82C56 68 55 58 54 46H66C65 58 64 68 67 82Z','#9a6238',1.800)+V('M60 -2C76 -6 88 4 88 14C102 16 106 36 94 44C92 56 74 60 62 54C50 61 30 57 27 45C14 38 16 18 31 15C32 2 48 -6 60 -2Z',c,2)+P(El(44,16,9,5)+El(76,18,9,5)+El(58,32,10,5)+El(34,36,7,4)+El(84,38,7,4),lt(c,.3),'opacity=".5"')+hang([[42,4],[72,4],[30,24],[58,20],[87,24],[45,36],[74,36]],.44);
+}
 const cropI=k=>svgW('0 0 48 48',CROPART[k]());
 /* one bed on the farm: soil, then a sprout, a bush, and the ripe crop */
 function plotSVG(k,g,wet){
@@ -2630,6 +2655,7 @@ function plotSVG(k,g,wet){
  const leaf=(x,y,s,c='#5bbf4c',r=0)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,V('M0 0C-12 -10 -12 -28 0 -38C12 -28 12 -10 0 0Z',c,1.600)+Ln('M0 -3V-28',dk(c,.25),1.600));
  let pl='';
  if(g<.34)pl=leaf(58,78,.5,'#7ed063',-38)+leaf(62,78,.5,'#5bbf4c',38);
+ else if(TREES[k]||k==='rutab'||k==='grape')pl=g<1?G('translate(60 80) scale(.62) translate(-60 -80)',treeS(k,0)):treeS(k,1);
  else if(g<1)pl=leaf(60,80,.95,'#4cb35a',-62)+leaf(60,80,.95,'#4cb35a',62)+leaf(60,80,1.050,'#6fcf5e',-28)+leaf(60,80,1.050,'#5bbf4c',28)+leaf(60,80,1.100,'#7ed063');
  else if(k==='sunflower'||k==='corn')pl=[[26,30],[60,16],[94,30]].map(([x,y])=>Ln(`M${x} ${y+30}L${x+(60-x)*.12} 78`,'#3f8f4a',4)+G(`translate(${x-23} ${y-10}) scale(.95)`,CROPART[k]())).join('');
  else pl=leaf(60,80,1.250,'#4cb35a',-66)+leaf(60,80,1.250,'#4cb35a',66)+leaf(60,80,1.350,'#6fcf5e',-30)+leaf(60,80,1.350,'#5bbf4c',30)+leaf(60,80,1.400,'#7ed063')+[[12,50,.72],[72,48,.72],[40,44,.86]].map(([x,y,s])=>G(`translate(${x} ${y}) scale(${s})`,CROPART[k]())).join('');
@@ -4148,8 +4174,10 @@ const COATS={
  falcon:[['أبيض',{f:'#f4f1ea',s:'#b9a98f',w:'#ffffff'}],['أدهم',{f:'#5a5668',s:'#2f2c3c',w:'#dfe0ea'}],['ذهبي',{f:'#dba14a',s:'#8a5a1c',w:'#fff6dc'}]],
  lion:[['أبيض',{f:'#fbf2e2',s:'#d9c0a0',w:'#ffffff'}],['غامق',{f:'#d9953c',s:'#4a2a1c',w:'#f7dcae'}],['ناري',{f:'#ffb056',s:'#d9402f',w:'#fff0d6'}]]};
 const COATCOST=25;
-/* crops: name, minutes to grow, seed price, worth, level */
-const CROPS={carrot:['جزر',5,0,2,1],tomato:['طماطم',15,1,2,1],cucumber:['خيار',30,1,3,2],strawberry:['فراولة',60,2,4,3],corn:['ذرة',120,2,4,4],melon:['بطيخ',240,3,6,5],pumpkin:['قرع',360,3,7,6],sunflower:['دوّار الشمس',480,3,8,7]};
+/* crops: name, minutes to grow, seed price, worth, level, kind (f fruit, v vegetable). In level order, as the seed row shows them. Never rename a key: beds and bags in the saves use it */
+const CROPS={carrot:['جزر',5,0,2,1,'v'],potato:['بطاطس',10,1,2,1,'v'],tomato:['طماطم',15,1,2,1,'v'],onion:['بصل',20,1,2,2,'v'],cucumber:['خيار',30,1,3,2,'v'],lemon:['ليمون حساوي',45,2,3,3,'f'],strawberry:['فراولة',60,2,4,3,'f'],eggplant:['باذنجان',60,2,4,4,'v'],corn:['ذرة',120,2,4,4,'v'],rutab:['رطب خلاص',180,3,6,5,'f'],melon:['بطيخ',240,3,6,5,'f'],okra:['بامية',120,2,5,6,'v'],grape:['عنب',300,3,6,6,'f'],pumpkin:['قرع',360,3,7,6,'v'],fig:['تين',300,3,7,7,'f'],sunflower:['دوّار الشمس',480,3,8,7],pepper:['فلفل بارد',120,2,5,8,'v'],orange:['برتقال',360,3,7,8,'f'],pomegranate:['رمان',420,3,8,9,'f'],mango:['مانجو',480,3,9,10,'f']};
+/* for the market only, not pet food: onion, grapes and lemon are bad for real animals too */
+const NOPET=['sunflower','onion','grape','lemon'];
 const FISH={hamour:['هامور',1],safi:['صافي',1],shaeri:['شعري',1],shrimp:['ربيان',1],clown:['سمكة المهرج',0],blue:['السمكة الزرقا',0],star:['نجمة البحر',0],horse:['فرس البحر',0],octo:['أخطبوط',0],turtle:['سلحفاة بحرية',0]};
 const FOODF=Object.keys(FISH).filter(k=>FISH[k][1]);
 const itemI=k=>CROPS[k]?cropI(k):fishI(k),itemN=k=>(CROPS[k]||FISH[k])[0],worth=k=>CROPS[k]?CROPS[k][3]:4;
@@ -4228,7 +4256,7 @@ const WV={
   const pin=(at,x,y,n,q=0)=>`<button class="wpin" type="button" data-go2="${at}" style="left:${x}%;top:${y}%">${q?`<em>${ar(q)}</em>`:''}<b>${n}</b></button>`;
   return `<div class="wmap" style="background-image:${paint(worldPaintB,400,760)}">${pin('badges',37.5,33.500,'أوسمتي',b)}${pin('oasis',77,37,'واحة الحيوانات')}${pin('sea',84,50.500,'البحر')}${pin('play',29,50.500,'ساحة الألعاب')}${pin('market',73,65,'السوق',f)}${pin('farm',26,76.500,'المزرعة',r)}${pin('home',49,92.500,'البيت')}
   ${gift?`<button class="wgift" type="button" data-gift aria-label="صندوق هدية اليوم">${chestS()}</button>`:''}<div class="wme"><span class="wtip">${wTip()}</span><span class="wav">${wAv()}</span><span class="wpt">${wPet()}</span></div></div>`},
- farm(){seedNo='';return `<div class="wfarm" style="background-image:${paint(farmPaint,400,700)}"><div class="folk"><span>${avatarSVG(FOLK[0].a)}</span><p id="ftip">${farmTip()}</p><i class="fpet">${wPet()}</i></div><div class="plots" id="plots">${plotsH()}</div></div><div class="wtray"><p class="lab">اختر البذور، بعدين اضغط على حوض فاضي</p><div class="seeds" id="seeds">${seedsH()}</div><p class="lab">سلتي</p><div class="bagr" id="bagr">${bagH()}</div></div>`},
+ farm(){seedNo='';seedF='';setTimeout(seedSee);return `<div class="wfarm" style="background-image:${paint(farmPaint,400,700)}"><div class="folk"><span>${avatarSVG(FOLK[0].a)}</span><p id="ftip">${farmTip()}</p><i class="fpet">${wPet()}</i></div><div class="plots" id="plots">${plotsH()}</div></div><div class="wtray"><p class="lab">اختر البذور، بعدين اضغط على حوض فاضي</p><div class="sdf" id="sdf">${[['','الكل'],['f','فواكه'],['v','خضروات']].map(([k,n])=>`<button type="button" data-sf="${k}" aria-pressed="${seedF===k}">${n}</button>`).join('')}</div><div class="seeds" id="seeds">${seedsH()}</div><p class="lab">سلتي</p><div class="bagr" id="bagr">${bagH()}</div></div>`},
  sea(){const g=gw(),n=Object.keys(FISH).filter(k=>g.fs[k]).length;return `<div class="wsea" id="wsea" style="background-image:${paint(seaPaint,400,600).replace(/svg(%20| )/,'svg$1preserveAspectRatio=%22none%22$1')}"><div class="boat">${svgW('0 0 200 80',V('M8 22C50 34 150 34 192 16C186 56 160 72 100 72C44 72 18 60 8 22Z','#b9713a',2.400)+Ln('M16 38Q100 60 186 34','#ffd86a',4))}<span class="bav">${wAv()}</span><span class="bpt">${wPet()}</span></div><div class="shud" id="shud" hidden><span id="ssc"></span><span id="stm"></span></div><button class="btn chunk sgo" id="sgo" type="button" style="--c:#e2445c">ابدأ الصيد</button></div>
   <div class="wtray"><p class="lab">ألبوم البحر: ${ar(n)} من ${ar(Object.keys(FISH).length)}</p><div class="album">${Object.keys(FISH).map(k=>`<span class="${g.fs[k]?'':'no'}">${fishI(k)}<b>${g.fs[k]?FISH[k][0]:'؟'}</b>${g.fs[k]?`<small>${ar(g.fs[k])}</small>`:''}</span>`).join('')}</div><p class="pt-note">الهامور والصافي والشعري والربيان تروح لسلتك، والباقي ناخذ له صورة ونرجّعه للبحر</p></div>`},
  market(){const g=gw();return `<div class="wpage"><div class="mkh">${svgW('-60 -58 120 62',tentS(0,0,1,'#fffaf0','#e8467f'))}<p>كل يوم ٣ طلبات من أهل السوق. ازرع وصيد وساعدهم!</p></div>${orders().map((o,i)=>{const f=FOLK[o.n],ok=canFill(o);return `<div class="ordr ${o.done?'fin':''}"><span class="opic">${avatarSVG(f.a,{head:true})}</span><div><b>${f.n}</b><p>${o.done?'جزاك الله خير! ما قصّرت':f.s[o.s]}</p>${o.done?'':`<div class="oneed">${Object.keys(o.w).map(k=>`<span class="${(g.bag[k]||0)>=o.w[k]?'ok':''}">${itemI(k)}${ar(Math.min(g.bag[k]||0,o.w[k]))} من ${ar(o.w[k])}</span>`).join('')}</div>`}</div>${o.done?`<i class="seal">${CK}</i>`:`<button class="chunk oget ${ok?'ok':''}" type="button" data-ord="${i}">${ok?'سلّم':'ناقص'}<small>${COIN_I}${ar(o.c)}</small></button>`}</div>`}).join('')}
@@ -4244,6 +4272,7 @@ $('wbody').addEventListener('click',e=>{
  if(b=q('[data-go2]')){const v=b.dataset.go2;play(v==='home'?'door':'walk');v==='home'?worldClose():world(v);return}
  if(b=q('[data-gm]')){play('pop');startGame(b.dataset.gm);return}
  if(q('.wme')){pv(wNight()?'z':'h');vib(8);const s=$('wbody').querySelector('.wpt .pet'),a=$('wbody').querySelector('.wav .avsvg');if(s&&!wNight()){s.classList.add('hop');setTimeout(()=>s.classList.remove('hop'),650)}if(a){a.classList.add('wave');setTimeout(()=>a.classList.remove('wave'),1200)}return}
+ if(b=q('[data-sf]')){seedF=b.dataset.sf;play('tick');$('sdf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('seeds').innerHTML=seedsH();$('seeds').scrollLeft=0;seedSee();return}
  if(b=q('[data-seed]')){const k=b.dataset.seed;if(CROPS[k][4]>lvl()){seedNo=k;play('uncheck');seedNoT();seedMark();return}seedNo='';gw().sd=k;save();play('tick');seedMark();return}
  if(b=q('[data-plot]')){plotTap(+b.dataset.plot,b);return}
  if(q('#sgo')){seaGo();return}
@@ -4260,15 +4289,17 @@ function buyCoins(n,cost,pic,fn){
 function buyTool(k){const g=gw(),t=TOOLS[k];if(g.tl[k]){play('tick');toast(t[2]);return}buyCoins(t[0],t[1],toolI(k),()=>{g.tl[k]=1;toast('مبروك! '+t[0]+' صار عندك');world('market')})}
 /* ---------- farm ---------- */
 /* the picked seed is kept per child (g.sd). seedNo: a locked seed was tapped last, so a bed tap must not plant another crop instead */
-let seedNo='';
+let seedNo='',seedF='';
 const seedSel=()=>{const k=gw().sd;return CROPS[k]&&CROPS[k][4]<=lvl()?k:'carrot'};
 const seedNoT=()=>toast('بذور '+CROPS[seedNo][0]+' تفتح في المستوى '+ar(CROPS[seedNo][4])+'. اختر بذرة ثانية');
 const seedMark=()=>$('seeds').querySelectorAll('.seed').forEach(b=>b.setAttribute('aria-pressed',!seedNo&&b.dataset.seed===seedSel()));
+/* bring the picked seed into view, the row is long */
+const seedSee=()=>{const r=$('seeds'),b=r&&r.querySelector('[aria-pressed=true]');if(b)r.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-r.getBoundingClientRect().left-r.clientWidth/2};
 const growth=p=>p.w?Math.min(1,(Date.now()-p.w)/((CROPS[p.k][1]*6e4)*(p.f||1))):0;
 const leftT=p=>{const m=Math.ceil(CROPS[p.k][1]*(p.f||1)*(1-growth(p)));return m>=60?ar(Math.floor(m/60))+' س'+(m%60?' '+ar(m%60)+' د':''):ar(m)+' د'};
 const farmTip=()=>{const g=gw();if(g.pl.some(p=>p&&growth(p)>=1))return 'ما شاء الله! الزرع استوى، احصده';if(wxIs('rain'))return 'مطر خير! ازرع، والمطر يسقي عنك';if(g.pl.some(p=>p&&!p.w))return 'الزرع عطشان، اضغط عليه واسقه';if(g.pl.some(Boolean))return 'خلّه يكبر على راحته وارجع له بعدين. ما يخرب أبد';return 'هلا بالمزارع الصغير! اختر بذور وازرعها'};
 const plotsH=()=>{const g=gw(),n=plotsN(lvl());return Array.from({length:9},(_,i)=>{if(i>=n){const l=[1,2,3,4,5,6,7,8,9,10].find(x=>plotsN(x)>i);return `<div class="plot lk">${plotSVG('',0,0)}<b>مستوى ${ar(l)}</b></div>`}const p=g.pl[i],r=p?growth(p):0;return `<button class="plot ${p&&r>=1?'ripe':''}" type="button" data-plot="${i}" aria-label="${p?CROPS[p.k][0]:'حوض فاضي'}">${plotSVG(p&&p.k,r,p&&p.w)}${p?(!p.w?`<i class="need1">${ICO.w}</i>`:r<1?`<b>${leftT(p)}</b>`:''):'<b class="pls">+</b>'}${p&&r<1?`<i class="ptag">${cropI(p.k)}</i>`:''}</button>`}).join('')};
-const seedsH=()=>Object.keys(CROPS).map(k=>{const c=CROPS[k],ok=lvl()>=c[4],m=c[1];return `<button class="seed ${ok?'':'lk'}" type="button" data-seed="${k}" aria-pressed="${!seedNo&&seedSel()===k}">${cropI(k)}<b>${c[0]}</b><small>${ok?(c[2]?COIN_I+ar(c[2]):'مجانًا'):'مستوى '+ar(c[4])}</small><small>${m>=60?ar(m/60)+' س':ar(m)+' د'}</small></button>`}).join('');
+const seedsH=()=>Object.keys(CROPS).filter(k=>!seedF||CROPS[k][5]===seedF).map(k=>{const c=CROPS[k],ok=lvl()>=c[4],m=c[1];return `<button class="seed ${ok?'':'lk'}" type="button" data-seed="${k}" aria-pressed="${!seedNo&&seedSel()===k}">${cropI(k)}<b>${c[0]}</b><small>${ok?(c[2]?COIN_I+ar(c[2]):'مجانًا'):'مستوى '+ar(c[4])}</small><small>${m>=60?ar(m/60)+' س':ar(m)+' د'}</small></button>`}).join('');
 const bagH=()=>{const b=gw().bag,k=Object.keys(b).filter(x=>b[x]>0);return k.length?k.map(x=>`<span>${itemI(x)}<b>${ar(b[x])}</b></span>`).join(''):'<p class="pt-note">فاضية. احصد أو صيد وتتعبى</p>'};
 function farmDraw(){if(wAt!=='farm')return;$('plots').innerHTML=plotsH();$('bagr').innerHTML=bagH();$('ftip').textContent=farmTip()}
 function plotTap(i,b){
@@ -4438,7 +4469,7 @@ const _petViewG=petView;petView=function(q){_petViewG(q);if(prof().pet)wDoor()};
 const _rTrayG=rTray;
 rTray=function(){_rTrayG();
  if(petRoom==='games')$('rtray').innerHTML=capH()+gamesH();
- if(petRoom==='kitchen'){const b=gw().bag,k=Object.keys(b).filter(x=>b[x]>0&&x!=='sunflower');$('rtray').insertAdjacentHTML('afterbegin',`<p class="lab">من مزرعتك وصيدك</p>${k.length?`<div class="snk">${k.map(x=>`<button class="snki chunk" type="button" data-fd="${x}"><em>${ar(b[x])}</em>${itemI(x)}<b>${itemN(x)}</b><small>أكّله</small></button>`).join('')}</div>`:'<p class="pt-note">فاضي. ازرع في المزرعة ويصير عندك أكل ببلاش</p>'}`)}};
+ if(petRoom==='kitchen'){const b=gw().bag,k=Object.keys(b).filter(x=>b[x]>0&&!NOPET.includes(x));$('rtray').insertAdjacentHTML('afterbegin',`<p class="lab">من مزرعتك وصيدك</p>${k.length?`<div class="snk">${k.map(x=>`<button class="snki chunk" type="button" data-fd="${x}"><em>${ar(b[x])}</em>${itemI(x)}<b>${itemN(x)}</b><small>أكّله</small></button>`).join('')}</div>`:'<p class="pt-note">فاضي. ازرع في المزرعة ويصير عندك أكل ببلاش</p>'}`)}};
 $('rtray').addEventListener('click',e=>{
  const g=e.target.closest('[data-gm]');if(g){e.stopImmediatePropagation();play('pop');startGame(g.dataset.gm);return}
  const b=e.target.closest('[data-fd]');if(!b)return;const pt=prof().pet,k=b.dataset.fd,g2=gw();
@@ -5266,7 +5297,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-25a',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-26b',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -5406,7 +5437,7 @@ const foodN=k=>{const [a,b]=(k||'').split(':');return a==='s'?(SNK[b]||[])[0]:a=
 const HEART='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 11-8 11z" fill="#ff4f8f" stroke="#fff" stroke-width="1.600"/></svg>';
 const favOn=pt=>!!(pt&&pt.fd&&pt.fd[pt.k]);
 function fed(k){
- const pt=prof().pet;pt.lf=[k,TODAY];const f=FAV[pt.k]===k,first=f&&!favOn(pt);if(first){pt.fd=pt.fd||{};pt.fd[pt.k]=1}if(f)pt.s.p=Math.min(100,pt.s.p+10);save();
+ const pt=prof().pet;pt.lf=[k,TODAY];const f=FAV[pt.k]===k||pt.k==='camel'&&k==='f:rutab',first=f&&!favOn(pt);if(first){pt.fd=pt.fd||{};pt.fd[pt.k]=1}if(f)pt.s.p=Math.min(100,pt.s.p+10);save();
  if(!f)return;const nm=foodN(k);
  setTimeout(()=>{petBusy=1;petAnim('yum',1500);petHearts(7);pv('d');vib([20,50,20,50,30]);petSay(first?'الله! هذا أكلي المفضل! كيف عرفت؟':'يمممم! '+nm+'! تذكرت إني أحبه؟');setTimeout(()=>petBusy=0,1600);if(first){if(!MOURN)play('done');toast('اكتشفت أكل '+pt.n+' المفضل: '+nm+'!');rTray()}},1750);
 }
@@ -5629,7 +5660,7 @@ function setMove(){
  petSay(SETS[k][2]);pv('d');vib([15,40,15,40,30]);
  if(k==='falconer'){play('whoosh');pv('h','falcon');const f=put(svgW('0 0 120 70',V('M60 34C44 6 18 0 2 6C14 16 24 34 48 44Z','#8a5a34',1.800)+V('M60 34C76 6 102 0 118 6C106 16 96 34 72 44Z','#8a5a34',1.800)+V('M60 22C72 24 76 44 60 62C44 44 48 24 60 22Z','#f0dcc0',1.800)+V('M60 12C69 12 71 22 68 28C64 32 56 32 52 28C49 22 51 12 60 12Z','#a8703f',1.500)+P('M57 24L60 31L63 24Z','#ffc93c')+P(El(56,20,1.600)+El(64,20,1.600),'#2b1636')),96,x-48,H*.34);if(!RM){f.firstChild.classList.add('flap');f.animate([[0,0,1],[-W*.3,-H*.18,.8],[0,-H*.3,.6],[W*.32,-H*.14,.85],[W*.1,H*.12,1.150],[-W*.28,-H*.05,1],[0,0,1]].map(([a,b,s])=>({transform:`translate(${a}px,${b}px) scale(${s})`})),{duration:ms,easing:'ease-in-out'})}}
  if(k==='fisher'){play('splash');const p=put(svgW('0 0 120 40',P(El(60,20,56,16),'#48b0f0','stroke="#1f6fb0" stroke-width="2"')+P(El(60,20,36,9),'none','stroke="#fff" stroke-width="2.500"')),110,W*.06,H*.84,4),f=put(fishI('hamour'),84,W*.1,H*.72,6);if(!RM){p.animate([{transform:'scale(.2)'},{transform:'scale(1)',offset:.2},{transform:'scale(1)',offset:.8},{transform:'scale(.1)'}],{duration:ms});f.animate([{transform:'translate(0,40px) rotate(40deg)',opacity:0},{opacity:1,offset:.12},{transform:`translate(${(x-W*.1)*.5}px,${-H*.5}px) rotate(-10deg)`,offset:.5,easing:'ease-in'},{transform:`translate(${x-W*.1-40}px,${-H*.2}px) rotate(-380deg)`,offset:.85},{transform:`translate(${x-W*.1-40}px,${-H*.2}px) rotate(-380deg)`,opacity:1}],{duration:ms,easing:'ease-out'})}petAnim('hop',600)}
- if(k==='farmer'){play('dig');Object.keys(CROPS).forEach((c,i)=>{const e=put(cropI(c),54,W*(.03+i*.122),H*(.76+(i%2)*.07),i%2?6:1);if(!RM)e.animate([{transform:'translateY(60px) scale(.1)',opacity:0},{transform:'translateY(60px) scale(.1)',opacity:0,offset:.06+i*.04},{transform:'translateY(-22px) scale(1.150)',opacity:1,offset:.16+i*.04},{transform:'none',offset:.24+i*.04},{transform:'none',opacity:1,offset:.86},{transform:'translateY(60px) scale(.1)',opacity:0}],{duration:ms});setTimeout(()=>play('pop'),120+i*110)});petAnim('dance',1400)}
+ if(k==='farmer'){play('dig');['carrot','lemon','tomato','rutab','corn','eggplant','pomegranate','pumpkin'].forEach((c,i)=>{const e=put(cropI(c),54,W*(.03+i*.122),H*(.76+(i%2)*.07),i%2?6:1);if(!RM)e.animate([{transform:'translateY(60px) scale(.1)',opacity:0},{transform:'translateY(60px) scale(.1)',opacity:0,offset:.06+i*.04},{transform:'translateY(-22px) scale(1.150)',opacity:1,offset:.16+i*.04},{transform:'none',offset:.24+i*.04},{transform:'none',opacity:1,offset:.86},{transform:'translateY(60px) scale(.1)',opacity:0}],{duration:ms});setTimeout(()=>play('pop'),120+i*110)});petAnim('dance',1400)}
  if(k==='astro'){play('whoosh');many(9,i=>{const s=put(svgW('0 0 24 24',P(starP(12,12,11,4.600),'#ffd84d')),16+i%3*8,W*(.05+(i*37%90)/100),H*(.08+(i*23%50)/100),1);if(!RM)s.animate([{transform:'scale(0)'},{transform:'scale(1.200) rotate(90deg)'},{transform:'scale(0) rotate(180deg)'}],{duration:900,iterations:3,delay:i*70});return ''});if(!RM)pb0.animate([{transform:'none'},{transform:'scale(1.080,.88)',offset:.12},{transform:'translate(-14px,-70px) rotate(-8deg)',offset:.35},{transform:'translate(14px,-96px) rotate(8deg)',offset:.6},{transform:'translate(-6px,-50px) rotate(-4deg)',offset:.82},{transform:'none'}],{duration:ms,easing:'ease-in-out'})}
  setTimeout(()=>{L.forEach(d=>d.remove());petBusy=0;petHearts(3);petJoy()},ms);return true}
 /* ready outfits for the child's own character */
@@ -5910,13 +5941,14 @@ addEventListener('pointerup',hEnd);addEventListener('pointercancel',hEnd);
 $('peth').addEventListener('contextmenu',e=>e.preventDefault());
 /*tch-js>*/
 /* once after a big update: show what is new */
-const NEWS='tch1';
+const NEWS='crp1';
 function news(){
  if(MOURN||localStorage.getItem('anwar-news')===NEWS)return;
  if(document.querySelector('.ov.on')){setTimeout(news,600);return}
  localStorage.setItem('anwar-news',NEWS);
- gmOpen(`<h2>امسك والعب بإصبعك!</h2><div class="rdg">${[BEACH,petMini(),ICO.f].map(x=>`<span class="rdc">${x}</span>`).join('')}</div><p class="gmres">في غرفة صديقك كورة: امسكها وارمها وهو يردها لك! واسحب صديقك وحطه وين ما تبي، واسحب الأكل لين فمه</p><button class="btn chunk" type="button" data-nrm style="--c:#1f8a4c">يلا نلعب</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+ gmOpen(`<h2>المزرعة كبرت!</h2><div class="rdg">${['rutab','lemon','pomegranate'].map(k=>`<span class="rdc">${cropI(k)}</span>`).join('')}</div><p class="gmres">١٢ زرعة جديدة: رطب خلاص وليمون حساوي ورمان وعنب وغيرها. فيه شي مفتوح لك الحين، والباقي يفتح مع المستويات!</p><button class="btn chunk" type="button" data-nfm style="--c:#1f8a4c">يلا نزرع</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
 }
+$('gmov').addEventListener('click',e=>{if(e.target.closest('[data-nfm]')){play('door');gmClose();world('farm')}});
 $('gmov').addEventListener('click',e=>{if(e.target.closest('[data-nrm]')){play('door');gmClose();show('pet')}});
 $('gmov').addEventListener('click',e=>{const b=e.target.closest('[data-npv]');if(b){pv('h',b.dataset.npv);vib(8);const q=b.querySelector('.pet');q.classList.remove('hop');void q.getBBox();q.classList.add('hop');return}if(e.target.closest('[data-nisl]')){play('door');gmClose();world('map')}});
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);greetSoon(3300);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
