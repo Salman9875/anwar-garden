@@ -1850,6 +1850,82 @@ button.pt-age{font:inherit;color:inherit;border:0;cursor:pointer;text-align:cent
 .peth.carry .pb{animation:dngl .42s ease-in-out infinite}
 .peth.carry::before{opacity:0}
 /*tch>*/
+/*<tree*/
+/* ================= FAMILY TREE: roots to Imam al-Mahdi ================= */
+#pgbody:has(.ft){scroll-behavior:auto}
+.ft{position:relative;min-height:100%;color:#3a1f4a;background:linear-gradient(#ffd873 0,#ffeab0 260px,#fff6dc 620px,#e4f5f2 1300px,#cdeef0 60%,#d9f3d8 calc(100% - 1500px),#b9e39b calc(100% - 1115px),#b9e39b 100%)}
+.ft-bar{position:sticky;top:0;z-index:5;display:flex;gap:7px;align-items:center;padding:9px 12px;overflow:auto hidden;scrollbar-width:none;background:#fffaf0;box-shadow:0 6px 16px -10px rgba(59,20,64,.5)}
+.ft-bar::-webkit-scrollbar{display:none}
+.ft-bar button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;background:#eaf6ec;color:#17553a;font:400 17px/1 Lalezar,sans-serif}
+.ft-bar button.on{background:#17694a;color:#fff}
+.ft-bar .fs{display:flex;align-items:center;gap:6px;background:#17694a;color:#fff}
+.ft-bar .fs svg{width:19px;height:19px}
+.ft-in{position:relative;max-width:620px;margin:0 auto;padding:26px 10px 0}
+.ft-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ft-lv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 8px;padding:20px 0 26px}
+.ft-lv.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 12px}
+.ft-lv.pr{grid-template-columns:minmax(0,1fr) auto minmax(54px,.62fr)}
+.ft-lv>.ft-c{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.ft-lv>.ft-c.side{gap:12px}
+.ft-nt{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}
+.ft-c .ft-nt{margin-top:0;gap:8px}
+.ft button{cursor:pointer}
+.fp{position:relative;display:flex;flex-direction:column;align-items:center;width:134px;filter:drop-shadow(0 7px 8px rgba(59,20,64,.28))}
+.fp svg{display:block;width:100%;height:auto;overflow:visible}
+.fp.big{width:176px}.fp.mid{width:150px}
+.fp small{margin-top:-1px;padding:3px 11px;border-radius:12px;background:#fffaf0;font:800 12.5px/1.45 'Baloo Bhaijaan 2',sans-serif;white-space:nowrap}
+.fg{position:relative;display:grid;place-items:center;width:196px;height:80px;color:#fffdf0;filter:drop-shadow(0 6px 6px rgba(35,64,30,.35))}
+.fg svg{position:absolute;inset:0;width:100%;height:100%}
+.fg span{position:relative;max-width:142px;text-align:center;font:400 21px/1.15 Lalezar,sans-serif}
+.fg em{display:block;font:800 12px/1.35 'Baloo Bhaijaan 2',sans-serif}
+.two .fg{width:min(172px,100%);height:78px}.two .fg span{font-size:18.5px;max-width:128px}
+.fc2{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:46px;max-width:100%;padding:5px 12px 5px 7px;border-radius:23px;background:#fffaf0;text-align:start;box-shadow:0 4px 0 -1px rgba(74,50,20,.24),0 0 0 1.5px rgba(74,50,20,.13)}
+.fc2 svg{flex:none;width:30px;height:30px;overflow:visible}
+.fc2 b{display:block;font:400 16px/1.25 Lalezar,sans-serif}
+.fc2 small{display:block;font:700 12px/1.3 'Baloo Bhaijaan 2',sans-serif;color:#5b4468}
+.side .fc2{flex-direction:column;gap:2px;padding:8px 9px;border-radius:22px;text-align:center;width:min(116px,100%)}
+.side .fc2 svg{width:40px;height:40px;margin-top:-3px}
+.fc2.fam{background:#17694a;color:#fff;box-shadow:0 4px 0 -1px #0c4830}.fc2.fam small{color:#d8f5df}
+.fg:active,.fp:active,.fc2:active{transform:scale(.96)}
+.fsn::after{content:"";position:absolute;top:-4px;inset-inline-end:-2px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe0,#ffc93c 60%,#d9930f);box-shadow:0 0 0 2.5px #fffaf0,0 0 12px 3px rgba(255,201,60,.8)}
+.fp.fsn::after{top:2px;inset-inline-end:8px}.fg.fsn::after{top:4px;inset-inline-end:22px}
+.ft-key{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;width:fit-content;max-width:100%;margin:8px auto 0;padding:9px 16px;border-radius:20px;background:#fffaf0;font-weight:800;font-size:14px}
+.ft-key span{display:inline-flex;align-items:center;gap:4px}.ft-key svg{width:24px;height:24px}
+.ft-hi{position:relative;margin:0 auto 12px;padding:12px 18px;max-width:330px;border-radius:24px;background:#fffaf0;text-align:center;font-weight:800;font-size:15.5px;line-height:1.55;text-wrap:balance}
+.ft-hi b{display:block;font:400 23px/1.3 Lalezar,sans-serif}
+.ft-hi i{display:block;margin-top:2px;font-style:normal;color:#17694a}
+.ft-rt{position:relative;padding:58px 0 34px}
+.ft-rw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;align-items:center;min-height:58px}
+.ft-rw>*{justify-self:end}.ft-rw>*+*{justify-self:start}
+.ft-rw .fc2 svg{width:26px;height:26px}
+.ft-end{position:relative;margin:14px auto 0;max-width:340px;padding:0 10px;text-align:center;color:#fff3d8;font-weight:700;font-size:14.5px;line-height:1.7;text-wrap:balance}
+.ftl{animation:ftl 5s linear infinite}@keyframes ftl{to{stroke-dashoffset:-340}}
+/* person sheet */
+.trx-nv{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 10px}
+.trx-nv button{min-height:44px;padding:0 16px;border-radius:22px;background:#eaf6ec;color:#17553a;font:400 16.5px/1 Lalezar,sans-serif}
+.trx-pic{display:block;margin:0 auto 4px;width:min(200px,54vw)}.trx-pic svg{display:block;width:100%;height:auto;overflow:visible}
+.trx-pic.s{width:104px}
+.trs .bio h3{text-align:center;text-wrap:balance}.trs .bio-l{justify-content:center}
+.trx-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin:14px 0 0}
+.trx-f div{padding:10px 13px;border-radius:18px;background:#eef8f0}
+.trx-f dt{font:400 16px/1.3 Lalezar,sans-serif;color:#17694a}
+.trx-f dd{margin:1px 0 0;font-weight:800;font-size:14.5px;line-height:1.5}
+.trx-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.trx-g{margin-top:12px;padding:12px;border-radius:22px;background:#fff3dc}
+.trx-g>p{margin:0!important;font-weight:800;font-size:14.5px;color:#54406a}
+.trx-ns{margin:4px 0 0;font-weight:700;line-height:2}
+.trx-df{margin-top:14px;padding:12px 15px;border-radius:20px;background:#efeafd}
+.trx-df p{margin:0!important;font-size:14.5px!important;line-height:1.75!important}
+.trx-df b{display:block;font:400 17px/1.4 Lalezar,sans-serif;color:#5a3fe0}
+.trx-sr{margin-top:12px;font-size:13.5px}.trx-sr summary{min-height:44px;display:flex;align-items:center;font:400 16px/1.3 Lalezar,sans-serif;color:#17694a;cursor:pointer}
+.trx-sr summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;margin-inline-end:8px;border-radius:50%;background:#eaf6ec}
+.trx-sr[open] summary::before{content:"−"}
+.trx-sr ul{margin:0;padding-inline-start:20px;line-height:1.8;font-weight:700;color:#54406a}
+.trx-in{width:100%;min-height:52px;padding:0 16px;border:2px solid #17694a;border-radius:20px;background:#fff;font:700 17px 'Baloo Bhaijaan 2',sans-serif;color:#3a1f4a}
+@media (max-width:374px){.fp{width:122px}.fp.big{width:160px}.fc2 b{font-size:15px}.ft-lv{gap:0 4px}}
+@media (min-width:700px){.fp{width:158px}.fp.big{width:210px}.fp.mid{width:180px}.side .fc2{width:136px}.ft-in{max-width:680px}}
+@media (prefers-reduced-motion:reduce){.ftl{animation:none}}
+/*tree>*/
 /*<lay*/
 /* ================= CALM LAYOUT: five places, one task at a time ================= */
 .tabs nav{grid-template-columns:repeat(2,minmax(0,1fr)) 84px repeat(2,minmax(0,1fr));align-items:end;gap:2px;padding:6px 8px}
@@ -5367,7 +5443,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-26b',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-26d',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -5769,6 +5845,475 @@ function rideGo(k){
 const _livWorldF=livWorld;livWorld=function(){_livWorldF();if(wAt!=='map'||MOURN)return;const L=$('wbody').querySelector('.liv');if(L)L.insertAdjacentHTML('beforeend',`<button class="fbag rbtn" type="button" data-ride>${svgW('0 0 40 40',P(El(10,28,7.500),'none','stroke="#2a2433" stroke-width="2.600"')+P(El(30,28,7.500),'none','stroke="#2a2433" stroke-width="2.600"')+Ln('M10 28L17 15H27L30 28M17 15L21 28H10M27 15L25 9H21','#e2445c',2.600))}<span>جولة</span></button>`)};
 $('wbody').addEventListener('click',e=>{if(!e.target.closest('[data-ride]'))return;e.stopImmediatePropagation();if(wNight()){play('uncheck');toast('صديقك نايم. نركب باجر');return}play('pop');rideOpen()},true);
 /*fun-js>*/
+/*<tree-js*/
+/* ================= FAMILY TREE =================
+   One line per person, exactly as reviewed: id|name|father|mother|flags|birth|death|age|grave|titles|bio|differences|sources
+   flags: f woman, k martyr of Karbala, i one of the fourteen, c died small, b=<BIO key>. A mother that starts with ~ has no recorded name. */
+const TRD=`adnan|عدنان||||||||جدّ العرب العدنانيين|جدّ بعيد للنبي {S}، ومن ذرية النبي إسماعيل بن إبراهيم عليهما السلام. إلى اسمه يقف نسب النبي {S} المتفق عليه.|ما فوق عدنان مختلف فيه بين النسّابين، ونقل الطبرسي عن النبي {S}: «إذا بلغ نسبي عدنان فأمسكوا».|T4,H1
+maad|معدّ|adnan||||||||||T4
+nizar|نزار|maad||||||||||T4
+mudar|مضر|nizar||||||||||T4
+ilyas|إلياس|mudar||||||||||T4
+mudrika|مدركة|ilyas|||||||واسمه عامر|||T4,H1
+khuzayma|خزيمة|mudrika|~امرأة من قضاعة|||||||||T4,H60
+awana|عوانة بنت سعد|||f||||||أم كنانة، من قيس عيلان.||H60
+kinana|كنانة|khuzayma|awana|||||||||T4,H60
+barra_murr|برّة بنت مرّ|||f||||||أم النضر الذي تُنسب إليه قريش.||H60
+nadr|النضر|kinana|barra_murr||||||قريش|هو قريش عند كثير من العلماء، فكل من كان من ذريته فهو قرشي.||T4,H60
+atika_adwan|عاتكة بنت عدوان|||f||||||أم مالك بن النضر.||H60
+malik|مالك|nadr|atika_adwan|||||||||T4,H60
+jandala|جندلة بنت الحارث الجرهمية|||f||||||أم فهر، من قبيلة جرهم التي سكنت مكة قديمًا.||H60
+fihr|فهر|malik|jandala|||||||||T4,H60
+layla_saad|ليلى بنت سعد|||f||||||أم غالب، من هذيل.||H60
+ghalib|غالب|fihr|layla_saad|||||||||T4,H60
+salma_khuz|سلمى بنت عمرو الخزاعية|||f||||||أم لؤي، من خزاعة.|سمّاها ابن هشام في موضع آخر سلمى بنت كعب بن عمرو.|H60
+luayy|لؤي|ghalib|salma_khuz|||||||||T4,H60
+mawiya|ماوية بنت كعب|||f||||||أم كعب بن لؤي، من قضاعة.||H60
+kaab|كعب|luayy|mawiya|||||||||T4,H60
+wahshiya|وحشية بنت شيبان|||f||||||أم مرّة بن كعب.||H60
+murra|مرّة|kaab|wahshiya|||||||||T4,H60
+hind_surayr|هند بنت سُرير|||f||||||أم كلاب بن مرّة.||H68
+kilab|كلاب|murra|hind_surayr|||||||يلتقي عنده نسب والد النبي {S} ونسب والدته السيدة آمنة.||T4,H68
+fatima_sayal|فاطمة بنت سعد بن سيل|||f||||||أم قصي وزهرة، من الأزد.||H69
+zuhra|زهرة بن كلاب|kilab|fatima_sayal|||||||أخو قصي، ومن ذريته السيدة آمنة بنت وهب أم النبي {S}.||H69,T5
+qusay|قصي بن كلاب|kilab|fatima_sayal||||||واسمه زيد|جمع قبائل قريش في مكة، فصار سيّدها. وعنده تلتقي عائلة النبي {S} مع عائلة السيدة خديجة عليها السلام.||H1,H69,H70
+hubba|حُبّى بنت حليل الخزاعية|||f||||||زوجة قصي وأم أولاده، من خزاعة.||H70
+abdmanaf|عبد مناف|qusay|hubba||||||واسمه المغيرة|ابن قصي، ووالد هاشم الذي يُنسب إليه بنو هاشم.||H1,H70
+abduldar|عبد الدار|qusay|hubba|||||||||H70
+abduluzza|عبد العزّى بن قصي|qusay|hubba|||||||جدّ والد السيدة خديجة عليها السلام.||H70,T10
+abdqusay|عبد بن قصي|qusay|hubba|||||||||H70
+takhmur|تخمر بنت قصي|qusay|hubba|f||||||||H70
+barra_q|برّة بنت قصي|qusay|hubba|f||||||||H70
+asad_uzza|أسد بن عبد العزّى|abduluzza||||||||جدّ السيدة خديجة عليها السلام.||T10
+khuwaylid|خويلد بن أسد|asad_uzza||||||||والد السيدة خديجة عليها السلام.||T10,L274
+atika_murra|عاتكة بنت مرّة السلمية|||f||||||زوجة عبد مناف، وأم هاشم وعبد شمس والمطّلب.||H70
+waqida_n|واقدة بنت عمرو المازنية|||f||||||زوجة عبد مناف وأم نوفل.||H70
+abdshams|عبد شمس بن عبد مناف|abdmanaf|atika_murra|||||||أخو هاشم، ومن ذريته بنو أمية.||H70
+muttalib|المطّلب بن عبد مناف|abdmanaf|atika_murra||||||الفيض|أخو هاشم. جاء بابن أخيه الصغير شيبة من المدينة إلى مكة، فسمّاه الناس «عبد المطلب». لُقّب بالفيض لكرمه.||H70,H89
+nawfal_am|نوفل بن عبد مناف|abdmanaf|waqida_n|||||||||H70
+hashim|هاشم بن عبد مناف|abdmanaf|atika_murra|||||غزة في فلسطين|واسمه عمرو;سيد قريش|إليه يُنسب بنو هاشم. سُمّي هاشمًا لأنه كان يهشم الخبز ويصنع منه الثريد ليطعم أهل مكة أيام الجوع. وكان يسقي الحجاج ويطعمهم، وتُوفي في سفر تجارة.||H1,H70,H89
+salma|سلمى بنت عمرو النجارية|||f||||||زوجة هاشم وأم عبد المطلب، من بني النجار في المدينة. لذلك كان أهل المدينة أخوال جدّ النبي {S}.||H70,H89
+qayla|قيلة بنت عامر الخزاعية|||f||||||زوجة هاشم وأم أسد.||H71
+hind_khaz|هند بنت عمرو الخزرجية|||f||||||زوجة هاشم.||H71
+waqida_m|واقدة بنت أبي عدي المازنية|||f||||||زوجة هاشم.||H71
+abdmuttalib|عبد المطلب بن هاشم|hashim|salma|||10 ربيع الأول، السنة 8 من عام الفيل||مكة المكرمة|شيبة الحمد;سيد البطحاء;الفيّاض|جدّ النبي {S}. حفر بئر زمزم من جديد، وفي أيامه جاء أبرهة بالفيل فحمى الله الكعبة. كفل النبي {S} بعد وفاة والدته، حتى صار عمره ثماني سنوات.|قيل إن اسمه عامر، والصحيح عند صاحب عمدة الطالب شيبة.|H1,M,U23,K439
+ruqayya_h|رقية بنت هاشم|hashim|salma|f||||||||H70
+asad_h|أسد بن هاشم|hashim|qayla|||||||والد السيدة فاطمة بنت أسد، فهو جدّ الإمام علي عليه السلام من جهة أمه.||H70,H71,T12
+abusayfi|أبو صيفي بن هاشم|hashim|hind_khaz|||||||||H70
+hayya|حيّة بنت هاشم|hashim|hind_khaz|f||||||||H70
+nadla|نضلة بن هاشم|hashim|~امرأة من قضاعة|||||||||H70
+shifa|الشفاء بنت هاشم|hashim|~امرأة من قضاعة|f||||||||H70
+khalida|خالدة بنت هاشم|hashim|waqida_m|f||||||||H70
+daifa|ضعيفة بنت هاشم|hashim|waqida_m|f||||||||H70
+fatima_amr|فاطمة بنت عمرو المخزومية|||f||||||زوجة عبد المطلب، وجدّة النبي {S} والإمام علي عليه السلام معًا، لأنها أم عبد الله وأبي طالب.||H71,U23
+hala|هالة بنت وهيب الزهرية|||f||||||زوجة عبد المطلب وأم حمزة وصفية.||H71
+nutayla|نُتيلة بنت جناب|||f||||||زوجة عبد المطلب وأم العباس وضرار.||H71
+samra|سمراء بنت جندب|||f||||||زوجة عبد المطلب وأم الحارث.||H72
+lubna|لُبنى بنت هاجر الخزاعية|||f||||||زوجة عبد المطلب وأم أبي لهب.||H72
+abdallah|عبد الله بن عبد المطلب|abdmuttalib|fatima_amr|||في شبابه، والنبي {S} صغير جدًا أو لم يولد بعد||المدينة المنورة|والد النبي|والد النبي {S}. تزوج السيدة آمنة، ثم تُوفي في المدينة عند أخواله وهو راجع من السفر، فوُلد النبي {S} يتيمًا أو تيتّم وهو رضيع.|وقت وفاته: والنبي {S} ابن شهرين (الكافي)، أو قبل أن يولد (رجّحه ابن سعد)، أو وعمره سنتان وأربعة أشهر (تاج المواليد).|H71,K439,T5,S1.100
+abutalib|أبو طالب بن عبد المطلب عليه السلام|abdmuttalib|fatima_amr|||قبل الهجرة بثلاث سنوات||مكة المكرمة|عبد مناف;مؤمن قريش;كافل النبي|عمّ النبي {S} ووالد الإمام علي عليه السلام. ربّى النبي {S} بعد جدّه وأحبّه أكثر من أولاده، ودافع عنه طول حياته، فلما تُوفي حزن عليه النبي {S} كثيرًا.||L282,S1.121,Q1.150
+hamza|حمزة بن عبد المطلب عليه السلام|abdmuttalib|hala|||15 شوال، سنة 3 هـ||أُحد، المدينة المنورة|أسد الله وأسد رسوله;سيد الشهداء|عمّ النبي {S}. كان شجاعًا قويًا، نصر النبي {S} في مكة والمدينة، واستُشهد يوم معركة أُحد.||H71,M32
+abbas_amm|العباس بن عبد المطلب|abdmuttalib|nutayla|||14 رجب، سنة 32 هـ|88 سنة|البقيع|أبو الفضل;ساقي الحجاج|عمّ النبي {S}. كانت له سقاية الحجاج وزمزم، ومن ذريته بنو العباس.||H71,L283,S4.31
+harith|الحارث بن عبد المطلب|abdmuttalib|samra||||||أكبر أولاد عبد المطلب|حفر مع أبيه بئر زمزم.||H72,L281
+zubayr|الزبير بن عبد المطلب|abdmuttalib|fatima_amr|||||||||H71
+abulahab|أبو لهب|abdmuttalib|lubna||||||واسمه عبد العزّى|عمّ النبي {S}، لكنه آذاه وحاربه، فنزلت فيه سورة المسد. نتعلم منه أن القرابة وحدها ما تنفع من غير إيمان وعمل صالح.||H71,H72,L283
+dirar|ضرار بن عبد المطلب|abdmuttalib|nutayla|||||||||H71
+muqawwim|المقوّم بن عبد المطلب|abdmuttalib|hala|||||||||H71
+hajl|حجل بن عبد المطلب|abdmuttalib|hala||||||الغيداق|سُمّي الغيداق لكثرة خيره.||H71
+safiyya|صفية بنت عبد المطلب|abdmuttalib|hala|f||في خلافة عمر||البقيع|عمّة النبي|عمّة النبي {S} وأخت حمزة. أسلمت وهاجرت إلى المدينة، وكانت شجاعة وشاعرة. وهي أم الزبير بن العوام.||H71,L284,S8.42
+umhakim_b|أم حكيم البيضاء بنت عبد المطلب|abdmuttalib|fatima_amr|f||||||||H71
+atika|عاتكة بنت عبد المطلب|abdmuttalib|fatima_amr|f|||||||قيل إنها أسلمت، وقيل لم يُسلم من العمّات غير صفية.|H71,L284
+umayma|أميمة بنت عبد المطلب|abdmuttalib|fatima_amr|f||||||||H71
+arwa|أروى بنت عبد المطلب|abdmuttalib|fatima_amr|f|||||||قيل إنها أسلمت، وقيل لم يُسلم من العمّات غير صفية.|H71,L284
+barra|برّة بنت عبد المطلب|abdmuttalib|fatima_amr|f||||||||H71
+abusufyan_h|أبو سفيان بن الحارث|harith||||||||ابن عمّ النبي {S}، أسلم عام فتح مكة. وهو غير أبي سفيان والد معاوية.||L281
+mughira_h|المغيرة بن الحارث|harith||||||||||L281
+nawfal_h|نوفل بن الحارث|harith||||||||أسلم أيام معركة الخندق.||L281
+rabia_h|ربيعة بن الحارث|harith||||||||||L281
+abdshams_h|عبد الله بن الحارث|harith||||||||كان اسمه عبد شمس، فسمّاه النبي {S} عبد الله.||L281
+lubaba|لبابة بنت الحارث، أم الفضل|||f||||||زوجة العباس عمّ النبي {S}، وأخت ميمونة زوجة النبي {S}.||L283
+ibnabbas|عبد الله بن عباس|abbas_amm|lubaba||||||حبر الأمة|ابن عمّ النبي {S} وتلميذ الإمام علي عليه السلام، ومن أشهر من فسّر القرآن الكريم.||L283
+ubayd_abbas|عبيد الله بن العباس|abbas_amm|lubaba|||||||||L283
+fadl|الفضل بن العباس|abbas_amm|lubaba|||||||||L283
+qutham|قثم بن العباس|abbas_amm|lubaba|||||||||L283
+mabad|معبد بن العباس|abbas_amm|lubaba|||||||||L283
+abdrahman_abbas|عبد الرحمن بن العباس|abbas_amm|lubaba|||||||||L283
+umhabib_abbas|أم حبيب بنت العباس|abbas_amm|lubaba|f||||||||L283
+tammam|تمّام بن العباس|abbas_amm|~أمهات شتى|||||||||L283
+kathir|كثير بن العباس|abbas_amm|~أمهات شتى|||||||||L283
+harith_abbas|الحارث بن العباس|abbas_amm|~أمهات شتى|||||||||L283
+amina_abbas|آمنة بنت العباس|abbas_amm|~أمهات شتى|f||||||||L283
+safiyya_abbas|صفية بنت العباس|abbas_amm|~أمهات شتى|f||||||||L283
+umjamil|أم جميل بنت حرب|||f|||||حمّالة الحطب|زوجة أبي لهب، وهي حمّالة الحطب المذكورة في سورة المسد، لأنها كانت تؤذي النبي {S}.||L283
+utba|عتبة بن أبي لهب|abulahab|umjamil|||||||||L283
+utayba|عتيبة بن أبي لهب|abulahab|umjamil|||||||||L283
+muattab|معتّب بن أبي لهب|abulahab|umjamil|||||||||L283
+fatima_asad|السيدة فاطمة بنت أسد عليها السلام|asad_h||f||في المدينة، في حياة النبي {S}||البقيع|أم الإمام علي|زوجة أبي طالب وأم الإمام علي عليه السلام. تربّى النبي {S} في بيتها فكانت له مثل الأم، وآمنت به من أول الناس وهاجرت معه. ولما تُوفيت كفّنها بقميصه. وولدت الإمام عليًا عليه السلام داخل الكعبة.||T12,T13,L306,L403
+talib|طالب بن أبي طالب|abutalib|fatima_asad||||||أكبر أولاد أبي طالب|||S1.121,L282
+aqil|عقيل بن أبي طالب|abutalib|fatima_asad|||في أيام حكم معاوية|||أبو يزيد|أخو الإمام علي عليه السلام، وكان عالمًا بأنساب قريش. ومن أولاده مسلم بن عقيل، واستُشهد عدد من أبنائه في كربلاء.||S1.121,S4.44,L282
+jafar_t|جعفر الطيّار بن أبي طالب عليه السلام|abutalib|fatima_asad|||جمادى الأولى، سنة 8 هـ||مؤتة، الأردن|ذو الجناحين;الطيّار;أبو المساكين|أخو الإمام علي عليه السلام. قاد المهاجرين إلى الحبشة، ثم استُشهد في معركة مؤتة، فأبدله الله بيديه جناحين يطير بهما في الجنة.||S1.121,S8.281,P3
+umhani|أم هانئ بنت أبي طالب|abutalib|fatima_asad|f|||||واسمها فاختة، وقيل هند|أخت الإمام علي عليه السلام.||L282,S1.121
+jumana_t|جمانة بنت أبي طالب|abutalib|fatima_asad|f||||||||L282
+rayta_t|ريطة بنت أبي طالب|abutalib|fatima_asad|f|||||||ذكرها ابن سعد، ولم يذكرها الطبرسي.|S1.121
+asma|أسماء بنت عميس|||f||||||هاجرت مع زوجها جعفر الطيّار إلى الحبشة، وبعد شهادته تزوجها أبو بكر، ثم الإمام علي عليه السلام. كانت قريبة من السيدة فاطمة الزهراء عليها السلام.|أم يحيى عند المفيد أسماء بنت عميس، وفي نسخة تاج المواليد «أسماء بنت عروة».|I1.354,S8.281,Q3.90
+muslim|مسلم بن عقيل عليه السلام|aqil|~أم ولد اسمها عُليّة|||9 ذو الحجة، سنة 60 هـ||الكوفة|سفير الحسين|ابن عمّ الإمام الحسين عليه السلام وسفيره إلى أهل الكوفة. تركوه وحيدًا فقاتل بشجاعة حتى استُشهد قبل يوم عاشوراء.||P52,M37
+abdallah_aq|عبد الله بن عقيل|aqil||k||||||استُشهد مع الإمام الحسين عليه السلام في كربلاء.||I2.125
+jafar_aq|جعفر بن عقيل|aqil||k||||||استُشهد مع الإمام الحسين عليه السلام في كربلاء.||I2.125
+abdrahman_aq|عبد الرحمن بن عقيل|aqil||k||||||استُشهد مع الإمام الحسين عليه السلام في كربلاء.||I2.125
+abusaid_aq|أبو سعيد بن عقيل|aqil||||||||والد محمد، أحد شهداء كربلاء.||I2.126
+muh_abusaid|محمد بن أبي سعيد|abusaid_aq||k||||||استُشهد مع الإمام الحسين عليه السلام في كربلاء.||I2.126
+abdallah_muslim|عبد الله بن مسلم|muslim|ruqayya_ali|k||||||ابن مسلم بن عقيل، وأمه رقية بنت الإمام علي عليه السلام. استُشهد في كربلاء.||L396
+ali_muslim|علي بن مسلم|muslim|ruqayya_ali|||||||||L396
+muh_muslim|محمد بن مسلم|muslim|ruqayya_ali|||||||||L396
+abdallah_j|عبد الله بن جعفر الطيّار|jafar_t|asma||الحبشة|||||زوج السيدة زينب عليها السلام، وكان معروفًا بالكرم. أرسل ولديه عونًا ومحمدًا مع الإمام الحسين عليه السلام.||S8.281,L396,I2.125
+muh_jt|محمد بن جعفر الطيّار|jafar_t|asma||الحبشة|||||||S8.281
+awn_jt|عون بن جعفر الطيّار|jafar_t|asma||الحبشة|||||||S8.281
+ali_zaynabi|علي بن عبد الله بن جعفر|abdallah_j|zaynab|||||||||L396
+jafar_zaynab|جعفر بن عبد الله بن جعفر|abdallah_j|zaynab|||||||||L396
+awn|عون بن عبد الله بن جعفر|abdallah_j|zaynab|k||||||ابن السيدة زينب عليها السلام، استُشهد مع خاله الإمام الحسين عليه السلام في كربلاء.||P60,L396,I2.125
+umkulthum_z|أم كلثوم بنت عبد الله بن جعفر|abdallah_j|zaynab|f||||||||L396
+muh_abdallah_j|محمد بن عبد الله بن جعفر|abdallah_j||k||||||استُشهد مع الإمام الحسين عليه السلام في كربلاء.||I2.125
+amina|السيدة آمنة بنت وهب عليها السلام|||f||والنبي {S} طفل صغير||الأبواء، بين مكة والمدينة|أم النبي|والدة النبي {S}، من بني زهرة. لما ولدته رأت نورًا أضاءت له قصور الشام. وتُوفيت وهي راجعة به من زيارة أخواله في المدينة.|كان عمر النبي {S} عند وفاتها ست سنوات (ابن هشام)، أو أربع سنوات (الكافي).|T5,H72,H109,K439,L55
+prophet|النبي محمد {S}|abdallah|amina|ib=prophet|17 ربيع الأول، عام الفيل، في مكة المكرمة|28 صفر، سنة 11 هـ|63 سنة|المسجد النبوي، المدينة المنورة|||الولادة: 12 ربيع الأول في الكافي. الوفاة: 12 ربيع الأول في الكافي.|T5,T7,M,K439
+khadija|السيدة خديجة بنت خويلد عليها السلام|khuwaylid||f||10 رمضان، قبل الهجرة بثلاث سنوات||مكة المكرمة، مقبرة الحجون|أم المؤمنين;الطاهرة|أول زوجات النبي {S}، وأول امرأة آمنت به. أعطت مالها كله لنصرة الإسلام، ولم يتزوج النبي {S} عليها حتى تُوفيت. وهي أم السيدة فاطمة الزهراء عليها السلام.|عمرها عند زواجها 40 سنة في مسارّ الشيعة وتاج المواليد. ونقل ابن شهرآشوب عن جماعة، منهم السيد المرتضى والشيخ الطوسي، أن النبي {S} تزوجها عذراء.|T5,T6,M23,L274,Q1.138
+sawda|سودة بنت زمعة|||f|||||أم المؤمنين|تزوجها النبي {S} بعد وفاة السيدة خديجة عليها السلام.||T10,L276
+aisha|عائشة بنت أبي بكر|||f|||||أم المؤمنين|من زوجات النبي {S}.||T10,L276
+hafsa|حفصة بنت عمر|||f|||||أم المؤمنين|من زوجات النبي {S}.||T10,L277
+umsalama|أم سلمة، هند بنت أبي أمية|||f|||||أم المؤمنين|من أفضل زوجات النبي {S} بعد السيدة خديجة عليها السلام، ومن آخرهن وفاةً. كانت محبّة لأهل البيت عليهم السلام.||T10,L277
+umhabiba|أم حبيبة، رملة بنت أبي سفيان|||f|||||أم المؤمنين|من زوجات النبي {S}، وكانت من المهاجرات إلى الحبشة.||T10,L277
+zaynab_j|زينب بنت جحش|||f||في خلافة عمر|||أم المؤمنين|بنت عمّة النبي {S}، وأول من تُوفيت من زوجاته بعده.|أمها ميمونة بنت عبد المطلب في إعلام الورى، والمشهور أنها أميمة.|T10,L277
+zaynab_kh|زينب بنت خزيمة|||f||في حياة النبي {S}|||أم المساكين;أم المؤمنين|سُمّيت أم المساكين لأنها كانت تطعمهم وتعطف عليهم.||T10,L278
+maymuna|ميمونة بنت الحارث|||f||||سَرِف، قرب مكة|أم المؤمنين|من زوجات النبي {S}، وأختها لبابة زوجة عمّه العباس.||T10,L278,L283
+juwayriya|جويرية بنت الحارث|||f||سنة 56 هـ|||أم المؤمنين|من بني المصطلق. أعتقها النبي {S} وتزوجها.||T10,L278
+safiyya_h|صفية بنت حيي|||f||||البقيع|أم المؤمنين|من زوجات النبي {S}، أعتقها وتزوجها بعد فتح خيبر.|وفاتها سنة 36 هـ (إعلام الورى)، أو سنة 52 هـ (ابن سعد).|T10,L278,S8.129
+umsharik|أم شريك|||f||||||ذُكر أنها وهبت نفسها للنبي {S}.||T10,L276
+maria|مارية القبطية|||f||||||من مصر، أهداها ملك الإسكندرية إلى النبي {S}، وهي أم ابنه إبراهيم.||T9,L276
+qasim|القاسم ابن النبي {S}|prophet|khadija|c||وهو صغير||||به كان يُكنّى النبي {S}: أبو القاسم.||T8,T9,L275
+abdallah_n|عبد الله ابن النبي {S}|prophet|khadija|c||وهو صغير|||الطيّب;الطاهر|||T8,T9,L275
+ibrahim|إبراهيم ابن النبي {S}|prophet|maria|c|سنة 8 هـ، في المدينة المنورة|وعمره سنة ونصف||البقيع||حزن عليه النبي {S} كثيرًا لما تُوفي.|عاش 18 شهرًا (إعلام الورى)، وقيل سنتين وأشهرًا (تاج المواليد).|T9,L276
+zaynab_n|زينب بنت النبي {S}|prophet|khadija|f||سنة 7 هـ||المدينة المنورة||زوجة أبي العاص بن الربيع، وأم أمامة.|نقل ابن شهرآشوب عن كتابي «الأنوار» و«البدع» أن زينب ورقية كانتا ابنتي هالة أخت السيدة خديجة.|T8,L275,L276,Q1.138
+ruqayya_n|رقية بنت النبي {S}|prophet|khadija|f||سنة 2 هـ، أيام معركة بدر||المدينة المنورة||هاجرت إلى الحبشة، ثم إلى المدينة.|نقل ابن شهرآشوب عن كتابي «الأنوار» و«البدع» أن زينب ورقية كانتا ابنتي هالة أخت السيدة خديجة.|T8,T9,L276,Q1.138
+umkulthum_n|أم كلثوم بنت النبي {S}|prophet|khadija|f||||||||T8,T9,L276
+abulas|أبو العاص بن الربيع|||||||||زوج زينب بنت النبي {S}، وهو ابن أخت السيدة خديجة عليها السلام.||T9,L276
+fatima|السيدة فاطمة الزهراء عليها السلام|prophet|khadija|fib=fatima|20 جمادى الآخرة، السنة 5 من البعثة، في مكة المكرمة|3 جمادى الآخرة، سنة 11 هـ|18 سنة|المدينة المنورة، وقبرها مخفي|||الولادة: السنة 2 من البعثة في مسارّ الشيعة. الشهادة: على رواية الكافي عاشت بعد أبيها 75 يومًا، وهي ذكرى 13 جمادى الأولى. مكان القبر: في بيتها، أو في الروضة، أو في البقيع.|T21,T22,T23,M,K457
+ali|الإمام علي بن أبي طالب عليه السلام|abutalib|fatima_asad|ib=ali|13 رجب، سنة 30 من عام الفيل، داخل الكعبة المشرفة|21 رمضان، سنة 40 هـ|63 سنة|النجف الأشرف|||الولادة: 22 رجب في نسخة مسارّ الشيعة.|T12,T16,L306,M26,K452
+umbanin|السيدة أم البنين عليها السلام|||f||13 جمادى الآخرة، سنة 64 هـ||البقيع|فاطمة بنت حزام الكلابية|زوجة الإمام علي عليه السلام وأم العباس وإخوته الثلاثة. استُشهد أولادها الأربعة في كربلاء، فكانت تخرج إلى البقيع وتبكيهم.|تاريخ الوفاة مشهور، لكن مصدره كتب متأخرة، وقيل 18 جمادى الآخرة.|I1.354,P53,U356,Z
+khawla|خولة بنت جعفر الحنفية|||f||||||زوجة الإمام علي عليه السلام وأم محمد ابن الحنفية.||I1.354,T18
+umhabib|أم حبيب بنت ربيعة|||f||||||زوجة الإمام علي عليه السلام وأم التوأمين عمر ورقية.||I1.354,T18
+layla_m|ليلى بنت مسعود الدارمية|||f||||||زوجة الإمام علي عليه السلام، واستُشهد ولداها في كربلاء.||I1.354,T19
+umsaid|أم سعيد بنت عروة الثقفية|||f||||||زوجة الإمام علي عليه السلام.||I1.354,T19
+umama|أمامة بنت أبي العاص|abulas|zaynab_n|f||||||حفيدة النبي {S}. تزوجها الإمام علي عليه السلام بعد وفاة السيدة فاطمة الزهراء عليها السلام.||L275,Q3.89
+hassan|الإمام الحسن المجتبى عليه السلام|ali|fatima|ib=hassan|15 رمضان، سنة 3 هـ، في المدينة المنورة|7 صفر، سنة 50 هـ|47 سنة|البقيع|||الولادة: سنة 2 هـ في الكافي. الشهادة: 7 صفر عند الشهيد الأول والكفعمي، وهو المعتمد في تقويم التطبيق. و28 صفر في مسارّ الشيعة وتاج المواليد، وسنة 49 هـ في الكافي.|T24,T26,M,K461,L402,R7,F
+hussain|الإمام الحسين بن علي عليه السلام|ali|fatima|ib=hussain|3 شعبان، سنة 4 هـ، في المدينة المنورة|10 محرم، سنة 61 هـ|57 سنة|كربلاء المقدسة|||الولادة: 5 شعبان في تاج المواليد، وسنة 3 هـ في الكافي.|L420,M,T28,T30,K463
+zaynab|السيدة زينب بنت علي عليها السلام|ali|fatima|fb=zaynab|5 جمادى الأولى، سنة 5 هـ، في المدينة المنورة|15 رجب، سنة 62 هـ||اختُلف فيه: دمشق أو القاهرة أو المدينة|||اليوم والسنة للولادة والوفاة مشهوران، ومصدرهما كتب متأخرة.|I1.354,L396,P60,Z
+umkulthum|أم كلثوم بنت علي عليها السلام|ali|fatima|f|||||زينب الصغرى|أخت الحسن والحسين وزينب عليهم السلام.||I1.354,T18
+muhsin|المحسن بن علي عليه السلام|ali|fatima|c||قبل أن يولد|||السقط|سمّاه النبي {S} محسنًا وهو في بطن أمه السيدة فاطمة الزهراء عليها السلام.||T18,T23,I1.355
+hanafiyya|محمد ابن الحنفية|ali|khawla||||||أبو القاسم|ابن الإمام علي عليه السلام، وكان من الشجعان مع أبيه.||I1.354,T18
+umar_ali|عمر بن علي|ali|umhabib|||||||توأم أخته رقية.||I1.354
+ruqayya_ali|رقية بنت علي|ali|umhabib|f||||||توأم أخيها عمر، وزوجة مسلم بن عقيل عليه السلام.||I1.354,L396
+abbas|أبو الفضل العباس عليه السلام|ali|umbanin|kb=abbas|4 شعبان، سنة 26 هـ|10 محرم، سنة 61 هـ|34 سنة|كربلاء المقدسة|||يوم الولادة وسنتها مشهوران، ومصدرهما كتب متأخرة.|I1.354,I2.125,U356,Z
+jafar_ali|جعفر بن علي|ali|umbanin|k||10 محرم، سنة 61 هـ|19 سنة|كربلاء المقدسة||أخو العباس عليه السلام، استُشهد في كربلاء.||I1.354,P54
+uthman_ali|عثمان بن علي|ali|umbanin|k||10 محرم، سنة 61 هـ||كربلاء المقدسة||أخو العباس عليه السلام، استُشهد في كربلاء.||I1.354
+abdallah_ali|عبد الله بن علي|ali|umbanin|k||10 محرم، سنة 61 هـ||كربلاء المقدسة||أخو العباس عليه السلام، استُشهد في كربلاء.||I1.354,P53
+abubakr_ali|محمد الأصغر، أبو بكر بن علي|ali|layla_m|k||10 محرم، سنة 61 هـ||كربلاء المقدسة||استُشهد مع أخيه الإمام الحسين عليه السلام.||I1.354
+ubayd_ali|عبيد الله بن علي|ali|layla_m|k||10 محرم، سنة 61 هـ||كربلاء المقدسة||استُشهد مع أخيه الإمام الحسين عليه السلام.|سمّاه المفيد في باب شهداء كربلاء «عبد الله».|I1.354,I2.125
+yahya_ali|يحيى بن علي|ali|asma|||||||||I1.354
+awsat|محمد الأوسط بن علي|ali|umama||||||||ذكره ابن شهرآشوب، ولم يذكره المفيد.|Q3.89
+umhasan_ali|أم الحسن بنت علي|ali|umsaid|f||||||||I1.354
+ramla_ali|رملة بنت علي|ali|umsaid|f||||||||I1.354
+nafisa_ali|نفيسة بنت علي|ali|~أمهات شتى|f||||||||I1.354
+zaynab_s|زينب الصغرى بنت علي|ali|~أمهات شتى|f||||||||I1.354
+ruqayya_s|رقية الصغرى بنت علي|ali|~أمهات شتى|f||||||||I1.354
+umhani_ali|أم هانئ بنت علي|ali|~أمهات شتى|f||||||||I1.354
+umkiram|أم الكرام بنت علي|ali|~أمهات شتى|f||||||||I1.355
+jumana_ali|جمانة بنت علي|ali|~أمهات شتى|f|||||أم جعفر|||I1.355
+umama_ali|أمامة بنت علي|ali|~أمهات شتى|f||||||||I1.355
+umsalama_ali|أم سلمة بنت علي|ali|~أمهات شتى|f||||||||I1.355
+maymuna_ali|ميمونة بنت علي|ali|~أمهات شتى|f||||||||I1.355
+khadija_ali|خديجة بنت علي|ali|~أمهات شتى|f||||||||I1.355
+fatima_ali|فاطمة بنت علي|ali|~أمهات شتى|f||||||||I1.355
+umbashir|أم بشير بنت أبي مسعود الخزرجية|||f||||||زوجة الإمام الحسن عليه السلام.||I2.20
+khawla_m|خولة بنت منظور الفزارية|||f||||||زوجة الإمام الحسن عليه السلام وأم الحسن المثنّى.||I2.20
+umishaq|أم إسحاق بنت طلحة التيمية|||f||||||زوجة الإمام الحسن عليه السلام، ثم تزوجها الإمام الحسين عليه السلام، وهي أم ابنته فاطمة.||I2.20,I2.135
+jada|جعدة بنت الأشعث|||f||||||زوجة الإمام الحسن عليه السلام. خانته ووضعت له السم بأمر معاوية الذي وعدها بالمال وبالزواج من يزيد، ولم يفِ لها بالزواج.||T26,P31
+zayd_h|زيد بن الحسن|hassan|umbashir||||90 سنة|||كان جليل القدر كريمًا، يقصده الناس ويمدحه الشعراء.||I2.20,I2.21,I2.22
+umhasan_h|أم الحسن بنت الحسن|hassan|umbashir|f||||||||I2.20
+umhusayn_h|أم الحسين بنت الحسن|hassan|umbashir|f||||||||I2.20
+hasan_m|الحسن المثنّى|hassan|khawla_m||||35 سنة||الحسن بن الحسن|حضر كربلاء مع عمّه الإمام الحسين عليه السلام، وأُسر فيها ثم نجا، ويُقال إنه كان جريحًا. وزوّجه عمّه ابنته فاطمة.||I2.20,I2.25
+amr_h|عمرو بن الحسن|hassan|~1أم ولد|||||||||I2.20
+qasim_h|القاسم بن الحسن عليه السلام|hassan|~1أم ولد|k||10 محرم، سنة 61 هـ||كربلاء المقدسة|شبيه البدر|كان غلامًا لما استُشهد مع عمّه الإمام الحسين عليه السلام. وصفه من رآه في المعركة بأن وجهه كأنه شقّة قمر.||I2.20,I2.125,P58
+abdallah_h|عبد الله بن الحسن|hassan|~1أم ولد|k||10 محرم، سنة 61 هـ||كربلاء المقدسة||استُشهد مع عمّه الإمام الحسين عليه السلام.||I2.20,I2.125
+abubakr_h|أبو بكر بن الحسن|hassan|~1أم ولد|k||10 محرم، سنة 61 هـ||كربلاء المقدسة||أخو القاسم من أمه وأبيه، استُشهد في كربلاء.||I2.125,P58
+abdrahman_h|عبد الرحمن بن الحسن|hassan|~2أم ولد|||||||||I2.20
+husayn_h|الحسين الأثرم بن الحسن|hassan|umishaq|||||||||I2.20
+talha_h|طلحة بن الحسن|hassan|umishaq|||||||||I2.20
+fatima_h1|فاطمة بنت الحسن (من أم إسحاق)|hassan|umishaq|f||||||||I2.20
+umabdallah|السيدة فاطمة بنت الحسن، أم عبد الله عليها السلام|hassan|~3أمهات أولاد شتى|f|||||أم الإمام الباقر|بنت الإمام الحسن وزوجة الإمام زين العابدين وأم الإمام الباقر عليهم السلام. فصار الإمام الباقر عليه السلام حفيد الحسن والحسين معًا.|جاء في مطبوعة إعلام الورى «بنت الحسين»، وبقية المصادر «بنت الحسن».|T39,K469,I2.20,I2.155
+fatima_h2|فاطمة بنت الحسن|hassan|~3أمهات أولاد شتى|f||||||||I2.20
+umsalama_h|أم سلمة بنت الحسن|hassan|~3أمهات أولاد شتى|f||||||||I2.20
+ruqayya_h2|رقية بنت الحسن|hassan|~3أمهات أولاد شتى|f||||||||I2.20
+shahrbanu|السيدة شاه زنان عليها السلام|||f|||||شهربانو;سلامة|زوجة الإمام الحسين عليه السلام وأم الإمام زين العابدين عليه السلام. ذكرت المصادر أنها بنت يزدجرد آخر ملوك الفرس.|اختلفت المصادر في اسمها: شاه زنان (الإرشاد)، شهربانو (تاج المواليد)، سلامة (الكافي)، غزالة (كشف الغمة).|I2.135,T36,K466,G619
+layla|السيدة ليلى بنت أبي مرّة الثقفية|||f|||||أم ليلى|زوجة الإمام الحسين عليه السلام وأم علي الأكبر.||I2.135,P52
+rabab|السيدة الرباب بنت امرئ القيس|||f||||||زوجة الإمام الحسين عليه السلام وأم سكينة وعبد الله الرضيع. كان الإمام الحسين عليه السلام يحبها، وقال فيها وفي سكينة: «لعمرك إنني لأحبّ دارًا، تكون بها سكينة والرباب».||I2.135,P59
+quda|امرأة من قضاعة|||f||||||زوجة الإمام الحسين عليه السلام وأم جعفر.||I2.135
+sajjad|الإمام علي بن الحسين زين العابدين عليه السلام|hussain|shahrbanu|ib=sajjad|5 شعبان، سنة 38 هـ، في المدينة المنورة|25 محرم، سنة 95 هـ|57 سنة|البقيع|||الولادة: 5 شعبان عند الشهيد الأول وفي كشف الغمة، ومنتصف جمادى الأولى في مسارّ الشيعة، ومنتصف جمادى الآخرة في تاج المواليد. الشهادة: اليوم من مسارّ الشيعة وسنته فيه 94، والسنة 95 في الكافي. وعند الشهيد الأول 12 محرم.|G619,R12,M,T36,T37,K466
+akbar|علي الأكبر ابن الحسين عليهما السلام|hussain|layla|kb=akbar|11 شعبان|10 محرم، سنة 61 هـ||كربلاء المقدسة|||سمّاه المفيد والطبرسي «عليًّا الأصغر»، والمشهور أنه الأكبر كما في مقاتل الطالبيين. يوم الولادة من كتب متأخرة، والسنة مختلف فيها.|I2.135,P52,L478,Z
+radi|عبد الله الرضيع عليه السلام|hussain|rabab|kb=radi||10 محرم، سنة 61 هـ||كربلاء المقدسة|||تاريخ ولادته لم نجده في المصادر القديمة.|I2.135,P59
+jafar_hu|جعفر بن الحسين|hussain|quda|||في حياة أبيه||||||I2.135
+sukayna|السيدة سكينة بنت الحسين عليها السلام|hussain|rabab|f||||||بنت الإمام الحسين والرباب، وأخت عبد الله الرضيع. كانت مع أبيها في كربلاء.|قيل إن اسمها أمينة أو أميمة، وسكينة لقب غلب عليها.|I2.135,P59
+fatima_hu|السيدة فاطمة بنت الحسين عليها السلام|hussain|umishaq|f||||||كانت تشبه جدّتها السيدة فاطمة الزهراء عليها السلام. تزوجها ابن عمّها الحسن المثنّى.||I2.135,I2.25
+ruqayya|السيدة رقية بنت الحسين عليها السلام|hussain||f||سنة 61 هـ||دمشق||بنت صغيرة للإمام الحسين عليه السلام. يُروى أنها تُوفيت في الشام بعد كربلاء من شدة شوقها لأبيها.|لم يذكرها المفيد والطبرسي بين أولاد الإمام الحسين عليه السلام. قصتها وقبرها مشهوران عند الشيعة من كتب لاحقة.|Z
+baqir|الإمام محمد الباقر عليه السلام|sajjad|umabdallah|ib=baqir|1 رجب، سنة 57 هـ، في المدينة المنورة|7 ذو الحجة، سنة 114 هـ|57 سنة|البقيع|||الولادة: 3 صفر على قول. الشهادة: ذو الحجة في تاج المواليد وإعلام الورى من غير تحديد اليوم، ويوم 7 هو المشهور. وقيل ربيع الأول.|L498,M,T41,K469
+zayd|زيد الشهيد عليه السلام|sajjad|~2أم ولد|||صفر، سنة 121 هـ||الكوفة|حليف القرآن|قام في الكوفة ضد ظلم بني أمية حتى استُشهد.||I2.155,M,P98
+umar_s|عمر بن علي زين العابدين|sajjad|~2أم ولد|||||||||I2.155
+abdallah_s|عبد الله بن علي زين العابدين|sajjad|~1أم ولد|||||||||I2.155
+hasan_s|الحسن بن علي زين العابدين|sajjad|~1أم ولد|||||||||I2.155
+husayn_s|الحسين الأكبر بن علي زين العابدين|sajjad|~1أم ولد|||||||||I2.155
+husayn_as|الحسين الأصغر بن علي زين العابدين|sajjad|~3أم ولد|||||||||I2.155
+abdrahman_s|عبد الرحمن بن علي زين العابدين|sajjad|~3أم ولد|||||||||I2.155
+sulayman_s|سليمان بن علي زين العابدين|sajjad|~3أم ولد|||||||||I2.155
+ali_s|علي بن علي زين العابدين|sajjad|~4أم ولد|||||||أصغر أولاد الإمام زين العابدين عليه السلام.||I2.155
+khadija_s|خديجة بنت زين العابدين|sajjad|~4أم ولد|f||||||||I2.155
+muh_s|محمد الأصغر بن علي زين العابدين|sajjad|~5أم ولد|||||||||I2.155
+fatima_s|فاطمة بنت زين العابدين|sajjad|~6أم ولد|f||||||||I2.155
+aliyya_s|عُليّة بنت زين العابدين|sajjad|~6أم ولد|f||||||||I2.155
+umkulthum_s|أم كلثوم بنت زين العابدين|sajjad|~6أم ولد|f||||||||I2.155
+umfarwa|السيدة أم فروة بنت القاسم عليها السلام|||f||||||زوجة الإمام الباقر عليه السلام وأم الإمام الصادق عليه السلام. أبوها القاسم بن محمد بن أبي بكر، من أصحاب الإمام زين العابدين عليه السلام الثقات.||K472,I2.176
+umhakim|أم حكيم بنت أسيد الثقفية|||f||||||زوجة الإمام الباقر عليه السلام.||I2.176
+sadiq|الإمام جعفر الصادق عليه السلام|baqir|umfarwa|ib=sadiq|17 ربيع الأول، سنة 83 هـ، في المدينة المنورة|25 شوال، سنة 148 هـ|65 سنة|البقيع|||الولادة: سنة 80 هـ في تاج المواليد. الشهادة: شوال في الكافي والإرشاد من غير تحديد اليوم، ويوم 25 هو المشهور. وقيل منتصف رجب.|K472,L514,R12,I2.180,T43,T44
+abdallah_b|عبد الله بن محمد الباقر|baqir|umfarwa|||||||كان معروفًا بالفضل والصلاح، ووضع له أحد بني أمية السم.||I2.176,I2.177
+ibrahim_b|إبراهيم بن محمد الباقر|baqir|umhakim|c||وهو صغير||||||I2.176
+ubayd_b|عبيد الله بن محمد الباقر|baqir|umhakim|c||وهو صغير||||||I2.176
+ali_b|علي بن محمد الباقر|baqir|~1أم ولد|||||||||I2.176
+zaynab_b|زينب بنت الباقر|baqir|~1أم ولد|f||||||||I2.176
+umsalama_b|أم سلمة بنت الباقر|baqir|~2أم ولد|f||||||||I2.176
+hamida|السيدة حميدة عليها السلام|||f|||||حميدة المصفّاة;حميدة البربرية|زوجة الإمام الصادق عليه السلام وأم الإمام الكاظم عليه السلام.||T46,K476,L2.6
+fatima_hs|فاطمة بنت الحسين الأصغر|husayn_as||f||||||زوجة الإمام الصادق عليه السلام وأم ابنه الأكبر إسماعيل. وهي حفيدة الإمام زين العابدين عليه السلام.|سمّاها تاج المواليد فاطمة بنت الحسن.|I2.209,T45
+kadhim|الإمام موسى الكاظم عليه السلام|sadiq|hamida|ib=kadhim|7 صفر، سنة 128 هـ، في الأبواء|25 رجب، سنة 183 هـ|55 سنة|الكاظمية المقدسة، بغداد|||الولادة: قيل سنة 129 هـ. الشهادة: 6 رجب في الكافي والإرشاد.|T46,T47,L2.6,M,K476,I2.215
+ismail|إسماعيل بن جعفر الصادق|sadiq|fatima_hs|||في حياة أبيه||البقيع||أكبر أولاد الإمام الصادق عليه السلام، وكان أبوه يحبه كثيرًا. تُوفي قبل أبيه فحزن عليه حزنًا شديدًا.||I2.209
+abdallah_sd|عبد الله بن جعفر الصادق|sadiq|fatima_hs||||||الأفطح|||I2.209
+umfarwa_s|أم فروة بنت الصادق|sadiq|fatima_hs|f||||||||I2.209
+ishaq_s|إسحاق بن جعفر الصادق|sadiq|hamida|||||||من أهل الفضل والصلاح والورع، وروى الناس عنه الحديث.||I2.209,I2.211
+muh_sd|محمد بن جعفر الصادق|sadiq|hamida|||||||كان شجاعًا كريمًا.||I2.209,I2.211
+abbas_s|العباس بن جعفر الصادق|sadiq|~أمهات أولاد شتى|||||||||I2.209
+ali_ur|علي بن جعفر الصادق|sadiq|~أمهات أولاد شتى||||||العُريضي|كان عالمًا وراويًا للحديث، ولازم أخاه الإمام الكاظم عليه السلام وتعلّم منه كثيرًا.||I2.209,I2.214
+asma_s|أسماء بنت الصادق|sadiq|~أمهات أولاد شتى|f||||||||I2.209
+fatima_sd|فاطمة بنت الصادق|sadiq|~أمهات أولاد شتى|f||||||||I2.209
+najma|السيدة نجمة عليها السلام|||f|||||تُكتم;أم البنين;الطاهرة|زوجة الإمام الكاظم عليه السلام وأم الإمام الرضا عليه السلام. كانت من أفضل النساء في عقلها ودينها، واختارتها السيدة حميدة لابنها الإمام الكاظم عليه السلام.|ذُكرت لها أسماء كثيرة: نجمة، تكتم، سكن، خيزران.|L2.40,K486,T49
+rida|الإمام علي الرضا عليه السلام|kadhim|najma|ib=rida|11 ذو القعدة، سنة 148 هـ، في المدينة المنورة|17 صفر، سنة 203 هـ|55 سنة|مشهد المقدسة|||الولادة: قيل بعد شهادة الإمام الصادق عليه السلام بأربع سنوات. الشهادة: 17 صفر عند الكفعمي، وهو المعتمد في تقويم التطبيق. وأواخر صفر في تاج المواليد، و23 ذو القعدة في مسارّ الشيعة.|T48,T49,T50,K486,M34,F
+masuma|السيدة فاطمة المعصومة عليها السلام|kadhim|najma|f|1 ذو القعدة، سنة 173 هـ، في المدينة المنورة|10 ربيع الآخر، سنة 201 هـ||قم المقدسة|كريمة أهل البيت|سافرت من المدينة لتزور أخاها الإمام الرضا عليه السلام، فمرضت في الطريق وتُوفيت في قم.|يوم الولادة ويوم الوفاة مشهوران، ومصدرهما كتب متأخرة. ذكر المفيد فاطمة الكبرى وفاطمة الصغرى من غير تفصيل.|I2.244,Z
+ibrahim_k|إبراهيم بن الكاظم|kadhim|~1أمهات أولاد|||||||||I2.244
+abbas_k|العباس بن الكاظم|kadhim|~1أمهات أولاد|||||||||I2.244
+qasim_k|القاسم بن الكاظم|kadhim|~1أمهات أولاد|||||||||I2.244
+ismail_k|إسماعيل بن الكاظم|kadhim|~2أم ولد|||||||||I2.244
+jafar_k|جعفر بن الكاظم|kadhim|~2أم ولد|||||||||I2.244
+harun_k|هارون بن الكاظم|kadhim|~2أم ولد|||||||||I2.244
+husayn_k|الحسين بن الكاظم|kadhim|~2أم ولد||||||||في نسخة تاج المواليد «الحسن».|I2.244,T47
+ahmad_k|السيد أحمد بن الكاظم|kadhim|~3أم ولد|||||مشهور أنه في شيراز|شاه چراغ|كان كريمًا جليلًا ورعًا، يحبه أبوه ويقدّمه. ويُقال إنه أعتق ألف مملوك.||I2.244,I2.245
+muh_k|محمد بن الكاظم|kadhim|~3أم ولد|||||||من أهل الفضل والصلاح، وكان كثير الوضوء والصلاة في الليل.||I2.244,I2.245
+hamza_k|حمزة بن الكاظم|kadhim|~3أم ولد|||||||||I2.244
+abdallah_k|عبد الله بن الكاظم|kadhim|~4أمهات أولاد|||||||||I2.244
+ishaq_k|إسحاق بن الكاظم|kadhim|~4أمهات أولاد|||||||||I2.244
+ubayd_k|عبيد الله بن الكاظم|kadhim|~4أمهات أولاد|||||||||I2.244
+zayd_k|زيد بن الكاظم|kadhim|~4أمهات أولاد|||||||||I2.244
+hasan_k|الحسن بن الكاظم|kadhim|~4أمهات أولاد|||||||||I2.244
+fadl_k|الفضل بن الكاظم|kadhim|~4أمهات أولاد|||||||||I2.244
+sulayman_k|سليمان بن الكاظم|kadhim|~4أمهات أولاد|||||||||I2.244
+fatima_k2|فاطمة الصغرى بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+ruqayya_k|رقية بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+hakima_k|حكيمة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+umabiha_k|أم أبيها بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+ruqayya_k2|رقية الصغرى بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+kultham_k|كلثم بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+umjafar_k|أم جعفر بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+lubaba_k|لبابة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+zaynab_k|زينب بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+khadija_k|خديجة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+aliyya_k|عُليّة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+amina_k|آمنة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+hasana_k|حسنة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+burayha_k|بريهة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+aisha_k|عائشة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+umsalama_k|أم سلمة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+maymuna_k|ميمونة بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+umkulthum_k|أم كلثوم بنت الكاظم|kadhim|~5أمهات أولاد|f||||||||I2.244
+sabika|السيدة سبيكة عليها السلام|||f|||||الخيزران;درّة|زوجة الإمام الرضا عليه السلام وأم الإمام الجواد عليه السلام. رُوي أنها من أهل بيت مارية القبطية أم إبراهيم ابن النبي {S}.|ذُكرت لها أسماء: سبيكة، درّة، خيزران.|K492,T51,T52
+jawad|الإمام محمد الجواد عليه السلام|rida|sabika|ib=jawad|10 رجب، سنة 195 هـ، في المدينة المنورة|29 ذو القعدة، سنة 220 هـ|25 سنة|الكاظمية المقدسة، بغداد|||الولادة: 10 رجب رواية في تاج المواليد، وهي المعتمدة في تقويم التطبيق. وشهر رمضان في الكافي ومسارّ الشيعة. الشهادة: آخر ذي القعدة في الكافي.|T52,T53,K492,M24
+samana|السيدة سمانة عليها السلام|||f|||||سمانة المغربية|زوجة الإمام الجواد عليه السلام وأم الإمام الهادي عليه السلام.||K498,T55,I2.297
+umfadl|أم الفضل بنت المأمون|||f||||||زوّجها أبوها الخليفة العباسي المأمون من الإمام الجواد عليه السلام، ولم يكن له منها أولاد. ورُوي أنها هي التي وضعت له السم.||T53,I2.288,Q3.497
+hadi|الإمام علي الهادي عليه السلام|jawad|samana|ib=hadi|15 ذو الحجة، سنة 212 هـ، في صريا قرب المدينة المنورة|3 رجب، سنة 254 هـ|41 سنة|سامراء المقدسة|||الولادة: 27 ذو الحجة في مسارّ الشيعة، وقيل في رجب. الشهادة: 26 جمادى الآخرة في الكافي.|K497,T55,T56,M,I2.297
+musa_j|موسى المبرقع بن الجواد|jawad||||||||||T54
+hakima|السيدة حكيمة بنت الجواد عليها السلام|jawad||f||||سامراء المقدسة|عمّة الإمام العسكري|عمّة الإمام العسكري عليه السلام. كانت حاضرة ليلة ولادة الإمام المهدي عجّل الله فرجه، وهي التي روت لنا خبر ولادته.||T54,L2.214
+khadija_j|خديجة بنت الجواد|jawad||f||||||||T54
+umkulthum_j|أم كلثوم بنت الجواد|jawad||f||||||||T54
+fatima_j|فاطمة بنت الجواد|jawad||f|||||||ذُكرت على قول.|T54
+umama_j|أمامة بنت الجواد|jawad||f|||||||ذُكرت على قول.|T54
+hudayth|السيدة حديث عليها السلام|||f|||||سوسن;الجدّة|زوجة الإمام الهادي عليه السلام وأم الإمام العسكري عليه السلام، وجدّة الإمام المهدي عجّل الله فرجه.|ذُكر اسمها: حديث، سوسن. وفي مطبوعة تاج المواليد «حدث».|K503,I2.313,T57
+askari|الإمام الحسن العسكري عليه السلام|hadi|hudayth|ib=askari|10 ربيع الآخر، سنة 232 هـ، في المدينة المنورة|8 ربيع الأول، سنة 260 هـ|28 سنة|سامراء المقدسة|||الولادة: 8 ربيع الأول في تاج المواليد. الشهادة: 4 ربيع الأول في مسارّ الشيعة، وأوله عند الكفعمي.|M,K503,I2.313,T57,T58,F
+sayyidmuh|السيد محمد بن الهادي عليه السلام|hadi||||||بلد، شمال بغداد|سبع الدجيل|ابن الإمام الهادي وأخو الإمام العسكري عليهما السلام. له مرقد كبير مشهور في مدينة بلد في العراق.|ذُكرت وفاته سنة 252 هـ في كتب لاحقة.|I2.312,Z
+husayn_hd|الحسين بن الهادي|hadi||||||||||I2.312
+jafar_hd|جعفر بن الهادي|hadi||||||||ادّعى الإمامة بعد أخيه الإمام العسكري عليه السلام، فلم يصدّقه الشيعة.||T56,T64,I2.312
+aisha_hd|عائشة بنت الهادي|hadi||f||||||||T56,I2.312
+narjis|السيدة نرجس عليها السلام|||f||||سامراء المقدسة|مليكة;سوسن;ريحانة;صقيل|زوجة الإمام العسكري عليه السلام وأم الإمام المهدي عجّل الله فرجه. ورد في كمال الدين أنها مليكة بنت يشوعا بن قيصر الروم، ومن جهة أمها من ذرية شمعون وصي النبي عيسى عليه السلام.|ذُكرت لها أسماء كثيرة: نرجس، سوسن، ريحانة، صقيل.|I2.339,D417,D420,D432,T62
+mahdi|الإمام المهدي عجّل الله تعالى فرجه الشريف|askari|narjis|ib=mahdi|15 شعبان، سنة 255 هـ، في سامراء المقدسة||||||الولادة: سنة 254 هـ في مسارّ الشيعة، وسنة 256 هـ في رواية أخرى في الكافي.|K514,I2.339,T61,M`;
+const TRN='id n fa mo fl bi de ag gr ti bio df sr'.split(' '),TR={};
+TRD.trim().split('\n').forEach(l=>{const o={};l.split('|').forEach((v,i)=>o[TRN[i]]=v.replace(/\{S\}/g,SAW));const f=o.fl.split('b=');o.b=f[1]||'';o.f=f[0].includes('f');o.k=f[0].includes('k');o.i=f[0].includes('i');o.c=f[0].includes('c');TR[o.id]=o});
+/* wives in the order the books give them; anyone who is only known as a mother is added below */
+const TRW={prophet:['khadija','sawda','aisha','hafsa','umsalama','umhabiba','zaynab_j','zaynab_kh','maymuna','juwayriya','safiyya_h','umsharik','maria'],hassan:['umbashir','khawla_m','umishaq','jada'],jawad:['samana','umfadl'],hasan_m:['fatima_hu'],abulas:['zaynab_n'],aqil:[]};
+const TRK={};
+Object.values(TR).forEach(o=>{if(o.fa)(TRK[o.fa]=TRK[o.fa]||[]).push(o.id);if(TR[o.mo]){(TRK[o.mo]=TRK[o.mo]||[]).push(o.id);if(o.fa){const w=TRW[o.fa]=TRW[o.fa]||[];w.includes(o.mo)||w.push(o.mo)}}});
+const trHus=id=>Object.keys(TRW).filter(h=>TRW[h].includes(id));
+const trKin=id=>(TRK[id]||[]);
+const TRHON=/\s*(صلى الله عليه وآله|عليهما السلام|عليها السلام|عليه السلام|عجّل الله تعالى فرجه الشريف)\s*$/;
+const TRL={prophet:'النبي محمد',mahdi:'الإمام المهدي',sajjad:'الإمام زين العابدين',hussain:'الإمام الحسين',hassan:'الإمام الحسن',ali:'الإمام علي',abbas:'أبو الفضل العباس',hamza:'حمزة',abutalib:'أبو طالب',jafar_t:'جعفر الطيّار',umbanin:'السيدة أم البنين',zaynab:'السيدة زينب',masuma:'السيدة فاطمة المعصومة',hakima:'السيدة حكيمة',umabdallah:'السيدة فاطمة بنت الحسن',amina:'السيدة آمنة',khadija:'السيدة خديجة',fatima_asad:'السيدة فاطمة بنت أسد',akbar:'علي الأكبر',umfarwa:'السيدة أم فروة',shahrbanu:'السيدة شاه زنان',qasim_h:'القاسم بن الحسن',sukayna:'السيدة سكينة',ruqayya:'السيدة رقية',abbas_amm:'العباس',abdallah:'عبد الله',abdmuttalib:'عبد المطلب',hashim:'هاشم',ismail:'إسماعيل',ali_ur:'علي العُريضي',muslim:'مسلم بن عقيل',aqil:'عقيل',sayyidmuh:'السيد محمد'};
+const trN=id=>{const m=TR[id].n.match(TRHON);return [TRL[id]||TR[id].n.replace(TRHON,''),m?m[1].replace('عليهما','عليه'):'']};
+/* first name only, for the line of descent */
+const trF=id=>id==='sajjad'?'علي زين العابدين':id==='hussain'?'الحسين':id==='ali'?'علي':TR[id].n.replace(TRHON,'').replace(/^(الإمام|السيدة|السيد|النبي) /,'').replace(/( بن | بنت | ابن |،).*$/,'');
+const trLine=id=>{const o=TR[id],a=[trF(id)];let p=o.fa;while(p){a.push(trF(p));p=TR[p].fa}return a.reduce((s,x,i)=>i?s+(i===1&&o.f?' بنت ':' بن ')+x.replace(/^أبو /,'أبي '):x,'')};
+const trLeaf=(c='#4fae55',d='#2c7a3e')=>svgW('0 0 40 40',P('M5 34C3 15 14 5 36 4C37 25 26 37 9 32Z',c,`stroke="${d}" stroke-width="1.6" stroke-linejoin="round"`)+Ln('M5 36C12 25 20 17 29 11M14 25L13 17M14 25L23 25M20 19L20 12',d,1.8));
+const trRose=(c='#ff8fb4')=>svgW('0 0 40 40',P('M20 22Q30 38 37 27Q30 21 20 22ZM20 22Q10 38 3 27Q10 21 20 22Z','#4fae55')+roseS(20,18,12.500,c));
+const trTulip=()=>svgW('0 0 40 40',Ln('M20 22V38','#2c7a3e',2.600)+P('M20 34Q30 33 33 24Q23 24 20 34Z','#4fae55')+P('M8 7Q14 9 16 13Q17 6 20 3Q23 6 24 13Q26 9 32 7Q34 25 20 26Q6 25 8 7Z','#e0364f','stroke="#9c1c33" stroke-width="1.5" stroke-linejoin="round"')+Ln('M16 13Q16 20 20 25M24 13Q24 20 20 25','#9c1c33',1.300));
+const trBud=()=>svgW('0 0 40 40',Ln('M20 22V38','#2c7a3e',2.600)+P('M20 5Q31 15 27 25Q20 30 13 25Q9 15 20 5Z','#bfe59a','stroke="#5c9a44" stroke-width="1.5"')+P('M20 34Q29 33 32 26Q23 25 20 34Z','#4fae55'));
+const trI=o=>o.k?trTulip():o.c?trBud():o.f?trRose(o.id==='fatima'?'#fff1f5':'#ff8fb4'):trLeaf();
+const trGL=(c1,c2)=>`<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">${P('M4 46C18 14 62 3 108 4C152 5 184 18 197 38C182 64 146 77 100 76C56 76 20 68 4 46Z',c1,`stroke="${c2}" stroke-width="2.500"`)}${Ln('M4 46C50 38 140 36 195 38',c2,1.800,'opacity=".45"')}${[40,72,104,136,164].map(x=>Ln(`M${x} 41Q${x+8} 26 ${x+22} 15M${x} 41Q${x+8} 56 ${x+22} 65`,c2,1.300,'opacity=".38"')).join('')}</svg>`;
+const NQK={};NQ.forEach(q=>NQK[q[1]]=q);
+const trPl=o=>{const q=NQK[o.b];return q&&o.i?plqS(q):''};
+
+/* what hangs on the tree itself; everybody else opens from "الزوجات والأولاد" */
+const TRLV=[
+ {c:'mahdi',s:['narjis'],o:['hakima'],z:'big',j:'المهدي'},
+ {c:'askari',s:['hudayth']},{c:'hadi',s:['samana'],fl:1,nt:['sayyidmuh']},{c:'jawad',s:['sabika']},{c:'rida',s:['najma'],fl:1,nt:['masuma','ahmad_k']},{c:'kadhim',s:['hamida']},
+ {c:'sadiq',s:['umfarwa'],fl:1,nt:['ismail','ali_ur']},{c:'baqir',s:['umabdallah'],nt:['zayd']},{c:'sajjad',s:['shahrbanu'],j:'الأئمة'},
+ {two:['hassan','hussain'],nt:[['qasim_h'],['akbar','radi','sukayna','ruqayya']]},
+ {two:['fatima','ali'],nt:[['zaynab','umkulthum','muhsin'],['umbanin','abbas','hanafiyya']]},
+ {c:'prophet',pr:1,s:['amina','khadija'],z:'mid',j:'النبي'},
+ {two:['abdallah','abutalib'],nt:[[],['fatima_asad','aqil','jafar_t','muslim']]},
+ {c:'abdmuttalib',s:['fatima_amr'],nt:['hamza','abbas_amm','safiyya','harith']},{c:'hashim',s:['salma'],fl:1,j:'بنو هاشم'},{c:'abdmanaf',s:['atika_murra']},{c:'qusay',s:['hubba'],fl:1}];
+const TRR=['kilab','murra','kaab','luayy','ghalib','fihr','malik','nadr','kinana','khuzayma','mudrika','ilyas','mudar','nizar','maad','adnan'];
+const TRON=(()=>{const a=[];TRLV.forEach(l=>{a.push(...(l.two||[l.c]),...(l.s||[]),...(l.o||[]),...(l.nt||[]).flat())});TRR.forEach(r=>{a.push(r);if(TR[TR[r].mo])a.push(TR[r].mo)});return a})();
+const trSeen=()=>{const p=prof();return Array.isArray(p.tr)?p.tr:[]};
+const trCount=()=>trSeen().filter(x=>TRON.includes(x)).length;
+const trAttr=(id,c)=>`class="${c}${trSeen().includes(id)?' fsn':''}" type="button" data-tr="${id}" data-on="${id}"`;
+const trChip=(id,sub,on=1)=>{const o=TR[id],[n,h]=trN(id);return `<button ${on?trAttr(id,'fc2'):`class="fc2" type="button" data-tr="${id}"`}>${trI(o)}<span><b>${n}</b>${h||sub?`<small>${[h,sub].filter(Boolean).join('، ')}</small>`:''}</span></button>`};
+const trFam=id=>{const k=trKin(id).length,w=TR[id].f?[]:(TRW[id]||[]);if(!k)return '';return `<button class="fc2 fam" type="button" data-trf="${id}">${svgW('0 0 40 40',[[20,9],[9,21],[31,21],[20,31]].map(([x,y],i)=>i%2?roseS(x,y,6.500,'#ffc1d6'):G(`translate(${x-8} ${y-8}) scale(.4)`,trLeaf('#a8e08a','#e9ffd9').replace(/<\/?svg[^>]*>/g,''))).join(''))}<span><b>${TR[id].f?'أولادها':w.length>1?'زوجاته وأولاده':w.length?'زوجته وأولاده':'أولاده'}</b><small>${k===1?'واحد':k===2?'اثنان':ar(k)}</small></span></button>`};
+const trDay=o=>o.bi?'وُلد'+(o.f?'ت ':' ')+dig(o.bi.split('،')[0]):'';
+const dig=s=>s.replace(/\d+/g,m=>String(m).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]));
+const trNode=(id,z='')=>{const o=TR[id];if(o.i)return `<button ${trAttr(id,'fp '+z)}>${trPl(o)}<small>${trDay(o)}</small></button>`;
+ const [n,h]=trN(id);return `<button ${trAttr(id,'fg')}>${trGL('#2f8a4b','#1c5f33')}<span>${n}${h?`<em>${h}</em>`:''}</span></button>`};
+function treeH(){
+ const lv=TRLV.map((l,i)=>{
+  const a=l.j?` data-j="${l.j}"`:'';
+  if(l.two)return `<div class="ft-lv two"${a}>${l.two.map((id,k)=>`<div class="ft-c">${trNode(id)}${l.nt[k].length||trFam(id)?`<div class="ft-nt">${l.nt[k].map(x=>trChip(x,x==='umbanin'||x==='fatima_asad'?'زوجته':'')).join('')}${trFam(id)}</div>`:''}</div>`).join('')}</div>`;
+  const s=`<div class="ft-c side">${(l.s||[]).map(x=>trChip(x,x==='khadija'?'زوجته':'أمه')).join('')}${l.pr?trFam(l.c):''}</div>`,o=`<div class="ft-c side">${(l.o||[]).map(x=>trChip(x,'عمّة أبيه')).join('')}${l.pr?'':trFam(l.c)}</div>`,c=`<div class="ft-c">${trNode(l.c,l.z||'')}</div>`;
+  return `<div class="ft-lv${l.pr?' pr':''}"${a}>${l.fl?o+c+s:s+c+o}${l.nt?`<div class="ft-nt">${l.nt.map(x=>trChip(x)).join('')}</div>`:''}</div>`}).join('');
+ const rt=TRR.map((r,i)=>{const m=TR[TR[r].mo],a=trChip(r,r==='nadr'?'هو قريش':''),b=m?trChip(m.id,'أمه'):'<span></span>';return `<div class="ft-rw">${i%2?b+a:a+b}</div>`}).join('');
+ const n=trCount(),jj=['الجذور','بنو هاشم','النبي','الأئمة','المهدي'];
+ setTimeout(trDraw,0);
+ return `<div class="ft"><div class="ft-bar"><button class="fs" type="button" data-trs>${svgW('0 0 24 24','<circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/>'+Ln('M15 15L21 21','currentColor',3.400))}ابحث</button>${jj.map(j=>`<button type="button" data-trj="${j}">${j}</button>`).join('')}</div>
+ <div class="ft-in"><svg class="ft-bg" aria-hidden="true"></svg>${lv}
+ <div class="ft-hi" data-j="الجذور"><b>شجرة آل هاشم وأهل البيت</b>ابدأ من هنا واطلع لفوق، واضغط على أي اسم تعرف قصته<i>تعرّفت على <span id="trn">${ar(n)}</span> من ${ar(TRON.length)}</i></div>
+ <div class="ft-key"><span>${trLeaf()}رجال</span><span>${trRose()}نساء</span><span>${trTulip()}شهداء كربلاء</span><span>${trBud()}تُوفي صغيرًا</span></div>
+ <div class="ft-rt">${rt}<p class="ft-end">عند عدنان نتوقف، لأن ما فوقه مختلف فيه. وعدنان من ذرية النبي إسماعيل بن النبي إبراهيم عليهما السلام.</p></div></div></div>`;
+}
+/* a branch that gets thinner from a to b */
+function trLimb(a,b,w0,w1,c0,c1,f){
+ const n=14,L=[],R=[],bz=(t,i)=>{const u=1-t;return u*u*u*a[i]+3*u*u*t*c0[i]+3*u*t*t*c1[i]+t*t*t*b[i]},dz=(t,i)=>{const u=1-t;return 3*u*u*(c0[i]-a[i])+6*u*t*(c1[i]-c0[i])+3*t*t*(b[i]-c1[i])};
+ for(let k=0;k<=n;k++){const t=k/n,x=bz(t,0),y=bz(t,1),dx=dz(t,0),dy=dz(t,1),m=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*t)/2;L.push([x-dy/m*w,y+dx/m*w]);R.unshift([x+dy/m*w,y-dx/m*w])}
+ return P('M'+L.concat(R).map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z',f);
+}
+function trDraw(){
+ const box=document.querySelector('#pgbody .ft-in');if(!box)return;
+ const B=box.getBoundingClientRect(),W=B.width,H=B.height,svg=box.querySelector('.ft-bg'),at=(e,ky=.5)=>{const r=e.getBoundingClientRect();return [r.left-B.left+r.width/2,r.top-B.top+r.height*ky]},nd=id=>box.querySelector(`[data-on="${id}"]`),pt=(id,k)=>at(nd(id),k);
+ const bk='#8a5a33',up=(a,b,w0,w1)=>{const m=(a[1]-b[1])*.5;return trLimb(a,b,w0,w1,[a[0],a[1]-m],[b[0],b[1]+m],bk)},cv=(a,b)=>{const m=(a[1]-b[1])*.5;return `M${a}C${a[0]} ${a[1]-m} ${b[0]} ${b[1]+m} ${b}`};
+ let far='',tr='',tw='',fo='',li='';
+ const key=at(box.querySelector('.ft-key')),gy=key[1]+44,k0=[W/2,gy+16];
+ const C=id=>pt(id,.5),line=[];
+ const go=(a,b,w0,w1,lit=1)=>{tr+=up(a,b,w0,w1);if(lit)line.push(cv(a,b))};
+ const q=C('qusay'),J=[W/2,(C('fatima')[1]+box.querySelectorAll('.two')[0].getBoundingClientRect().bottom-B.top)/2-40];
+ tr+=P(`M${W/2-31} ${q[1]}C${W/2-34} ${gy-60} ${W/2-60} ${gy-14} ${W/2-128} ${gy+14}L${W/2+128} ${gy+14}C${W/2+60} ${gy-14} ${W/2+34} ${gy-60} ${W/2+31} ${q[1]}Z`,bk);line.push(cv(k0,q));
+ go(q,C('abdmanaf'),62,54);go(C('abdmanaf'),C('hashim'),54,50);go(C('hashim'),C('abdmuttalib'),50,46);
+ go(C('abdmuttalib'),C('abdallah'),34,30);go(C('abdmuttalib'),C('abutalib'),34,30);go(C('abdallah'),C('prophet'),30,27);go(C('abutalib'),C('ali'),30,25);go(C('prophet'),C('fatima'),27,25);
+ go(C('fatima'),J,25,22);go(C('ali'),J,25,22);go(J,C('hassan'),21,18);go(J,C('hussain'),23,21);
+ go(C('hussain'),C('sajjad'),21,20);['sajjad','baqir','sadiq','kadhim','rida','jawad','hadi','askari','mahdi'].forEach((x,i,a)=>i&&go(C(a[i-1]),C(x),20-i*1.100,19-i*1.100));
+ /* the green vine: al-Hasan's daughter is the mother of al-Baqir */
+ {const a=C('hassan'),b=C('umabdallah'),x=Math.min(W-16,Math.max(a[0],b[0])+W*.16);fo+=Ln(`M${a}C${x} ${a[1]-150} ${x} ${b[1]+170} ${b}`,'#2f8a4b',6)+Ln(`M${a}C${x} ${a[1]-150} ${x} ${b[1]+170} ${b}`,'#9bdc7d',2)}
+ /* twigs to everyone beside or under a name */
+ const leafC=['#7cc56a','#9ad57f','#5fb35c','#b4e08f'];let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const clump=(x,y,s,gold)=>{const c=gold?['#ffd873','#ffe7a0','#ffc93c']:leafC,k=Math.floor(rnd()*c.length);far+=P(cloudP(x,y,s,s*.62,9,.62,rnd()*3),c[k],'opacity=".6"')};
+ box.querySelectorAll('.ft-lv').forEach((l,i)=>{const gold=i<3;
+  const two=l.classList.contains('two');
+  (two?[...l.children]:[l]).forEach(c=>{const m=at(c.querySelector('.fp,.fg'));
+   if(!two)[-1,1].forEach(s=>{clump(m[0]+s*W*.3,m[1]-34+rnd()*20,W*.17,gold);clump(m[0]+s*W*.23,m[1]+22+rnd()*20,W*.19,gold);for(let k=0;k<4;k++)far+=roseS(m[0]+s*W*(.13+rnd()*.33),m[1]-80+rnd()*150,4+rnd()*2.5,gold?'#fff':['#ffb7cf','#fff1f5'][k%2])});else clump(m[0]+(rnd()-.5)*30,m[1]+20,W*.21,gold);
+   c.querySelectorAll('.fc2').forEach(e=>{const p=at(e),v=Math.abs(p[0]-m[0])<30?1:0;tw+=trLimb([m[0],m[1]+(p[1]>m[1]+60?20:12)],p,9,4,[m[0]+(p[0]-m[0])*.5,m[1]+(p[1]-m[1])*.2+8],[p[0],m[1]+(p[1]-m[1])*.6+10],'#9a6a3e')})})});
+ /* under the ground */
+ const rows=[...box.querySelectorAll('.ft-rw')];let rt='',prev=[W/2,gy+4],w=60;const mid=[];
+ rows.forEach((e,i)=>{const b=at(e),p=[W/2+(i%2?1:-1)*W*.022,b[1]];rt+=trLimb(prev,p,w,w-=3.100,[prev[0],prev[1]+20],[p[0],p[1]-20],'#a87345');mid.push(p);line.unshift(`M${p}C${p[0]} ${p[1]-20} ${prev[0]} ${prev[1]+20} ${prev}`);prev=p;
+  e.querySelectorAll('.fc2').forEach(k=>rt+=trLimb(p,at(k),8,3,[p[0],p[1]+10],[at(k)[0],p[1]+10],'#a87345'))});
+ for(const [s,d] of [[-1,150],[1,170],[-1,320],[1,350]])rt+=trLimb([W/2+s*20,gy+10],[W/2+s*Math.min(W*.5+20,d+90),gy+d],24,2,[W/2+s*90,gy+14],[W/2+s*(d*.6+60),gy+d*.4],'#a87345');
+ let so=P(`M${-2000} ${gy}Q${W*.25} ${gy-16} ${W/2} ${gy-2}T${W+2000} ${gy}V${H+4}H-2000Z`,'#6e4426')+P(`M-2000 ${gy+250}Q${W*.3} ${gy+222} ${W*.6} ${gy+256}T${W+2000} ${gy+240}V${H+4}H-2000Z`,'#5c361d')+P(`M-2000 ${gy+620}Q${W*.4} ${gy+650} ${W*.7} ${gy+616}T${W+2000} ${gy+630}V${H+4}H-2000Z`,'#4b2a16');
+ for(let i=0;i<34;i++){const x=rnd()*(W+500)-250,y=gy+40+rnd()*(H-gy-60),s=5+rnd()*11;so+=P(El(x,y,s,s*.7),['#8d6040','#9b7654','#7d5030'][i%3],'opacity=".7"')}
+ let gr='';for(let i=0;i<90;i++){const x=-420+i*(W+840)/90+rnd()*6,h=8+rnd()*13;gr+=Ln(`M${x} ${gy+2}q${rnd()*8-4} ${-h*.6} ${rnd()*10-5} ${-h}`,['#3f9d4c','#5bbf5c','#2f8a4b'][i%3],3)}
+ for(let i=0;i<12;i++){const s=i%2?1:-1,x=W/2+s*(W*.3+rnd()*W*.5);gr+=roseS(x,gy-7,4.500+rnd()*2,['#ff8fb4','#ffd23f','#fff'][i%3])}
+ /* sky */
+ const m=C('mahdi'),R=Array.from({length:20},(_,i)=>{const a=i/20*6.283,b=.07;return P(`M${m}L${m[0]+900*Math.cos(a-b)} ${m[1]+900*Math.sin(a-b)}L${m[0]+900*Math.cos(a+b)} ${m[1]+900*Math.sin(a+b)}Z`,'url(#trR)')}).join('');
+ let sky=R+P(El(m[0],m[1],W*.62),'url(#trS)');
+ for(let i=0;i<13;i++){const y=560+i*(gy-900)/13,x=(i%2?.02:.96)*W+(rnd()-.5)*70;sky+=P(cloudP(x,y,64+rnd()*30,20+rnd()*8,9),'#fff','opacity=".8"')}
+ const gold=line.map(d=>`<path d="${d}"/>`).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><radialGradient id="trS"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#fff0b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe59a" stop-opacity="0"/></radialGradient><radialGradient id="trR" gradientUnits="userSpaceOnUse" cx="${m[0]}" cy="${m[1]}" r="560"><stop offset="0" stop-color="#fff7cf"/><stop offset="1" stop-color="#fff7cf" stop-opacity="0"/></radialGradient></defs>${sky}${so}${far}${fo}${rt}${tw}${tr}${gr}<g fill="none" stroke="#5e3a1c" stroke-opacity=".28" stroke-width="2" transform="translate(6 0)">${gold}</g><g fill="none" stroke="#ffd45e" stroke-width="3.2" stroke-linecap="round" opacity=".95">${gold}</g><g class="${RM?'':'ftl'}" fill="none" stroke="#fffbe0" stroke-width="5.500" stroke-linecap="round" stroke-dasharray="1 169">${gold}</g>`;
+}
+/* ---------- a person ---------- */
+const TRB={T:'تاج المواليد للشيخ الطبرسي',I:'الإرشاد للشيخ المفيد',K:'الكافي للشيخ الكليني، ج١',L:'إعلام الورى للشيخ الطبرسي',H:'السيرة النبوية لابن هشام، ج١',S:'الطبقات الكبرى لابن سعد',M:'مسارّ الشيعة للشيخ المفيد',Q:'مناقب آل أبي طالب لابن شهرآشوب',U:'عمدة الطالب لابن عنبة',P:'مقاتل الطالبيين لأبي الفرج الأصفهاني',D:'كمال الدين للشيخ الصدوق',G:'كشف الغمة للإربلي، ج٢',R:'الدروس الشرعية للشهيد الأول، ج٢',F:'المصباح للكفعمي، ص٥١٠',Z:'مشهور في كتب متأخرة، ولم نجده في المصادر القديمة'};
+const trSrc=s=>{const g={};s.split(',').forEach(x=>{const k=x[0],p=x.slice(1),v=p.split('.');(g[k]=g[k]||[]).push(p?(v[1]?`ج${dig(v[0])} ص${dig(v[1])}`:(k==='L'?'ج١ ':'')+'ص'+dig(p)):'')});return Object.keys(g).map(k=>{const p=g[k].filter(Boolean).join('، ');return TRB[k]+(p?'، '+p:'')})};
+const TRSH=['hamza','jafar_t','muslim','zayd','abdallah_muslim'];
+let trB=[];
+function trOpen(id,to,back){
+ const o=TR[id];if(!o)return;if(!back&&trB[trB.length-1]!==id)trB.push(id);
+ const p=prof();p.tr=trSeen();if(TRON.includes(id)&&!p.tr.includes(id)){p.tr.push(id);save();document.querySelectorAll(`#pgbody [data-on="${id}"]`).forEach(e=>e.classList.add('fsn'));const c=trCount();if($('trn'))$('trn').textContent=ar(c);if(c===TRON.length){play('done');toast('ما شاء الله! تعرّفت على كل الأسماء في الشجرة')}}
+ const b=o.b&&BIO[o.b],ma=id==='mahdi',mar=o.k||TRSH.includes(id)||(o.i&&id!=='prophet')||id==='muhsin',he=o.f?'ها':'ه';
+ const ff=[[o.f?'وُلدت':'وُلد',o.bi],[mar?(o.f?'استُشهدت':'استُشهد'):(o.f?'تُوفيت':'تُوفي'),o.de],['العمر',o.ag],[o.i||o.k||/السلام/.test(o.n)?'المرقد':'مكان القبر',o.gr]].filter(x=>x[1]);
+ if(ma)ff.push(['حيّ بيننا','غائب عن أنظارنا بأمر الله، ونحن ننتظر ظهوره'],['الغيبة الصغرى','من سنة 260 إلى سنة 329 هـ، وكان له أربعة سفراء'],['الغيبة الكبرى','من سنة 329 هـ إلى أن يأذن الله بظهوره']);
+ const rel=(t,ids)=>ids.length?`<p class="bio-t">${t}</p><div class="trx-r">${ids.map(x=>trChip(x,'',0)).join('')}</div>`:'';
+ const kids=trKin(id),ws=o.f?[]:(TRW[id]||[]),gs=[];
+ if(!o.f){ws.forEach(w=>gs.push([w,kids.filter(k=>TR[k].mo===w)]));[...new Set(kids.filter(k=>!TR[TR[k].mo]).map(k=>TR[k].mo))].forEach(m=>gs.push([m,kids.filter(k=>TR[k].mo===m)]))}
+ const fam=o.f?rel('أولادها',kids):gs.length?`<p class="bio-t" id="trfam">${kids.length?(ws.length>1?'زوجاته وأولاده':ws.length?'زوجته وأولاده':'أولاده'):'زوجته'}</p>${gs.map(([w,k])=>`<div class="trx-g">${TR[w]?`<div class="trx-r" style="margin:0">${trChip(w,'',0)}</div>`:`<p>${w?w.replace(/^~\d?/,'')+(/أمهات/.test(w)?' (لم تُذكر أسماؤهن)':' (لم يُذكر اسمها)'):'لم تُذكر الأم في المصدر'}</p>`}${k.length?`<div class="trx-r">${k.map(x=>trChip(x,'',0)).join('')}</div>`:''}</div>`).join('')}`:'';
+ const mm=o.mo.replace(/^~\d?/,''),um=o.mo&&!TR[o.mo]?`<p class="cs-say" style="margin:8px 0 0">${/شتى|أمهات/.test(mm)?`لم تذكر الكتب اسم أم${he}`:/اسمها/.test(mm)?`أم${he}: ${mm}`:`أم${he}: ${mm}، لم يُذكر اسمها`}</p>`:'';
+ const auto=!b&&!o.bio?`${o.f?'بنت':'ابن'} ${o.fa?trN(o.fa).filter(Boolean).join(' '):''}${TR[o.mo]?'، وأم'+he+' '+trN(o.mo).filter(Boolean).join(' '):''}. ذكرت الكتب اسم${he} ولم نجد تفاصيل أكثر.`:'';
+ const ti=o.ti?o.ti.split(';'):b?b.l:[];
+ csheet(trN(id)[0],`<div class="trs">${trB.length>1||pgAt==='tree'&&TRON.includes(id)?`<div class="trx-nv">${trB.length>1?`<button type="button" data-trb>${'رجوع إلى '+trF(trB[trB.length-2])}</button>`:''}${TRON.includes(id)&&trB.length>1?`<button type="button" data-trg="${id}">${'شوف'+he+' على الشجرة'}</button>`:''}</div>`:''}
+ <div class="trx-pic${o.i?'':' s'}">${o.i?trPl(o):trI(o)}</div><section class="bio">${o.n===trN(id)[0]?'':`<h3>${o.n}</h3>`}${ti.length?`<div class="bio-l">${ti.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+ ${ff.length?`<dl class="trx-f">${ff.map(x=>`<div><dt>${x[0]}</dt><dd>${dig(x[1])}</dd></div>`).join('')}</dl>`:''}
+ <p class="bio-t">${o.f?'من هي؟':'من هو؟'}</p><p>${b?b.a:o.bio||auto}</p>${b?`<p class="bio-t">قصة قصيرة</p><p>${b.s}</p>${b.h?`<blockquote class="bio-h"><p>«${b.h}»</p><cite>${b.hw}</cite><small>${b.hs}</small></blockquote>`:''}`:''}
+ ${rel(o.f?'أبوها وأمها':'أبوه وأمه',[o.fa,TR[o.mo]?o.mo:''].filter(Boolean))}${um}${o.f?rel('زوجها',trHus(id)):''}${fam}
+ ${o.fa?`<p class="bio-t">النسب</p><p class="trx-ns">${trLine(id)}</p>`:''}
+ ${o.df?`<div class="trx-df"><b>اختلفت المصادر</b><p>${dig(o.df)}</p></div>`:''}
+ <details class="trx-sr"><summary>من أين المعلومات؟</summary><ul>${trSrc(o.sr).map(x=>`<li>${x}</li>`).join('')}</ul></details></section></div>`);
+ if(to){const e=$('trfam')||$('csbody').querySelector('.trx-r');if(e){const pan=$('cssh').querySelector('.pan');pan.scrollTop=e.getBoundingClientRect().top-pan.getBoundingClientRect().top-18}}
+}
+const trNorm=s=>s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+function trFind(){
+ csheet('ابحث في الشجرة',`<div class="trs"><input class="trx-in" id="trq" type="search" placeholder="اكتب اسمًا، مثل: زينب" aria-label="اسم الشخص" autocomplete="off"><div class="trx-r" id="trr" style="margin-top:14px;min-height:40vh;align-content:flex-start"></div></div>`);trB=[];
+ const go=()=>{const v=trNorm($('trq').value.trim()),l=v?Object.values(TR).filter(o=>trNorm(o.n+' '+o.ti).includes(v)).sort((a,b)=>TRON.includes(b.id)-TRON.includes(a.id)):['khadija','ali','fatima','hussain','zaynab','abbas','umbanin','masuma'].map(x=>TR[x]);
+  $('trr').innerHTML=l.slice(0,40).map(o=>trChip(o.id,'',0)).join('')||'<p class="cs-say">ما لقينا هالاسم، جرّب اسم ثاني</p>'};
+ $('trq').oninput=go;go();if(matchMedia('(pointer:fine)').matches)$('trq').focus();
+}
+function trGo(e,smooth=1){const b=$('pgbody'),y=e.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-Math.max(74,(b.clientHeight-e.offsetHeight)/2);b.scrollTo({top:y,behavior:smooth&&!RM?'smooth':'auto'})}
+function trMark(){const b=$('pgbody'),m=b.getBoundingClientRect().top+b.clientHeight*.6;let j='المهدي';b.querySelectorAll('[data-j]').forEach(e=>{if(e.getBoundingClientRect().top<m)j=e.dataset.j});b.querySelectorAll('[data-trj]').forEach(x=>{const on=x.dataset.trj===j;if(on&&!x.classList.contains('on')){const r=x.parentNode,a=x.getBoundingClientRect(),c=r.getBoundingClientRect();r.scrollBy({left:a.left+a.width/2-c.left-c.width/2,behavior:RM?'auto':'smooth'})}x.classList.toggle('on',on)})}
+const trClick=e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-trs]')){play('tap');trFind()}
+ else if(b=q('[data-trj]')){play('whoosh');trGo($('pgbody').querySelector(`[data-j="${b.dataset.trj}"]`))}
+ else if(b=q('[data-trf]')){play('pop');trB=[];trOpen(b.dataset.trf,1)}
+ else if(b=q('[data-trb]')){play('page');trB.pop();trOpen(trB[trB.length-1],0,1)}
+ else if(b=q('[data-trg]')){play('whoosh');const n=document.querySelector(`#pgbody [data-on="${b.dataset.trg}"]`);csClose();if(n){trGo(n);RM||n.animate([{transform:'none'},{transform:'scale(1.14)'},{transform:'none'}],{duration:700,delay:600})}}
+ else if(b=q('[data-tr]')){play('pop');vib(8);if(b.closest('#pgbody'))trB=[];trOpen(b.dataset.tr)}};
+$('pgbody').addEventListener('click',e=>{if(pgAt==='tree')trClick(e)});
+$('csbody').addEventListener('click',e=>{if(e.target.closest('.trs'))trClick(e)});
+let trT=0;$('pgbody').addEventListener('scroll',()=>{if(pgAt==='tree'&&!trT)trT=requestAnimationFrame(()=>{trT=0;trMark()})},{passive:true});
+let trRz=0;addEventListener('resize',()=>{if(pgAt==='tree'){clearTimeout(trRz);trRz=setTimeout(trDraw,120)}});
+PGS.tree=['شجرة أهل البيت',treeH];
+function treeOpen(){pg('tree');const b=$('pgbody'),s=()=>{trDraw();trGo(b.querySelector('[data-j="الجذور"]'),0);trMark()};s();document.fonts&&document.fonts.ready.then(()=>{if(pgAt==='tree')trDraw()})}
+CORN.tree=['شجرة أهل البيت','#e3f4dc',()=>[svgW('0 0 64 64',P('M27 60C30 48 29 40 27 32L32 28L37 32C35 40 34 48 37 60Z','#8a5a33')+P(cloudP(32,24,22,16,9),'#5fb35c')+P(cloudP(32,21,17,11,8),'#8fd07a')+roseS(19,23,5.500,'#ff8fb4')+roseS(45,24,5.500,'#ff8fb4')+P(starP(32,13,9,4.200,8),'#ffc93c','stroke="#b87a10" stroke-width="1"')),trCount()?'تعرّفت على '+ar(trCount())+' من '+ar(TRON.length):'من الجذور إلى الإمام المهدي'],()=>treeOpen()];
+/*tree-js>*/
 /*<lay-js*/
 /* ================= CALM LAYOUT: five places, one task at a time ================= */
 const LAY_SUB={tasbih:'learn',hadith:'learn',vids:'learn'};
@@ -5853,7 +6398,7 @@ function learn(){
  $('v-learn').innerHTML=`<div class="ln-top"><svg class="pt" aria-hidden="true"><defs><pattern id="lnp" width="60" height="60" patternUnits="userSpaceOnUse"><path d="${st}" fill="none" stroke="#fff" stroke-width="1.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#lnp)"/></svg><h1>الأنوار</h1>
  <button class="ln-had chunk" type="button" data-ln="hadith"><small>حديث اليوم</small><q></q><span></span><br><i>اقرأ الحديث والدعاء</i></button></div>
  <div class="ln-b"><h2>كل يوم</h2><div class="ln-r">${tile('tasbih',I('tasbih'),'تسبيح الزهراء','عليها السلام')}${c('sur')}</div>
- <h2>نتعلّم</h2><div class="ln-r">${c('pray')}${c('map')}${c('hall')}${c('cal')}</div>
+ <h2>نتعلّم</h2><div class="ln-r">${c('pray')}${c('map')}${c('hall')}${c('cal')}</div><div class="ln-r one" style="margin-top:12px">${c('tree')}</div>
  <h2>نشوف</h2><div class="ln-r one">${tile('vids',I('vids'),'مكتبة الفيديو','قصائد وقصص اختارها لك بابا')}</div></div>`;
  $('v-learn').querySelector('q').textContent=$('htext').textContent;$('v-learn').querySelector('.ln-had span').textContent=$('hwho').textContent;
 }
@@ -6036,10 +6581,11 @@ const NEWS='grw1';
 function news(){
  if(MOURN||localStorage.getItem('anwar-news')===NEWS)return;
  if(document.querySelector('.ov.on')){setTimeout(news,600);return}
- localStorage.setItem('anwar-news',NEWS);
+ const tr=localStorage.getItem('anwar-news')!=='tre1';localStorage.setItem('anwar-news',NEWS);
  const pt=prof().pet,k=pt?pt.k:'lion',q=pt||{k};
- gmOpen(`<h2>صديقك يكبر قدامك!</h2><div class="grs">${[0,1,2].map(i=>`<div class="grc">${petAt(q,i)}<b>${GNM[k][i]}</b></div>`).join('')}</div><p class="grf">الحين كل صديق له شكل وهو صغير، وشكل وهو يكبر، وشكل إذا صار كبير. اهتم فيه كل يوم وشوفه يتغير!</p><button class="btn chunk" type="button" data-nrm style="--c:#1f8a4c">أشوف صديقي</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
+ gmOpen(`<h2>صديقك يكبر قدامك!</h2><div class="grs">${[0,1,2].map(i=>`<div class="grc">${petAt(q,i)}<b>${GNM[k][i]}</b></div>`).join('')}</div><p class="grf">الحين كل صديق له شكل وهو صغير، وشكل وهو يكبر، وشكل إذا صار كبير. اهتم فيه كل يوم وشوفه يتغير!</p>${tr?'<button class="btn chunk" type="button" data-ntr style="--c:#7a55e0">وجديد: شجرة أهل البيت</button>':''}<button class="btn chunk" type="button" data-nrm style="--c:#1f8a4c">أشوف صديقي</button><button class="btn chunk" type="button" data-gx style="--c:#fff;color:#3a1f4a;--d:#e6d3b6">بعدين</button>`);
 }
+$('gmov').addEventListener('click',e=>{if(e.target.closest('[data-ntr]')){play('door');gmClose();show('learn');treeOpen()}});
 $('gmov').addEventListener('click',e=>{if(e.target.closest('[data-nrm]')){play('door');gmClose();show('pet')}});
 $('gmov').addEventListener('click',e=>{const b=e.target.closest('[data-npv]');if(b){pv('h',b.dataset.npv);vib(8);const q=b.querySelector('.pet');q.classList.remove('hop');void q.getBBox();q.classList.add('hop');return}if(e.target.closest('[data-nisl]')){play('door');gmClose();world('map')}});
 if(!S.a||!S.p[S.a])openOnb();else{all();splash(false);setTimeout(news,1200);greetSoon(3300);if(sessionStorage.getItem('anwar-rst')){sessionStorage.removeItem('anwar-rst');setTimeout(()=>{play('done');toast('رجع تقدمك كله، الحمد لله!')},3000)}}
