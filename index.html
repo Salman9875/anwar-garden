@@ -4487,7 +4487,7 @@ function levelUp(l){
  if(plotsN(l)>plotsN(l-1))u.push([plotSVG('',0,0),'حوض زرع جديد']);
  HTS.concat(BKS).filter(h=>h[2]===l).forEach(h=>u.push([avatarSVG(Object.assign({},prof().av||AVDEF('boy'),HTS.includes(h)?{ht:h[0],hw:(prof().av||{}).hw==='hijab'?'hijab':'none'}:{bk:h[0]})),h[1]+' لشخصيتك']));
  /* wait for a quiet moment, never over a running game or another card */
- const show=()=>{if(document.querySelector('.ov.on:not(#world)')||sea.run){setTimeout(show,700);return}const card=`<div class="lvup"><span class="lvb">${ar(l)}</span><h2>${MOURN?'تقبّل الله، وصلت':'ما شاء الله! وصلت'} المستوى ${ar(l)}</h2>${u.length?`<p>انفتح لك:</p><div class="lvu">${u.map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('')}</div>`:''}</div><button class="btn chunk" type="button" data-gx style="--c:#1f8a4c">الحمد لله</button>`;const fin=()=>{if(!$('lvch')&&!(RM||MOURN||!u.length))return;gmOpen(card);play('done')};if(RM||MOURN||!u.length){fin();return}gmOpen(`<h2>المستوى ${ar(l)}</h2><button class="lvch" id="lvch" type="button" aria-label="افتح الصندوق">${chestS()}</button><p class="gmres">وش داخل الصندوق؟</p>`);const lc=$('lvch'),go=()=>chestRun(lc,()=>setTimeout(fin,650));lc.onclick=go;setTimeout(go,1500)};
+ const show=()=>{if(document.querySelector('.ov.on:not(#world)')||sea.run){setTimeout(show,700);return}const card=`<div class="lvup"><span class="lvb">${ar(l)}</span><h2>${MOURN?'تقبّل الله، وصلت':'ما شاء الله! وصلت'} المستوى ${ar(l)}</h2>${u.length?`<p>انفتح لك:</p><div class="lvu">${u.map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('')}</div>`:''}</div><button class="btn chunk" type="button" data-gx style="--c:#1f8a4c">الحمد لله</button>`;const fin=()=>{if(!$('lvch')&&!(RM||MOURN||!u.length))return;gmOpen(card);play('done')};if(RM||MOURN||!u.length){fin();return}gmOpen(`<h2>المستوى ${ar(l)}</h2><button class="lvch" id="lvch" type="button" aria-label="افتح الصندوق">${chestS()}</button><p class="gmres">شنو داخل الصندوق؟</p>`);const lc=$('lvch'),go=()=>chestRun(lc,()=>setTimeout(fin,650));lc.onclick=go;setTimeout(go,1500)};
  setTimeout(show,900);
 }
 /* real tasks are the best way to level up */
@@ -5597,7 +5597,7 @@ const SCR=[["Bear", "Shizhao", "CC BY 3.0", "https://commons.wikimedia.org/wiki/
 $('scred').onclick=()=>{$('sheet').classList.remove('on');infoSheet('مصادر الأصوات',`<p class="pt-note">تسجيلات حقيقية برخص مجانية، قصّيناها وعدّلنا مستواها. الباقي من مكتبات متاحة للجميع (CC0 وملك عام).</p><ul class="scr" dir="ltr">${SCR.map(c=>`<li><b>${c[0]}</b>, ${c[1]}, <a href="${c[3]}" target="_blank" rel="noopener">source</a>, <a href="${c[4]}" target="_blank" rel="noopener">${c[2]}</a></li>`).join('')}</ul>`)};
 /*rwd-js>*/
 /* ---------- updates: VER must match version.json ---------- */
-const VER='2026-12-28b',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
+const VER='2026-12-28c',WEB=(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.hostname);
 const liveVer=()=>fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>j.v||'');
 /* drop every stored copy of the app (never the child's progress) and load it again */
 async function freshApp(){
@@ -5704,7 +5704,7 @@ let seenT=0,roomT=0;
 const pickOf=L=>L[Math.floor(Math.random()*L.length)];
 function helloLine(gap){
  const p=prof(),pt=p.pet,n=p.name,h=new Date().getHours(),k=wx().k;
- if(pt.sick||Math.min(pt.s.f,pt.s.w)<25)return pt.s.w<pt.s.f?'جيت! أنا عطشان مرة':'جيت! أنا جوعان مرة';
+ if(pt.sick||Math.min(pt.s.f,pt.s.w)<25)return pt.s.w<pt.s.f?'جيت! أنا عطشان حيل':'جيت! أنا جوعان حيل';
  if(gap>20*36e5)return pickOf(['وينك يا '+n+'؟ اشتقت لك!','وأخيرًا جيت! اشتقت لك']);
  if(k==='rain')return 'مطر يا '+n+'! شفت مظلتي؟';if(k==='bow')return 'شوف قوس الألوان فوق!';if(k==='wind')return 'هوا قوي اليوم! ووووش';
  if(pt.lf&&pt.lf[1]!==TODAY&&Math.random()<.5&&foodN(pt.lf[0]))return 'لسا أتذكر ال'+foodN(pt.lf[0])+' اللي عطيتني!';
@@ -5746,7 +5746,7 @@ function fed(k){
 const _rTrayX=rTray;rTray=function(){_rTrayX();
  if(petRoom!=='kitchen')return;const pt=prof().pet,f=pt&&FAV[pt.k];if(!f)return;const t=$('rtray');
  if(favOn(pt)){const b=t.querySelector(f[0]==='s'?`[data-snk="${f.slice(2)}"]`:`[data-fd="${f.slice(2)}"]`);if(b)b.insertAdjacentHTML('beforeend',`<i class="fvh">${HEART}</i>`)}
- t.insertAdjacentHTML('afterbegin',`<p class="fvn">${favOn(pt)?foodI(f):HEART}<span>${favOn(pt)?'أكل '+pt.n+' المفضل: '+foodN(f):'لغز: وش أكل '+pt.n+' المفضل؟ '+HINT[f]}</span></p>`)};
+ t.insertAdjacentHTML('afterbegin',`<p class="fvn">${favOn(pt)?foodI(f):HEART}<span>${favOn(pt)?'أكل '+pt.n+' المفضل: '+foodN(f):'لغز: شنو أكل '+pt.n+' المفضل؟ '+HINT[f]}</span></p>`)};
 /* ---------- pat, tickle, carry ---------- */
 let carry=null;
 const petZone=y=>{const r=pb0.getBoundingClientRect(),q=(1-(y-r.top)/r.height)/(STG[petDress(prof().pet).st][1]||1);const pt=prof().pet,st=petDress(pt).st;return q>(215-petNeck(pt.k,st))/210?'head':q>.15*GB[pt.k][st][1]?'belly':'paw'};
@@ -5915,7 +5915,7 @@ DECOR.push({id:'hn1',slot:'floorL',n:'سلة تمر خلاص',price:6,hs:'najd'}
  {id:'hb1',slot:'floorL',n:'فخار القارة',price:6,hs:'tent'},{id:'hb2',slot:'wall',n:'بشت حساوي',price:6,hs:'tent'},{id:'hb3',slot:'floorR',n:'دولاب الفخار',price:6,hs:'tent'},
  {id:'ht1',slot:'floorL',n:'مرجيحة كفر',price:6,hs:'tree'},{id:'ht2',slot:'wall',n:'بيت العصفور',price:6,hs:'tree'},{id:'ht3',slot:'floorR',n:'برطمان يراعات',price:6,hs:'tree'},
  {id:'r5',slot:'rug',n:'حصير خوص',c:'#dcb968',price:5});
-Object.assign(RSAY,{hn1:'تمر خلاص! أحلى تمر من نخلنا',hn2:'هبّي عليّ! الجو حر',hn3:'ماي العين دافي وحلو!',hh1:'وش داخل الصندوق؟ أسرار!',hh2:'نقشة حلوة، كلها ورد',hh3:'ماي بارد من الجرة!',hb1:'فخار من القارة! شوي شوي لا ينكسر',hb2:'البشت الحساوي كشخة!',hb3:'دور دور دور! بسوي لك جرة',ht1:'وييي! ادفعني أعلى!',ht2:'صباح الخير يا عصفور!',ht3:'يراعات تلمع مثل النجوم!'});
+Object.assign(RSAY,{hn1:'تمر خلاص! أحلى تمر من نخلنا',hn2:'هبّي عليّ! الجو حر',hn3:'ماي العين دافي وحلو!',hh1:'شنو داخل الصندوق؟ أسرار!',hh2:'نقشة حلوة، كلها ورد',hh3:'ماي بارد من الجرة!',hb1:'فخار من القارة! شوي شوي لا ينكسر',hb2:'البشت الحساوي كشخة!',hb3:'دور دور دور! بسوي لك جرة',ht1:'وييي! ادفعني أعلى!',ht2:'صباح الخير يا عصفور!',ht3:'يراعات تلمع مثل النجوم!'});
 const hsPic=k=>svgW('-66 -96 132 104',k?HOUSE[k].ext(0):houseS0(0,0,1,0));
 const hsHas=k=>!k||!!(prof().own||{})['h_'+k];
 const _decoSheetF=decoSheet;decoSheet=function(){_decoSheetF();const cur=hsK();
@@ -6714,7 +6714,7 @@ $('peth').addEventListener('contextmenu',e=>e.preventDefault());
 /*<grwui-js*/
 /* ---------- growing up: the names of each age, the "how I grow" page and the party ---------- */
 const GNM={cat:['قطيوة','قطوة شابة','قطوة كبيرة'],dove:['فرخ الحمام','حمامة شابة','حمامة'],lamb:['حَمَل','خروف','كبش'],rabbit:['خِرنِق','أرنب شاب','أرنب كبير'],gazelle:['خِشف','شادِن','غزال'],camel:['حوار','حاشي','بعير'],bear:['دَيسَم','دب شاب','دب كبير'],duck:['فرخ البط','بطة شابة','بطة كبيرة'],turtle:['سلحفاة صغيرة','سلحفاة شابة','سلحفاة كبيرة'],panda:['باندا صغير','باندا شاب','باندا كبير'],fox:['هِجرِس','ثعلب شاب','ثعلب كبير'],hedgehog:['قنفذ صغير','قنفذ شاب','قنفذ كبير'],horse:['فِلو','مُهر','حصان'],falcon:['صغير الصقر','فرخ','قرناس'],lion:['شِبل','أسد شاب','أسد']};
-const GFACT={cat:'القطط تنولد وعيونها زرقا، وبعدين يتغير لونها.',dove:'فرخ الحمام ينولد وعليه زغب أصفر، وبعدين يطلع له ريش.',lamb:'قرون الكبش تكبر وتلتف أكثر مع السنين.',rabbit:'الأرنب ينولد وآذانه قصيرة، وتطول وهو يكبر.',gazelle:'الغزال ينولد بدون قرون، وتطلع له شوي شوي.',camel:'صغير البعير اسمه حوار، وسنامه يكبر معه.',bear:'بعض صغار الدب البني على رقبتهم طوق فاتح، ويختفي إذا كبروا.',duck:'ذكر البط البري إذا كبر يصير راسه أخضر.',turtle:'صدفة السلحفاة جزء من جسمها، وتكبر معها.',panda:'الباندا ينولد وردي وصغير مرة، وبعدين يبان لونه الأسود والأبيض.',fox:'صغير الثعلب الأحمر لونه بني رمادي، ويصير برتقالي إذا كبر.',hedgehog:'شوك القنفذ الصغير فاتح وناعم، وبعدين يقسى ويغمق.',horse:'صغير الحصان يوقف ويمشي في أول يوم من عمره.',falcon:'صغير الصقر عليه زغب أبيض، والشاهين الكبير ظهره رمادي.',lion:'الشبل عليه نقط تختفي إذا كبر، وبعدين تطلع لبدته.'};
+const GFACT={cat:'القطط تنولد وعيونها زرقا، وبعدين يتغير لونها.',dove:'فرخ الحمام ينولد وعليه زغب أصفر، وبعدين يطلع له ريش.',lamb:'قرون الكبش تكبر وتلتف أكثر مع السنين.',rabbit:'الأرنب ينولد وآذانه قصيرة، وتطول وهو يكبر.',gazelle:'الغزال ينولد بدون قرون، وتطلع له شوي شوي.',camel:'صغير البعير اسمه حوار، وسنامه يكبر معه.',bear:'بعض صغار الدب البني على رقبتهم طوق فاتح، ويختفي إذا كبروا.',duck:'ذكر البط البري إذا كبر يصير راسه أخضر.',turtle:'صدفة السلحفاة جزء من جسمها، وتكبر معها.',panda:'الباندا ينولد وردي وصغير حيل، وبعدين يبان لونه الأسود والأبيض.',fox:'صغير الثعلب الأحمر لونه بني رمادي، ويصير برتقالي إذا كبر.',hedgehog:'شوك القنفذ الصغير فاتح وناعم، وبعدين يقسى ويغمق.',horse:'صغير الحصان يوقف ويمشي في أول يوم من عمره.',falcon:'صغير الصقر عليه زغب أبيض، والشاهين الكبير ظهره رمادي.',lion:'الشبل عليه نقط تختفي إذا كبر، وبعدين تطلع لبدته.'};
 const dayN=n=>n===1?'يوم رعاية واحد':n===2?'يومين رعاية':ar(n)+(n<11?' أيام رعاية':' يوم رعاية');
 const petAt=(pt,st,cls='happy')=>{const c=gw().coat[pt.k];return petSVG2(pt.k,c?{coat:coatOf(pt.k)}:{},STG[st][1]).replace('class="pet ',`class="pet ${cls} `)};
 function growSheet(){
@@ -6750,7 +6750,7 @@ const CARS={
  wanit:{n:'الوانيت',p:45,sy:1.05,sz:.1},
  khoos:{n:'سلة الخوص',p:60,sy:.85,sz:-.05},
  dalla:{n:'دلّة الذهب',p:90,sy:1.15,sz:-.35}};
-const LV=[{n:'هادي',s:'يساعدك تلف',v:25,ai:[.86,.945],as:.44},{n:'سريع',s:'للأبطال',v:30,ai:[.9,.975],as:.26},{n:'صاروخ',s:'صعب مرة!',v:35,ai:[.945,1.01],as:.08}];
+const LV=[{n:'هادي',s:'يساعدك تلف',v:25,ai:[.86,.945],as:.44},{n:'سريع',s:'للأبطال',v:30,ai:[.9,.975],as:.26},{n:'صاروخ',s:'صعب حيل!',v:35,ai:[.945,1.01],as:.08}];
 /* what a basket on the track can hold */
 const ITEMS={date:{n:'تمرة خلاص',d:'سرعة'},melon:{n:'بطيخة',d:'تتدحرج قدامك'},water:{n:'بركة ماي',d:'ترميها وراك'},bub:{n:'فقاعة',d:'تحميك'},cloud:{n:'غيمة مطر',d:'تبطّئ اللي قدامك'}};
 const PUDS=()=>svgW('0 0 48 48',P(El(24,30,22,11),'#48b0f0','stroke="#1f6fb0" stroke-width="2"')+P(El(24,28,13,5),'#a5e8f7','opacity=".9"')+P('M24 4C29 12 31 15 31 19A7 7 0 0 1 17 19C17 15 19 12 24 4Z','#6cc8f5','stroke="#1f6fb0" stroke-width="1.600"'));
@@ -7491,7 +7491,7 @@ WV.race=()=>{const k=ks(),p=prof(),T=gar.tab=gar.tab||'race',seg=(at,cur,L)=>`<d
  <div class="ktab">${TABS.map(([v,n])=>`<button type="button" data-kb="${v}" aria-pressed="${T===v}">${n}</button>`).join('')}</div>${body}
  ${T==='shop'?'':`<h2 class="wh">من يسوق؟</h2>${seg('kd',k.dr,[['me','أنا'],...(p.pet?[['pet',esc(p.pet.n)]]:[])])}
  <h2 class="wh">السرعة</h2>${seg('kl',k.lv,LV.map((l,i)=>[i,l.n,l.s]))}
- <h2 class="wh">وش داخل السلال؟</h2><div class="khow">${Object.keys(ITEMS).map(i=>`<span>${itemS(i)}<b>${ITEMS[i].n}</b><small>${ITEMS[i].d}</small></span>`).join('')}</div>
+ <h2 class="wh">شنو داخل السلال؟</h2><div class="khow">${Object.keys(ITEMS).map(i=>`<span>${itemS(i)}<b>${ITEMS[i].n}</b><small>${ITEMS[i].d}</small></span>`).join('')}</div>
  <p class="pt-note">حط إصبعك يمين أو يسار عشان تلف. خلّك ضاغط في اللفة الطويلة: الكفرات تطلع نجوم زرقا، بعدين برتقالية، بعدين وردية. اترك إصبعك وبتنطلق! وبالكمبيوتر: الأسهم، والمسافة للغرض، وH للبوق</p>`}</div>`};
 /* choosing never jumps the page back to the top */
 const again2=top=>{const b=$('wbody'),y=top?0:b.scrollTop;gar.tok=0;b.innerHTML=WV.race();b.scrollTop=y;wChips()};
